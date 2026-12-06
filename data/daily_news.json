@@ -1,106 +1,108 @@
 {
-  "updatedAt": "2026-12-05T11:28:42+08:00",
+  "updatedAt": "2026-12-06T11:05:50+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
-      "title": "外送專法上路百日 Uber Eats 公布營運數據：單趟成本增 28%、訂單量下滑 11%",
+      "title": "外送專法上路百日：Uber Eats揭露訂單量下滑11%、消費者成本增加",
       "summary": [
-        "外送專法實施滿百日，Uber Eats 統計顯示消費者每單費用平均增加 10%。",
-        "受法規影響，平台訂單量下滑 11%，單趟營運成本則大幅攀升 28%。"
+        "外送專法實施滿百日，Uber Eats數據顯示消費者每單費用平均增加10%。",
+        "受價格上漲影響，平台訂單量出現11%的下滑。",
+        "業者指出營運成本增加28%，並將矛頭指向專法規範下的計酬結構調整。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQdUZRcmE3QVM4SzdqQVkyWkxUaUJOcW9uT3F4UUZqdDdhLVNkYVl2REZvNUdMdGJzekphc1pHUFg0cFhDTjFXd1lqUmtjTzMwb0V3QkRaYmpMeFhtVUdyZHcxSVVyWGN5cV9Nd2huVlJjY2xIQ0RMbWpNS3NNUHhsNURn?oc=5",
       "tag": "平台政策",
       "date": "2026-12-05"
     },
     {
-      "title": "外送專法上路逾百日！Uber Eats：消費者每單費用增1成、訂單量減11％",
+      "title": "外送專法實施後，外送員報酬與時薪變化分析",
       "summary": [
-        "Uber Eats 指出專法上路後，疊單計酬模式改變，導致消費者端成本上升。",
-        "外送員報酬中位數雖有增長，但因整體訂單量減少，外送員平均時薪並未顯著提升。"
+        "儘管消費者端費用增加，但數據顯示外送員平均時薪並未出現顯著成長。",
+        "Uber Eats指出每單報酬中位數雖增加35%，但因訂單量減少，整體服務時薪回歸至專法實施前水準。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE53Ukd6SUk1Rl9mTDFsdzg5ZERmUnFvcnRZd2x6cHZxekRFX3Buc3Q4RjFsOW9UUHdSVHNyRVdKR2l2TG5KeVNmZDBpd2YzR2t2ZXlGTkhFNk9IcHFITUI40gFkQVVfeXFMT3kxaDFzaTlKSFFaNGtwbWRCQy0tZ2pXNm1pNHBjeW10QUEwczkyVXdRbVhYY2ZNcU9BSzFuQk9ENmh1azFiQklxYTRBTFVLQlF0bFRtRzVPZUJrVEF6SzhoRjFJSQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5CbnhwYjRIRnRRSm9GaHZ5MkxwTVlCbkVIRjNlV1VsVUUzSExRMVRBQWt1MUdwMFZJcjEtQ3ZfUDZxcEdWR0p3V2ZOSldWT2pwZ2FHLWwxb2M2MTMw?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-03"
     },
     {
-      "title": "外送專法上路百日！Uber Eats稱訂單減11％ 外送員聯盟：影響微乎其微",
+      "title": "DoorDash遭AI驅動網路攻擊，用戶地址與個資外洩",
       "summary": [
-        "針對 Uber Eats 公布的數據，外送員聯盟回應認為法規帶來的負面影響有限。",
-        "外送員團體強調專法保障了基本勞動權益，應持續觀察長期市場變化。"
+        "DoorDash證實遭受駭客利用AI技術進行攻擊，導致部分用戶個資外洩。",
+        "外洩資料包含姓名、電子郵件、電話號碼及外送地址，引發資安疑慮。",
+        "此類事件提醒外送員在處理訂單資訊時需更加留意潛在的釣魚風險。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVVHdGZ1Z2LXlHZ1ZrNlNTcGVwLUZmTXpPVWpTTEpUUlRoOE9uUGh5R0JReDJFNHJCYjVRakltMDBKYjZreE53TlQ4d3ZvSFpUcGlhMW9hRGhCYVZjZFQ0Ui14X0NYbk9obG9qcURB?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-03"
-    },
-    {
-      "title": "DoorDash 遭 AI 駭客攻擊，客戶外送地址外洩",
-      "summary": [
-        "美國外送平台 DoorDash 證實遭到駭客利用 AI 工具進行網路攻擊。",
-        "部分客戶的配送地址等敏感資料遭到外洩，平台已啟動調查並加強資安防護。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNeXdQeXJScTJKQmJMMTZreTJuMXhHdjBxYjRsejh4YzlrRDhaTUVJQXNBTXNfRFladDcxeGl6bER1T1ZwRFdfb2ppaHNNSmR2eFhCVExMNUJBZmQ2QWYzN0I4QmNUZHpJbjByLTRWd1l3RjkxZktRN2R1Ujc4T2RrNzRJNkVhcXM4cjRmaQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNVnZtNHZXU082RHFaVnlyb0pYVzJuMkZJLUdsTVVpWk10WXNaUVVteUVaaHNLR2xmRy1LbDA4cllJUEdRMkNnUzN2UXc0empOTF9XV0U2WGtzWUhtRlBqSVhUd0NGd0ZFdDBwV3FEVkhjSHR1TzNDNnVmS3F4RE9FZko2elViQjdadWVVdzVrUloyeVRvZzFoYmlpMldCTU9yVksweWdPcUl1endnSUtr?oc=5",
       "tag": "國際動態",
       "date": "2026-12-04"
     },
     {
-      "title": "加州 DoorDash 外送員注意：您可能被積欠薪資",
+      "title": "美國外送員遭遇暴力事件，安全議題再度引發關注",
       "summary": [
-        "加州法院針對 DoorDash 的外送員薪資爭議提出集體訴訟提醒。",
-        "部分路線外送員可能因未獲得合理薪資補償，符合申請賠償資格。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOM3R5T2tHS3lfS0lpdktsdTNWN0hrQWFGUjBweUhhM081ZDRmQUctSi0yT2hnNjhPTkw0SS0tSEs2SC1TSHEyU2t3cV9ja1Q0OGJ3eGJ0Vk1UOXBiNU9FM29mVldSTzVnRVhNZXhONG9YaGJlM1ZQZzcyeHV3ZkJGaDB2M1JrZ2t1YXFKMlA0VHhIeGJtLXRNTGU1aDBZdWpzZHJvdjViRVpJNmhJM3NlYndpQQ?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-04"
-    },
-    {
-      "title": "Delivery Hero 股價低於公允價值 37%，併購案預計 2027 年完成",
-      "summary": [
-        "全球外送巨頭 Delivery Hero 股價表現疲軟，分析師認為其股價被低估。",
-        "市場密切關注其併購案進度，預計將對全球外送市場版圖產生重大影響。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOaVR4RVhJc1NnQURTcFhiR19rWDhuQjVpZ3FKbUhsMEIxV3pIODI4ZUtoR0dyVHR2dTdobmlyb1ktU2JRZEJ2bXhlaS1ZWlBYRC10V2xuMmZRemt5cklEQW9yYmhhOGc3VGpqbEp1V293anZNaHVfRURWVkxnN0NtX3htSmw1RThVZWltSGpCRkJGZ0xiUWZiNk13?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-05"
-    },
-    {
-      "title": "Uber 推出「前任物品歸還」免費外送服務",
-      "summary": [
-        "Uber 在國際市場推出趣味行銷，協助用戶將前任留下的物品透過外送員送還。",
-        "此舉旨在提升品牌曝光度，並展示外送服務在生活雜務上的應用潛力。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYXA5eGktdXBKaHRaZHZad3JhY3VaNFlCMnoxbEd4MHVSUUlrS1RCeG03MmVvWVZpaV9sWTJRWlMyZmNjUm43UWl3bmRab0tWTWU0cnFYQ3E5bFNBRkZqakV5NU44aGJqaHBfYVVmM2FHSjdkR2RBczNTSlFGOHN1OUZ0aXd4NWJzX3dhYXdmNGpHOW8?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-05"
-    },
-    {
-      "title": "foodpanda 祭出 12 月優惠碼，搶攻跨年外送商機",
-      "summary": [
-        "foodpanda 宣布與拉亞漢堡、吉野家等品牌合作，提供 12 月專屬優惠碼。",
-        "針對年底聚餐需求，平台積極透過促銷活動提升訂單量。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA2VU9CZS12OXFaZ3ZYbzZYS1JqdDRjVmYyWHpaN3dBLTRZYjJ1T1lTOVpmNGl1aE5SOTFtUWFlMHZTUlI0eVZsSF9XUnPSAVJBVV95cUxNYkkzWWV4X180WGdvdUhpV2ZjM1Bhb01GVm5OcjhwLUtxVHlsaUExOE5qeF8xWXNMTXUzaUhVZEZkZE5WS1NpT0dhMjNhU2dxc293?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-03"
-    },
-    {
-      "title": "美國外送員執勤遇害，家屬痛訴安全保障不足",
-      "summary": [
-        "一名 DoorDash 外送員在執行配送任務時不幸遇害，引發社會對外送員工作安全的關注。",
-        "家屬呼籲平台應加強對外送員在危險區域執勤的保護措施。"
+        "一名DoorDash外送員在執行配送任務時不幸遇害，引發社會對外送員人身安全的強烈關注。",
+        "家屬呼籲平台應加強對外送員的安全保障措施。"
       ],
       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOLVgwanUxb2FDRVM1aTZtaGZDaHlNdnlETmtCMjVUWm5kX0VJeGJZYkdKWkpiZncwaldPMnpZb2hTOG93Zzl5d0VXaTBMMHJXUVNuRTNrbTJSN09RWkhTNHh1ZldHcTdYRmpVTk5TeFJCVlZXTmNFOUZoZDFwemJ1UC1BVHZZYy1jT1ZjbklhbXFCalZ6RWxIVmNyWlB0aWN1aVhIbkR0d0pLeWcwRTV5SnNLZlNFaVFSRk9PdkVRcw?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-05"
     },
     {
-      "title": "DoorDash 擴大生鮮外送版圖，與拉丁超市合作",
+      "title": "加州DoorDash外送員薪資訴訟：部分駕駛可能獲賠未付工資",
       "summary": [
-        "DoorDash 宣布與 El Rio Grande Latin Market 合作，擴展生鮮雜貨外送服務。",
-        "此舉顯示外送平台持續從餐飲外送跨足至生鮮零售，以增加營收來源。"
+        "加州針對DoorDash的DashLink及其他路線外送員展開薪資調查。",
+        "部分外送員可能因過去未獲得合理薪資補償，符合獲賠資格。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPU05pZENPT3NXeUNUWHV5VjhxVDd0d0tWZ2RYdGNhLWE3Tldndk5YMVlmUlF1Q2tTY1lubXU1V1hMMThPTTBKbTlWTDFJbVZvbHNRcWRJa0h4R193dG1rYm9lNE15a3pCVVpqdV8zZVExdWJwaGFMVVBHTW5semdEaXNxeEdJSFF4MEloSmw5R3hYX09lRDVENUxuS0k?oc=5",
-      "tag": "國際動態",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOM3R5T2tHS3lfS0lpdktsdTNWN0hrQWFGUjBweUhhM081ZDRmQUctSi0yT2hnNjhPTkw0SS0tSEs2SC1TSHEyU2t3cV9ja1Q0OGJ3eGJ0Vk1UOXBiNU9FM29mVldSTzVnRVhNZXhONG9YaGJlM1ZQZzcyeHV3ZkJGaDB2M1JrZ2t1YXFKMlA0VHhIeGJtLXRNTGU1aDBZdWpzZHJvdjViRVpJNmhJM3NlYndpQQ?oc=5",
+      "tag": "勞權爭議",
       "date": "2026-12-04"
+    },
+    {
+      "title": "Foodpanda退出台灣市場傳聞與收購案背景",
+      "summary": [
+        "Grab以191億天價收購Foodpanda，引發市場對台灣外送版圖變動的關注。",
+        "此收購案反映了全球外送市場的整合趨勢，對台灣外送員的未來工作環境產生潛在影響。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQV3EzZjR5RjM2TmptYWV2d3ZieVpwWUhnaXhHVTlyZVV3SHUzLWJvX1huTHBGWmlmQ1o4RUJyV0o1M0l5NDh0U0o4SV9aQUQ0QjFGbmo0NU4tUWJyTDVic19nTzgzNU5kclZTdV9ReVpMUVVDdl94OHNoWk94R2ZBWlJyS2EzZElOTGhMbTl5cnE?oc=5",
+      "tag": "國際動態",
+      "date": "2026-10-13"
+    },
+    {
+      "title": "Uber Eats推出「分手快遞」服務，引發社群討論",
+      "summary": [
+        "Uber Eats在部分地區推出免費快遞服務，協助用戶歸還前任物品。",
+        "此類行銷活動顯示外送平台正積極拓展非餐飲配送的多元業務。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOYXA5eGktdXBKaHRaZHZad3JhY3VaNFlCMnoxbEd4MHVSUUlrS1RCeG03MmVvWVZpaV9sWTJRWlMyZmNjUm43UWl3bmRab0tWTWU0cnFYQ3E5bFNBRkZqakV5NU44aGJqaHBfYVVmM2FHSjdkR2RBczNTSlFGOHN1OUZ0aXd4NWJzX3dhYXdmNGpHOW8?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-05"
+    },
+    {
+      "title": "DoorDash與Instacart合併案對外送員的影響分析",
+      "summary": [
+        "DoorDash以170億美元收購Instacart，將重塑外送產業競爭格局。",
+        "分析指出此合併案可能改變外送員的接單模式與薪資結構，值得持續關注。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxObDBtb2xlVklXNENQTXdiZHY3OXV4d25JWGt6TFVvNlRxWDc1RmNUbndXX3J5NTVIdGFUY05DSnlwWW1NTl9EWW9MM3g5U2JUeUc4RzFwQnJ3ZVJmUUx6S3FfNEQ5OFVNOGhLLWxWcWtyVnpqQmdOaTdDeDA1Q2JiMVhSOFpqYU1Hcm9GeWRsWUprVXZNSHB3MUJ0cThWemNtS1NuTFFydDJ4NlBXT2RWc242X18zeEhuSnVzbEhFSkpFSldEMXoxdGd4QktVOHJvNGFubVRNU3FuWU4xdFpVYUxn?oc=5",
+      "tag": "國際動態",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "foodpanda 12月優惠活動開跑，搶攻年底外送商機",
+      "summary": [
+        "foodpanda推出12月優惠碼與合作餐廳促銷，旨在提升年底訂單量。",
+        "對於外送員而言，促銷期間通常伴隨訂單量增加，需留意尖峰時段的配送效率。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA2VU9CZS12OXFaZ3ZYbzZYS1JqdDRjVmYyWHpaN3dBLTRZYjJ1T1lTOVpmNGl1aE5SOTFtUWFlMHZTUlI0eVZsSF9XUnPSAVJBVV95cUxNYkkzWWV4X180WGdvdUhpV2ZjM1Bhb01GVm5OcjhwLUtxVHlsaUExOE5qeF8xWXNMTXUzaUhVZEZkZE5WS1NpT0dhMjNhU2dxc293?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-03"
+    },
+    {
+      "title": "失蹤外送員Zacharia Schuck搜尋行動持續進行",
+      "summary": [
+        "外送員失蹤案件引發社會關注，搜尋行動仍在進行中。",
+        "此事件提醒外送員在執行配送任務時，應隨時與親友保持聯繫並注意環境安全。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQYnhheGtRUnhtU2ZZRUVKaE9Sc3kwRzRRbjBDbkJyVXZabm51bXlLcDJMM3VtX0NLU1BheGhPeGFWV3lfVVNBUXNrZHRVeXpRU2NrTUZYTzhhNFZTTmNOZ2Y1YldEaWRqWUlXbXlCWnctTXVULXlKMnUwYlZUZkY5TGNnZ3RXeUs1WmZrWGJ30gGTAUFVX3lxTE9saFk4dDBTVF9oS094dnJfZFMxcEJUMDE3VGNaRjF3QnduelQxXzlMT0tRdHlzR3FES3I2R0JlOGxFaUlTUWpmRThKMmtwb2xkdkdCYU1RX19XQmJyS3FNQkU2blV3c3BwZ2lDOEVzVUdsWDM5WFdNWlI4OW80RXVaeWl0M19KaHQ2MERsNlV4WjVFbw?oc=5",
+      "tag": "國際動態",
+      "date": "2026-12-06"
     }
   ]
 }
