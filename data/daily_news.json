@@ -1,106 +1,106 @@
 {
-  "updatedAt": "2026-12-13T17:30:33+08:00",
+  "updatedAt": "2026-12-14T17:55:18+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
       "title": "Uber Eats 10 週年慶：週週抽機票與 iPhone",
       "summary": [
         "Uber Eats 歡慶在台 10 週年，推出系列優惠活動。",
-        "活動期間提供週週抽獎，獎項包含機票與 iPhone 等好禮。"
+        "活動期間提供週週抽獎，獎項包含機票與 iPhone 等大獎。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA2Qm9fTzhlSGtOQTlMQVdZc3FlRHVwTGlnMXFPUS1IRFlFTERPZWZDcF9mTHBCV3JKY1VFX0JZUXpYcDNnak1ud2FpRU9JNC1ZM1JCV1hOWHdhUmxWNWF2TzN2WUh5RHp4amc?oc=5",
       "tag": "平台政策",
       "date": "2026-12-11"
     },
     {
-      "title": "foodpanda 攜手《甄嬛傳》推聯名特調，引發話題",
+      "title": "foodpanda 攜手 Agoda，pandapro 會員享鑽石會籍與訂房優惠",
       "summary": [
-        "foodpanda 與《甄嬛傳》及大苑子跨界聯名，於台北 101 打造宮廷主題活動。",
-        "推出聯名飲品優惠，吸引消費者關注並提升平台曝光度。"
+        "foodpanda 與 Agoda 達成策略合作，拓展會員訂閱服務。",
+        "pandapro 會員可免費獲得一年 Agoda 鑽石會籍，訂房享最低 75 折優惠。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9JdXQ4dldwbFZNQ2otdHZUbDg5amI5ZkgyMGZOYkhVaHp2MjFVZ3QzZzhMMjJ3azV6OE1kLTd4OXJaNG5NX0prTXN0eTJtVHc40gFWQVVfeXFMTW5yZnVGTGZYcVdPZ3hjTm5RdE1KT0g2eEpZUlRSbWJhWmE0NlVObEJ4TVlLQzVFc0lyRG01c1VybGc2dXkyUkhxSDVSdElTWHBaYTYwNGc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8zTFotNHBybWFNSUxsQTJjd21zRkNoc3U5M0UwNUgtV0Y5QnkwV0R6cWdCQkY0bEhUeDAtUENfNHhFZ2Y1V3FMb296U2s1MmthUmc?oc=5",
       "tag": "平台政策",
-      "date": "2026-12-12"
+      "date": "2026-12-14"
     },
     {
-      "title": "Uber 併購 foodpanda 案，立委關注公平會管轄權",
+      "title": "華航攜手 Uber Eats，外送消費也能累積航空哩程",
       "summary": [
-        "Uber 擬收購 foodpanda 母公司，引發市場壟斷疑慮。",
-        "立法院關注公平交易委員會對此跨國併購案的域外管轄權與審查進度。"
+        "中華航空與 Uber Eats 擴大合作，將航空會員服務延伸至外送平台。",
+        "消費者透過 Uber Eats 訂餐可累積哩程，強化航空與外送平台的會員生態圈。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE41RE9sM2hhUXpvV0Y4bTA0a1lSMmktSmlOVWQ4MU9vMVBNc1RtRGJZZjl4Y2RzNkpHdGc4VXJmSzgxTmtfSEY3REMtVm9FQnh1NFJua1d0dF9xSG5nSXJfbTBicmRUcENtMkNpUVlkQ3dDSTJZX29aR2Q0Zw?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "foodpanda 統計：全台一年外送 5000 萬杯手搖飲",
+      "summary": [
+        "數據顯示台灣手搖飲外送需求強勁，年銷量達 5000 萬杯。",
+        "台中市以近千萬杯的銷量奪下全台手搖飲外送冠軍。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA0R2ZQdWxFMUxqWlNrcUROY0xLdjg2bENFcE8yVW9mUjJmR2tQM2s3UWVqYWlBMjVBVXVYSGJtQVpKbnZlYU11TFVVbWMxdw?oc=5",
+      "tag": "市場趨勢",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "立委關注 Uber 收購 foodpanda 母公司案之域外管轄權",
+      "summary": [
+        "針對 Uber 擬收購 foodpanda 母公司案，立委質疑公平會的域外管轄權與審查標準。",
+        "此併購案對台灣外送市場競爭結構影響深遠，持續受國會監督。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9DRDM4aE9DVmY1elJYal8wcDZ3N2cxcWhLOVlMZ0J0eWRjd0gxNklyVGZOLTRsUnNmREk2RW43V21tT19OZ01rRjNKN1JRbmc?oc=5",
       "tag": "勞權爭議",
       "date": "2026-11-30"
     },
     {
-      "title": "外送機器人 Roobot 亮相，外送員工作受威脅？",
+      "title": "foodpanda 聯名《甄嬛傳》推特調，祭出 68 折優惠",
       "summary": [
-        "新型外送機器人 Roobot 正式亮相，引發對外送員人力需求減少的討論。",
-        "自動化配送技術的發展，可能改變未來外送產業的勞動力結構。"
+        "foodpanda 跨界聯名經典戲劇《甄嬛傳》，推出限定特調飲品。",
+        "結合大苑子等品牌，提供疊加優惠，吸引消費者下單。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE56eVhDTzd6bTJsMUtEa3dhVzh4T1RwcjhHZzRjR2ZYNk5GMVRsMFNkdmZaNHotYXdCMFVSQkczV01DaF9ld2JaQ09oeHNfUC1VUFE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMi8gJBVV95cUxNVXVvbE5RYTQybDVrbExHWWNiVGlJUWsxc2JNQzBCRWk3YUUzVkRnekhNRHkxcmRrWTFXcWxGT3llb21pZEhvR1lxQkVuakxqMHBZSGRyekM4dEJiMlFXTXBWLXFRNWxjYnpPUVJCb1ozYXM0cWVxRU9BN3pteWtZYno1T2hRdFJ5Tmh2Q09UX0Nja3l6ejNfd2xRX3NKU2M5ejEwdmd0NEx0a2piU2tELUtOa19UY18tSGJZUmVPY3ZPY1YwcEJZbjJoSjhWWjdjbmtNb05GRGxseDlZVm15ZTltNTZLTC1oTGp3UEtBczA4THBPTnNIWFFlM0x2LVZaSTVCVnFQRFNuWXB3azRpZHJycS1BSlY0VURubllaUklpZ0U5ZFE1eDd3LWI5NUV1bENTMlM0ZmRRbzR1cXZqYUJKaU1xcTFuTWFJYk9rZ3I3V3FzeVMxYjVYckNfMDFsT0NIYVNQTlZfZU9qcFRRcWV3?oc=5",
+      "tag": "市場趨勢",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "紐約時報深入報導：外送平台演算法下的勞動現況",
+      "summary": [
+        "報導探討外送員在演算法驅動下的工作模式與挑戰。",
+        "分析外送產業在追求效率的同時，對勞工權益與工作壓力的影響。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTjdRX1NTWTJTMDJVWTBOQW9ubGJhbzVBZ003NG9BdE1UV0lmdnVUMzIyRmFJRHplS1N0LS14ZFR0TUZudVlKQ2pheXRCWEs3WTVGMU9yTnN5TzQ3dWwtdGRrZkMxaXpUdE00Nk1uNDNZQml5NGw0OEFTODd0VG1IRlBPS011RXZmalloQWJSaUdJMndOUFRHMA?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-13"
+      "date": "2026-12-14"
     },
     {
-      "title": "華航與 Uber 策略結盟，消費可累積哩程",
+      "title": "Uber Eats 拓展零售版圖，攜手 Leap 推出時尚商品外送",
       "summary": [
-        "中華航空與 Uber、Uber Eats 啟動獨家合作，擴大航空會員服務。",
-        "會員使用外送或叫車服務可累積哩程，並享有機場接送優惠。"
+        "Uber Eats 擴大服務範圍，與零售網絡 Leap 合作提供時尚服飾外送。",
+        "顯示外送平台正積極從餐飲外送轉型為全方位即時配送服務。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNWFdoOGVialpHUXd6RlhWckRvbUxlNFZ5X3ZJWmFSWVlHV1JuRFVTRVl2YWxmVXZMT1BtNTdPQTBUNDFJOEg3cVVZNjg1cnBMa3RaWnBteVdmX1VRbFl2ZF94SFhpNUFyY1YyT2NWOHBrRGZIdE1jOGVjb1U3UHp2eUNkZzlzT0RvNnc?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-09"
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5KTjRNTEpGX1VhRVgxbDhOMDRQbEd4eTBGbW9UVTRoYWRrUDJZbzVTeTRKRTlfVmZCTm13NUZ6Q1U2aFZCRlV6WG1ZYnZHM2VkSFdrQy0xQ1dOZnV6cHZEYzg4SXlQeXRsQUd6a3dFU2hpZw?oc=5",
+      "tag": "國際動態",
+      "date": "2026-12-14"
     },
     {
-      "title": "外送專法上路百日，Uber Eats 訂單量下滑 11％",
+      "title": "DoorDash 擴大無人機配送服務，預計 2027 年進駐費城",
       "summary": [
-        "外送專法實施滿百日，市場數據顯示訂單量出現明顯波動。",
-        "法規變動對平台營運與外送員接單量產生直接影響。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5yM3NmWFNqTFpBRUdjXzRDdEFOUGhUR2tNUURaOEhoVzdkQVNHZmVrbi1oWGRQMnRaVGdEem1oRGczYjJyd3B1T2tHOWREZ0lpUm5BN0RNZnJVQU03WkMw0gFfQVVfeXFMTnIzc2ZYU2pMWkFFR2NfNEN0QU5QaFRHa01RRFo4SGhXN2RBU0dmZWtuLWhYZFAydFpUZ0R6bWhEZzNiMnJ3cHVPa0c5ZERnSWlSbkE3RE1mclVBTTdaQzA?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-10"
-    },
-    {
-      "title": "DoorDash 遭判賠 1.31 億美元欠薪，創監管和解紀錄",
-      "summary": [
-        "DoorDash 因未支付外送員薪資，面臨高達 1.31 億美元的監管和解金。",
-        "此案凸顯國際間對外送平台勞工權益保障的重視與執法力度。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQZllVTjZEa3RPcEloTEoydDJIOGx2R1l6cEMzeGp5cGFFOXJmZDJUVER0Y1ZybUFKdW43Q1RyUWF2RWFsTUVKektJeEF1ZXpUcnlWZkVNRXFDQkxBengxS3NQcmRhTHh3SUhfOWtnWGxqS1JaM1UzUkpkOHZrbDkxSmRUTTcxcmhlSlN5UkJIOTNubS03ZWhabjU0OHBGWmxoUHo4ekgxQ3dXX2NCall6bndUOGI4NzlqOTluQnFkZ1VjQQ?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-13"
-    },
-    {
-      "title": "DoorDash 擴大無人機配送服務，預計 2027 年進駐多城",
-      "summary": [
-        "DoorDash 與 Wing 合作，計畫於 2027 年在費城、奧蘭多等地推行無人機外送。",
-        "無人機技術正逐步從測試階段邁向商業化應用。"
+        "DoorDash 持續與 Wing 合作，擴大無人機配送服務範圍。",
+        "計畫於 2027 年在費城等多個城市推行無人機外送，提升配送效率。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcGZBSXpPTDJsVzVKN252cjZrc0hCTThOOElYUlhUY3NxRUsyVm5US1VYdXRmcmN2VFByYVY3ZzhmWUNaeF9IekZlTjlIcW1Wa1BLVENqT01DRS1Scm1Ub1RBa0g4bnVQNmZvcV95MTN2aFQ0XzZEckNtTnJsSElBeTljdWhVOGo2SzZHeGdXT0xWZEs1MlM2R2ZMcjZLb3VNMlJROUNLY2pFT3lDeVJGTi1URU1oZ3U1?oc=5",
       "tag": "國際動態",
       "date": "2026-12-09"
     },
     {
-      "title": "紐約市外送員欠薪案：和解金不僅限於補發工資",
+      "title": "外送員工作風險：美國發生外送員因導航錯誤引發的意外事件",
       "summary": [
-        "紐約市針對外送平台欠薪問題達成大規模和解，保障外送員權益。",
-        "和解內容包含補發薪資及後續的勞動條件改善要求。"
+        "報導指出外送員在執行任務時，因導航錯誤可能面臨的突發狀況與安全風險。",
+        "提醒外送員在陌生路段應保持警覺，並關注平台導航系統的準確性。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPZllIMjRDRU5obTNaTDNHZEFOcUlqZk5vcGtQWk9HekItV2tuWm9GeHBRUzBPYnY0SkxGZVRBcF90cEhWUTRCcnJLOTZCa0lxVVJmNm92RUs5SXNWSTB4aURuQkcxb3A4TXhHU0tINGdSZ1NBeUxMaDdwX1VHeFhFZG9JRHpqTnI3d1NaanZ1c0JudDdXa1pidHRvQVZrUzZTaG8xQ2YtbGxYVUlLX2xWUjhONEE2UGh1UlV0U2tLZFdqcmJta1NJMDFIdzlNeEp0LXBIQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQNVR5Rmo5NjRZMGtpaGFzQ2ZmOU9wZlNsSjRCVzcyME1zX1A2RWplOEZSNWJkbTdJNmZpMTZKUU5ET0ZaR1RmTmZzbEtGMGZqNWxHc3Z4THNiUUN0bWJkeGlTNkdHcnJpaTVPenp3aXppSUdVS2ZCYWg2U2xnekQ5Q1E4bXpVODQ?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-12"
-    },
-    {
-      "title": "外送員工作實錄：紐約街頭的數位勞工困境",
-      "summary": [
-        "外媒深入報導外送員在應用程式演算法下的工作日常。",
-        "探討外送員面臨的工時壓力、薪資不穩定及數位監控挑戰。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTjdRX1NTWTJTMDJVWTBOQW9ubGJhbzVBZ003NG9BdE1UV0lmdnVUMzIyRmFJRHplS1N0LS14ZFR0TUZudVlKQ2pheXRCWEs3WTVGMU9yTnN5TzQ3dWwtdGRrZkMxaXpUdE00Nk1uNDNZQml5NGw0OEFTODd0VG1IRlBPS011RXZmalloQWJSaUdJMndOUFRHMA?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-10"
     }
   ]
 }
