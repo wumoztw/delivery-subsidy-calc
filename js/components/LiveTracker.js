@@ -4,12 +4,15 @@
   C['live-tracker'] = {
     name: 'LiveTracker',
     setup() {
-      const ctx = root.Vue.inject('dsc');
+      const ctx = root.Vue.inject('dsc') || {};
+      const activeOrders = ctx.activeOrders || root.Vue.ref([]);
+      const completedOrders = ctx.completedOrders || root.Vue.ref([]);
+      const nowTick = ctx.nowTick || root.Vue.ref(Date.now());
       const elapsedLabel = (startMs) => {
-        const diff = Math.max(0, Math.floor((ctx.nowTick.value - startMs) / 60000));
+        const diff = Math.max(0, Math.floor((nowTick.value - startMs) / 60000));
         return diff + ' 分';
       };
-      return Object.assign({}, ctx, { elapsedLabel });
+      return Object.assign({}, ctx, { activeOrders, completedOrders, elapsedLabel });
     },
     template: `
 <section aria-label="即時接單打卡器" class="bg-ink-0/95 border border-ink-300 rounded-2xl p-3 sm:p-4 shadow-lg space-y-2.5">
