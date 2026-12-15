@@ -71,12 +71,20 @@
     };
   }
 
+  function settleIndividual(completedOrders, calcLib) {
+    return completedOrders.map(function (o) {
+      return buildSettlement([o], calcLib);
+    });
+  }
+
   return {
     formatHHMM: formatHHMM,
     createOrder: createOrder,
     completeOrder: completeOrder,
     cancelOrder: cancelOrder,
     shouldAutoSettle: shouldAutoSettle,
-    buildSettlement: buildSettlement
+    buildSettlement: buildSettlement,
+    settleBatch: buildSettlement,
+    settleIndividual: settleIndividual
   };
 });

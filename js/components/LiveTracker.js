@@ -64,6 +64,24 @@
       </div>
     </div>
   </div>
+
+  <div v-if="activeOrders.length === 0 && completedOrders.length >= 2" class="pt-2 border-t border-ink-200 space-y-2">
+    <p class="text-xs font-semibold text-ink-900">已完成 {{ completedOrders.length }} 張訂單，請選擇結算方式：</p>
+    <div class="flex flex-wrap gap-2">
+      <button
+        @click="settleAsStacked"
+        class="flex-1 min-w-[140px] px-3 py-2 rounded-xl bg-jade-700 hover:bg-jade-500 text-ink-50 font-bold text-xs transition shadow"
+      >
+        合併為夾單（1 筆）
+      </button>
+      <button
+        @click="settleAsIndependent"
+        class="flex-1 min-w-[140px] px-3 py-2 rounded-xl bg-ink-200 hover:bg-ink-300 text-ink-950 font-bold text-xs border border-ink-300 transition"
+      >
+        拆成獨立單（{{ completedOrders.length }} 筆）
+      </button>
+    </div>
+  </div>
 </section>
 `
   };

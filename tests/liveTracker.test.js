@@ -57,4 +57,23 @@ describe('即時接單／完成打卡器 (LiveTracker)', () => {
     assert.equal(settlement.stacks, 2);
     assert.equal(settlement.serviceMins, 35);
   });
+
+  it('settleIndividual：將多張已完成訂單拆成各自獨立的結算草稿', () => {
+    const t1Start = new Date(2026, 0, 1, 14, 5, 0).getTime();
+    const t2Start = new Date(2026, 0, 1, 14, 10, 0).getTime();
+    const t1End = new Date(2026, 0, 1, 14, 32, 0).getTime();
+    const t2End = new Date(2026, 0, 1, 14, 40, 0).getTime();
+
+    const o1 = LiveTracker.createOrder(1, t1Start);
+    const o2 = LiveTracker.createOrder(2, t2Start);
+    let active = [o1, o2];
+    let completed = [];
+    ({ activeOrders: active, completedOrders: completed } = LiveTracker.completeOrder(active, completed, o1.id, t1End));
+    ({ activeOrders: active, completedOrders: completed } = LiveTracker.completeOrder(active, completed, o2.id, t2End));
+
+    const drafts = LiveTracker.settleIndividual(completed, DeliveryCalc);
+    assert.equal(drafts.length, 2);
+    assert.deepEqual(drafts[0], { orderTimes: '14:05-14:32', stacks: 1, serviceMins: 27 });
+    assert.deepEqual(drafts[1], { orderTimes: '14:10-14:40', stacks: 1, serviceMins: 30 });
+  });
 });

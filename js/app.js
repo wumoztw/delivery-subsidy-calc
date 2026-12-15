@@ -92,6 +92,7 @@
         const LIVE_TRACKER_KEY = 'dsc_live_tracker_v1';
         const activeOrders = ref([]);
         const completedOrders = ref([]);
+        const settlementQueue = ref([]);
         const trackerNextSeq = ref(1);
         const nowTick = ref(Date.now());
         try {
@@ -113,10 +114,7 @@
         }, { deep: true });
         setInterval(() => { nowTick.value = Date.now(); }, 30000);
 
-        const settleCompletedBatch = () => {
-          const LT = window.LiveTracker;
-          if (!LT || !LT.shouldAutoSettle(activeOrders.value, completedOrders.value)) return;
-          const settlement = LT.buildSettlement(completedOrders.value, window.DeliveryCalc);
+        const openManualModalWithDraft = (settlement) => {
           newTrip.value = {
             duration: settlement.serviceMins || '',
             distance: '',
@@ -131,9 +129,46 @@
             orderTimes: settlement.orderTimes || '',
             date: nowLocal()
           };
+          showManualModal.value = true;
+        };
+
+        const settleAsStacked = () => {
+          const LT = window.LiveTracker;
+          if (!LT || completedOrders.value.length === 0) return;
+          const settlement = LT.buildSettlement(completedOrders.value, window.DeliveryCalc);
           completedOrders.value = [];
           trackerNextSeq.value = 1;
-          showManualModal.value = true;
+          openManualModalWithDraft(settlement);
+        };
+
+        const settleAsIndependent = () => {
+          const LT = window.LiveTracker;
+          if (!LT || completedOrders.value.length === 0) return;
+          const drafts = LT.settleIndividual(completedOrders.value, window.DeliveryCalc);
+          completedOrders.value = [];
+          trackerNextSeq.value = 1;
+          if (drafts.length > 0) {
+            settlementQueue.value = drafts.slice(1);
+            openManualModalWithDraft(drafts[0]);
+          }
+        };
+
+        watch(showManualModal, (isOpen, wasOpen) => {
+          if (wasOpen && !isOpen && settlementQueue.value.length > 0) {
+            const nextDraft = settlementQueue.value[0];
+            settlementQueue.value = settlementQueue.value.slice(1);
+            setTimeout(() => {
+              openManualModalWithDraft(nextDraft);
+            }, 50);
+          }
+        });
+
+        const settleCompletedBatch = () => {
+          const LT = window.LiveTracker;
+          if (!LT || !LT.shouldAutoSettle(activeOrders.value, completedOrders.value)) return;
+          if (completedOrders.value.length === 1) {
+            settleAsStacked();
+          }
         };
 
         const trackerAcceptOrder = () => {
@@ -879,6 +914,7 @@
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
           activeOrders, completedOrders, nowTick, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
+          settleAsStacked, settleAsIndependent,
           copyBtnText, reportCopyMode, customPhysicalHours,
           vehicleMode, setGlobalVehicleMode, currentVehicleConfig, totalVehicleCost, netTotalIncome, netHourlyRate, simVehicleMode, setVehicleMode, tacticsGuideTab, sim, simResult, simVehicleCompare, simGuidePreview, simScenarioA, simScenarioAResult, saveSimScenarioA, clearSimScenarioA, loadSimFromRecords, simNotice,
           totalPhysicalMins, totalPhysicalHours, totalStatutoryMins, totalStatutoryHours, totalOrdersCount,
