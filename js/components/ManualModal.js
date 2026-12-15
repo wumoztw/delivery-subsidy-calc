@@ -4,7 +4,12 @@
   const C = (root.DSCComponents = root.DSCComponents || {});
   C['manual-modal'] = {
     name: 'ManualModal',
-    setup() { return root.Vue.inject('dsc'); },
+    setup() {
+      const ctx = root.Vue.inject('dsc') || {};
+      const acceptOrder = ctx.acceptOrder || ctx.trackerAcceptOrder || (() => {});
+      const activeOrders = ctx.activeOrders || root.Vue.ref([]);
+      return Object.assign({}, ctx, { acceptOrder, activeOrders });
+    },
     template: `
 <!-- 彈窗 2：手動新增單筆彈窗 -->
 <div v-if="showManualModal" v-cloak class="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink-0/50 backdrop-blur-sm">
@@ -75,9 +80,13 @@
       </div>
     </div>
 
-    <div class="flex gap-2 pt-2">
+    <div class="flex gap-2 pt-2 flex-wrap">
       <button @click="addTripFromModal" class="flex-1 py-2.5 rounded-xl bg-jade-700 active:bg-jade-500 hover:bg-jade-500 text-ink-50 font-bold text-xs transition shadow">
         加入訂單清單
+      </button>
+      <button type="button" @click="acceptOrder()" class="px-3 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-200 font-bold text-xs transition flex items-center gap-1.5">
+        <span>＋ 先接新單</span>
+        <span v-if="activeOrders.length > 0" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-100 text-[10px] font-mono">進行中 {{ activeOrders.length }} 單</span>
       </button>
       <button @click="showManualModal = false" class="px-4 py-2.5 rounded-xl bg-ink-200 hover:bg-ink-300 text-ink-800 text-xs border border-ink-300 transition">
         取消
