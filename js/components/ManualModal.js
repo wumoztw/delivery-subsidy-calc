@@ -14,12 +14,18 @@
 <!-- 彈窗 2：手動新增單筆彈窗 -->
 <div v-if="showManualModal" v-cloak class="fixed inset-0 z-50 flex items-center justify-center p-3 bg-ink-0/50 backdrop-blur-sm">
   <div class="bg-ink-0 border border-ink-300 rounded-2xl w-full max-w-lg p-5 space-y-4 shadow-2xl overflow-y-auto max-h-[90vh]">
-    <div class="flex items-center justify-between border-b border-ink-200 pb-3">
-      <div class="flex items-center gap-2">
-        <span class="text-xl">✏️</span>
-        <h3 class="text-sm sm:text-base font-bold text-ink-950">手動新增單筆行程</h3>
+    <div class="flex items-center justify-between gap-2 border-b border-ink-200 pb-3">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-xl shrink-0">✏️</span>
+        <h3 class="text-sm sm:text-base font-bold text-ink-950 truncate">手動新增單筆行程</h3>
       </div>
-      <button @click="showManualModal = false" class="text-ink-700 hover:text-ink-900 text-lg">✕</button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" @click="acceptOrder()" class="px-2.5 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-200 font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap">
+          <span>＋ 先接新單</span>
+          <span v-if="activeOrders.length > 0" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-100 text-[10px] font-mono">進行中 {{ activeOrders.length }} 單</span>
+        </button>
+        <button @click="showManualModal = false" class="text-ink-700 hover:text-ink-900 text-lg px-1">✕</button>
+      </div>
     </div>
 
     <div class="grid grid-cols-2 gap-3 text-xs">
@@ -83,10 +89,6 @@
     <div class="flex gap-2 pt-2 flex-wrap">
       <button @click="addTripFromModal" class="flex-1 py-2.5 rounded-xl bg-jade-700 active:bg-jade-500 hover:bg-jade-500 text-ink-50 font-bold text-xs transition shadow">
         加入訂單清單
-      </button>
-      <button type="button" @click="acceptOrder()" class="px-3 py-2.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-200 font-bold text-xs transition flex items-center gap-1.5">
-        <span>＋ 先接新單</span>
-        <span v-if="activeOrders.length > 0" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-100 text-[10px] font-mono">進行中 {{ activeOrders.length }} 單</span>
       </button>
       <button @click="showManualModal = false" class="px-4 py-2.5 rounded-xl bg-ink-200 hover:bg-ink-300 text-ink-800 text-xs border border-ink-300 transition">
         取消
