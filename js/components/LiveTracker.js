@@ -8,14 +8,31 @@
       const activeOrders = ctx.activeOrders || root.Vue.ref([]);
       const completedOrders = ctx.completedOrders || root.Vue.ref([]);
       const nowTick = ctx.nowTick || root.Vue.ref(Date.now());
+      const order25mAlert = ctx.order25mAlert || root.Vue.ref(null);
+      const dismissOrder25mAlert = ctx.dismissOrder25mAlert || (() => {});
       const elapsedLabel = (startMs) => {
         const diff = Math.max(0, Math.floor((nowTick.value - startMs) / 60000));
         return diff + ' 分';
       };
-      return Object.assign({}, ctx, { activeOrders, completedOrders, elapsedLabel });
+      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel });
     },
     template: `
 <section aria-label="即時接單打卡器" class="bg-ink-0/95 border border-ink-300 rounded-2xl p-3 sm:p-4 shadow-lg space-y-2.5">
+  <div
+    v-if="order25mAlert"
+    role="alert"
+    class="flex items-center justify-between gap-2 rounded-xl border-2 border-amber-400 bg-amber-500/20 px-3 py-2.5 text-xs shadow"
+  >
+    <div class="min-w-0 font-bold text-amber-200">
+      ⏰ 第一張單已達 25 分鐘！（{{ order25mAlert.startTime }} 接單）
+    </div>
+    <button
+      @click="dismissOrder25mAlert"
+      class="shrink-0 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-ink-950 font-bold text-xs transition shadow"
+    >
+      知道了
+    </button>
+  </div>
   <div class="flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 min-w-0">
       <span class="text-base">🛵</span>

@@ -95,6 +95,7 @@
         const settlementQueue = ref([]);
         const trackerNextSeq = ref(1);
         const nowTick = ref(Date.now());
+        const order25mAlert = ref(null);
         try {
           const savedTracker = JSON.parse(localStorage.getItem(LIVE_TRACKER_KEY) || 'null');
           if (savedTracker && typeof savedTracker === 'object') {
@@ -112,7 +113,40 @@
             }));
           } catch (e) {}
         }, { deep: true });
-        setInterval(() => { nowTick.value = Date.now(); }, 30000);
+        const check25mReminder = () => {
+          const first = activeOrders.value[0];
+          if (!first) return;
+          const elapsedMs = nowTick.value - first.startMs;
+          if (elapsedMs >= 25 * 60 * 1000 && !first.reminded25m) {
+            first.reminded25m = true;
+            order25mAlert.value = {
+              orderId: first.id,
+              startTime: first.startHHMM,
+              elapsedMins: Math.floor(elapsedMs / 60000)
+            };
+            try {
+              if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+                navigator.vibrate([200, 100, 200]);
+              }
+            } catch (e) {}
+          }
+        };
+        const dismissOrder25mAlert = () => {
+          order25mAlert.value = null;
+        };
+        check25mReminder();
+        setInterval(() => {
+          nowTick.value = Date.now();
+          check25mReminder();
+        }, 30000);
+        if (typeof document !== 'undefined') {
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              nowTick.value = Date.now();
+              check25mReminder();
+            }
+          });
+        }
 
         const openManualModalWithDraft = (settlement) => {
           newTrip.value = {
@@ -913,7 +947,7 @@
           activeTab, showSettings, timeOfDay, routeProgress, rate, rateMode, rateScheduleHint, displayRateText, statutoryMode, statutoryModeLabel, trips, visibleTrips, newTrip, storageStatus,
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
-          activeOrders, completedOrders, nowTick, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
+          activeOrders, completedOrders, nowTick, order25mAlert, dismissOrder25mAlert, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
           settleAsStacked, settleAsIndependent,
           copyBtnText, reportCopyMode, customPhysicalHours,
           vehicleMode, setGlobalVehicleMode, currentVehicleConfig, totalVehicleCost, netTotalIncome, netHourlyRate, simVehicleMode, setVehicleMode, tacticsGuideTab, sim, simResult, simVehicleCompare, simGuidePreview, simScenarioA, simScenarioAResult, saveSimScenarioA, clearSimScenarioA, loadSimFromRecords, simNotice,
