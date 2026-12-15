@@ -20,9 +20,9 @@
         <h3 class="text-sm sm:text-base font-bold text-ink-950 truncate">手動新增單筆行程</h3>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" @click="acceptOrder()" class="px-2.5 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-200 font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap">
+        <button type="button" @click="acceptOrder()" class="px-2.5 py-1.5 rounded-xl bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-black font-bold text-xs transition flex items-center gap-1.5 whitespace-nowrap">
           <span>＋ 先接新單</span>
-          <span v-if="activeOrders.length > 0" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-100 text-[10px] font-mono">進行中 {{ activeOrders.length }} 單</span>
+          <span v-if="activeOrders.length > 0" class="px-1.5 py-0.5 rounded-full bg-amber-500/20 text-black text-[10px] font-mono">進行中 {{ activeOrders.length }} 單</span>
         </button>
         <button @click="showManualModal = false" class="text-ink-700 hover:text-ink-900 text-lg px-1">✕</button>
       </div>
