@@ -58,14 +58,14 @@
     <div
       v-for="order in activeOrders"
       :key="order.id"
-      class="flex items-center justify-between gap-2 bg-ink-50 border border-ink-200 rounded-xl px-3 py-2 text-xs"
+      class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-ink-50 border border-ink-200 rounded-xl px-3 py-2 text-xs"
     >
-      <div class="flex items-center gap-2 min-w-0 font-mono">
+      <div class="flex items-center gap-2 font-mono whitespace-nowrap">
         <span class="px-1.5 py-0.5 rounded bg-jade-700/20 text-jade-500 font-bold">#{{ order.seq }}</span>
         <span class="text-ink-950 font-semibold">{{ order.startHHMM }} 接單</span>
-        <span class="text-[11px] text-ink-600 truncate">已跑 {{ elapsedLabel(order.startMs) }}</span>
+        <span class="text-[11px] text-ink-600">已跑 {{ elapsedLabel(order.startMs) }}</span>
       </div>
-      <div class="flex items-center gap-1.5 shrink-0">
+      <div class="flex items-center justify-end gap-1.5 shrink-0">
         <button
           @click="trackerCompleteOrder(order.id)"
           class="px-2.5 py-1 rounded-lg bg-jade-700 hover:bg-jade-500 text-ink-50 font-bold text-[11px] transition"
