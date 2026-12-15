@@ -1,0 +1,67 @@
+(function (root) {
+  'use strict';
+  const C = (root.DSCComponents = root.DSCComponents || {});
+  C['live-tracker'] = {
+    name: 'LiveTracker',
+    setup() {
+      const ctx = root.Vue.inject('dsc');
+      const elapsedLabel = (startMs) => {
+        const diff = Math.max(0, Math.floor((ctx.nowTick.value - startMs) / 60000));
+        return diff + ' 分';
+      };
+      return Object.assign({}, ctx, { elapsedLabel });
+    },
+    template: `
+<section aria-label="即時接單打卡器" class="bg-ink-0/95 border border-ink-300 rounded-2xl p-3 sm:p-4 shadow-lg space-y-2.5">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <span class="text-base">🛵</span>
+      <div class="min-w-0">
+        <h2 class="text-xs sm:text-sm font-bold text-ink-950 truncate">即時接單／完成打卡器</h2>
+        <p class="text-[11px] text-ink-600 truncate">
+          <template v-if="activeOrders.length === 0 && completedOrders.length === 0">支援單張與多疊單，全部送達後自動結算</template>
+          <template v-else-if="activeOrders.length > 0 && completedOrders.length > 0">進行中 {{ activeOrders.length }} 單 · 本批已完成 {{ completedOrders.length }} 單</template>
+          <template v-else-if="activeOrders.length > 0">進行中 {{ activeOrders.length }} 單</template>
+          <template v-else>本批已完成 {{ completedOrders.length }} 單</template>
+        </p>
+      </div>
+    </div>
+    <button
+      @click="trackerAcceptOrder"
+      class="shrink-0 px-3.5 py-2 rounded-xl bg-jade-700 hover:bg-jade-500 active:bg-jade-500 text-ink-50 font-bold text-xs transition shadow flex items-center gap-1"
+    >
+      <span>＋ 接單</span>
+    </button>
+  </div>
+
+  <div v-if="activeOrders.length > 0" class="space-y-1.5 pt-1 border-t border-ink-200">
+    <div
+      v-for="order in activeOrders"
+      :key="order.id"
+      class="flex items-center justify-between gap-2 bg-ink-50 border border-ink-200 rounded-xl px-3 py-2 text-xs"
+    >
+      <div class="flex items-center gap-2 min-w-0 font-mono">
+        <span class="px-1.5 py-0.5 rounded bg-jade-700/20 text-jade-500 font-bold">#{{ order.seq }}</span>
+        <span class="text-ink-950 font-semibold">{{ order.startHHMM }} 接單</span>
+        <span class="text-[11px] text-ink-600 truncate">已跑 {{ elapsedLabel(order.startMs) }}</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button
+          @click="trackerCompleteOrder(order.id)"
+          class="px-2.5 py-1 rounded-lg bg-jade-700 hover:bg-jade-500 text-ink-50 font-bold text-[11px] transition"
+        >
+          完成
+        </button>
+        <button
+          @click="trackerCancelOrder(order.id)"
+          class="px-2.5 py-1 rounded-lg bg-ink-200 hover:bg-crimson-500/20 hover:text-crimson-500 text-ink-700 text-[11px] border border-ink-300 transition"
+        >
+          取消／轉單
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+`
+  };
+})(window);

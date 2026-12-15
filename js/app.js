@@ -88,6 +88,82 @@
         const showManualModal = ref(false);
         const pasteText = ref('');
 
+        // 即時接單／完成打卡器
+        const LIVE_TRACKER_KEY = 'dsc_live_tracker_v1';
+        const activeOrders = ref([]);
+        const completedOrders = ref([]);
+        const trackerNextSeq = ref(1);
+        const nowTick = ref(Date.now());
+        try {
+          const savedTracker = JSON.parse(localStorage.getItem(LIVE_TRACKER_KEY) || 'null');
+          if (savedTracker && typeof savedTracker === 'object') {
+            if (Array.isArray(savedTracker.activeOrders)) activeOrders.value = savedTracker.activeOrders;
+            if (Array.isArray(savedTracker.completedOrders)) completedOrders.value = savedTracker.completedOrders;
+            if (typeof savedTracker.nextSeq === 'number' && savedTracker.nextSeq >= 1) trackerNextSeq.value = savedTracker.nextSeq;
+          }
+        } catch (e) {}
+        watch([activeOrders, completedOrders, trackerNextSeq], () => {
+          try {
+            localStorage.setItem(LIVE_TRACKER_KEY, JSON.stringify({
+              activeOrders: activeOrders.value,
+              completedOrders: completedOrders.value,
+              nextSeq: trackerNextSeq.value
+            }));
+          } catch (e) {}
+        }, { deep: true });
+        setInterval(() => { nowTick.value = Date.now(); }, 30000);
+
+        const settleCompletedBatch = () => {
+          const LT = window.LiveTracker;
+          if (!LT || !LT.shouldAutoSettle(activeOrders.value, completedOrders.value)) return;
+          const settlement = LT.buildSettlement(completedOrders.value, window.DeliveryCalc);
+          newTrip.value = {
+            duration: settlement.serviceMins || '',
+            distance: '',
+            baseFare: '',
+            boostFare: '',
+            basePay: '',
+            tips: '',
+            incentives: '',
+            points: '',
+            stacks: settlement.stacks || 1,
+            merchant: '',
+            orderTimes: settlement.orderTimes || '',
+            date: nowLocal()
+          };
+          completedOrders.value = [];
+          trackerNextSeq.value = 1;
+          showManualModal.value = true;
+        };
+
+        const trackerAcceptOrder = () => {
+          const LT = window.LiveTracker;
+          if (!LT) return;
+          const order = LT.createOrder(trackerNextSeq.value, Date.now());
+          trackerNextSeq.value += 1;
+          activeOrders.value = activeOrders.value.concat([order]);
+          nowTick.value = Date.now();
+        };
+
+        const trackerCompleteOrder = (id) => {
+          const LT = window.LiveTracker;
+          if (!LT) return;
+          const res = LT.completeOrder(activeOrders.value, completedOrders.value, id, Date.now());
+          activeOrders.value = res.activeOrders;
+          completedOrders.value = res.completedOrders;
+          settleCompletedBatch();
+        };
+
+        const trackerCancelOrder = (id) => {
+          const LT = window.LiveTracker;
+          if (!LT) return;
+          activeOrders.value = LT.cancelOrder(activeOrders.value, id);
+          if (activeOrders.value.length === 0 && completedOrders.value.length === 0) {
+            trackerNextSeq.value = 1;
+          }
+          settleCompletedBatch();
+        };
+
         const copyBtnText = ref('複製完整社團戰報');
         const reportCopyMode = ref('full');
         const customPhysicalHours = ref(null);
@@ -802,6 +878,7 @@
           activeTab, showSettings, timeOfDay, routeProgress, rate, rateMode, rateScheduleHint, displayRateText, statutoryMode, statutoryModeLabel, trips, visibleTrips, newTrip, storageStatus,
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
+          activeOrders, completedOrders, nowTick, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
           copyBtnText, reportCopyMode, customPhysicalHours,
           vehicleMode, setGlobalVehicleMode, currentVehicleConfig, totalVehicleCost, netTotalIncome, netHourlyRate, simVehicleMode, setVehicleMode, tacticsGuideTab, sim, simResult, simVehicleCompare, simGuidePreview, simScenarioA, simScenarioAResult, saveSimScenarioA, clearSimScenarioA, loadSimFromRecords, simNotice,
           totalPhysicalMins, totalPhysicalHours, totalStatutoryMins, totalStatutoryHours, totalOrdersCount,

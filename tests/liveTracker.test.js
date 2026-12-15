@@ -1,0 +1,60 @@
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+const LiveTracker = require('../js/liveTracker.js');
+const DeliveryCalc = require('../js/calc.js');
+
+describe('即時接單／完成打卡器 (LiveTracker)', () => {
+  it('formatHHMM 正確格式化補零時間', () => {
+    const d = new Date(2026, 0, 1, 9, 5, 0);
+    assert.equal(LiveTracker.formatHHMM(d.getTime()), '09:05');
+  });
+
+  it('單張訂單：接單 -> 完成 -> 自動結算', () => {
+    const t1 = new Date(2026, 0, 1, 14, 5, 0).getTime();
+    const t2 = new Date(2026, 0, 1, 14, 32, 0).getTime();
+
+    const o1 = LiveTracker.createOrder(1, t1);
+    assert.equal(o1.seq, 1);
+    assert.equal(o1.startHHMM, '14:05');
+
+    const { activeOrders, completedOrders } = LiveTracker.completeOrder([o1], [], o1.id, t2);
+    assert.equal(activeOrders.length, 0);
+    assert.equal(completedOrders.length, 1);
+    assert.equal(LiveTracker.shouldAutoSettle(activeOrders, completedOrders), true);
+
+    const settlement = LiveTracker.buildSettlement(completedOrders, DeliveryCalc);
+    assert.equal(settlement.orderTimes, '14:05-14:32');
+    assert.equal(settlement.stacks, 1);
+    assert.equal(settlement.serviceMins, 27);
+  });
+
+  it('疊單模式：重疊區間取聯集工時，取消／轉單不計入完成數', () => {
+    const t1Start = new Date(2026, 0, 1, 14, 5, 0).getTime();
+    const t2Start = new Date(2026, 0, 1, 14, 10, 0).getTime();
+    const t3Start = new Date(2026, 0, 1, 14, 15, 0).getTime();
+    const t1End = new Date(2026, 0, 1, 14, 32, 0).getTime();
+    const t2End = new Date(2026, 0, 1, 14, 40, 0).getTime();
+
+    const o1 = LiveTracker.createOrder(1, t1Start);
+    const o2 = LiveTracker.createOrder(2, t2Start);
+    const o3 = LiveTracker.createOrder(3, t3Start);
+
+    // 取消第 3 單
+    let active = LiveTracker.cancelOrder([o1, o2, o3], o3.id);
+    assert.equal(active.length, 2);
+
+    // 完成第 1 單，尚未全部完成
+    let completed = [];
+    ({ activeOrders: active, completedOrders: completed } = LiveTracker.completeOrder(active, completed, o1.id, t1End));
+    assert.equal(LiveTracker.shouldAutoSettle(active, completed), false);
+
+    // 完成第 2 單，觸發自動結算
+    ({ activeOrders: active, completedOrders: completed } = LiveTracker.completeOrder(active, completed, o2.id, t2End));
+    assert.equal(LiveTracker.shouldAutoSettle(active, completed), true);
+
+    const settlement = LiveTracker.buildSettlement(completed, DeliveryCalc);
+    assert.equal(settlement.orderTimes, '14:05-14:32, 14:10-14:40');
+    assert.equal(settlement.stacks, 2);
+    assert.equal(settlement.serviceMins, 35);
+  });
+});
