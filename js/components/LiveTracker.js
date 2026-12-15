@@ -23,7 +23,7 @@
     role="alert"
     class="flex items-center justify-between gap-2 rounded-xl border-2 border-amber-400 bg-amber-500/20 px-3 py-2.5 text-xs shadow"
   >
-    <div class="min-w-0 font-bold text-amber-200">
+    <div class="min-w-0 font-bold text-black">
       ⏰ 第一張單已達 25 分鐘！（{{ order25mAlert.startTime }} 接單）
     </div>
     <button
