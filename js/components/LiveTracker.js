@@ -50,9 +50,12 @@
         const totalTodayMins = savedTodayMins + activeMins + completedMins;
         const totalTodayOrders = savedTodayOrders + activeList.length + completedList.length;
         const pct = Math.min(100, Math.round((totalTodayMins / 420) * 100));
+        const hours = Math.floor(totalTodayMins / 60);
+        const mins = totalTodayMins % 60;
+        const over420Mins = Math.max(0, totalTodayMins - 420);
         const effectiveRate = Number((rate && rate.value) || (legalRate && legalRate.value) || 245) || 245;
         const estGuarantee = Math.round(totalTodayMins * (effectiveRate / 60));
-        return { totalTodayMins, totalTodayOrders, pct, estGuarantee };
+        return { totalTodayMins, totalTodayOrders, pct, estGuarantee, hours, mins, over420Mins };
       });
       return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel, todayProgress });
     },
@@ -97,9 +100,15 @@
   </div>
 
   <div class="rounded-xl border border-ink-200 bg-ink-50/90 px-3 py-2 text-[11px] sm:text-xs text-ink-800 space-y-1.5">
-    <div class="flex items-center justify-between gap-2">
-      <span class="font-bold text-ink-950">今日 7 小時不斷單進度</span>
-      <span class="font-mono text-ink-700">今日累積 {{ todayProgress.totalTodayMins }} / 420 分鐘 ({{ todayProgress.pct }}%)</span>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5">
+        <span class="font-bold text-ink-950">今日不斷單累積</span>
+        <span
+          v-if="todayProgress.totalTodayMins > 420"
+          class="px-1.5 py-0.5 rounded bg-jade-700/15 text-jade-700 font-bold text-[10px]"
+        >已超過 7 小時 (+{{ todayProgress.over420Mins }} 分)</span>
+      </div>
+      <span class="font-mono text-ink-700">{{ todayProgress.hours }} 小時 {{ todayProgress.mins }} 分（{{ todayProgress.totalTodayMins }} 分鐘）</span>
     </div>
     <div class="w-full h-2 rounded-full bg-ink-200 overflow-hidden" role="progressbar" :aria-valuenow="todayProgress.pct" aria-valuemin="0" aria-valuemax="100">
       <div
