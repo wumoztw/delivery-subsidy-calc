@@ -14,7 +14,8 @@
         const diff = Math.max(0, Math.floor((nowTick.value - startMs) / 60000));
         return diff + ' 分';
       };
-      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel });
+      const showStrategy = root.Vue.ref(false);
+      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel, showStrategy });
     },
     template: `
 <section aria-label="即時接單打卡器" class="bg-ink-0/95 border border-ink-300 rounded-2xl p-3 sm:p-4 shadow-lg space-y-2.5">
@@ -46,12 +47,35 @@
         </p>
       </div>
     </div>
-    <button
-      @click="trackerAcceptOrder"
-      class="shrink-0 px-3.5 py-2 rounded-xl bg-jade-700 hover:bg-jade-500 active:bg-jade-500 text-ink-50 font-bold text-xs transition shadow flex items-center gap-1"
-    >
-      <span>＋ 接單</span>
-    </button>
+    <div class="flex items-center gap-1.5 shrink-0">
+      <button
+        type="button"
+        @click="showStrategy = !showStrategy"
+        :aria-expanded="showStrategy"
+        class="px-2.5 py-2 rounded-xl border border-ink-300 bg-ink-50 hover:bg-ink-100 text-ink-800 font-semibold text-xs transition flex items-center gap-1"
+      >
+        <span>📖 跑法</span>
+      </button>
+      <button
+        @click="trackerAcceptOrder"
+        class="px-3.5 py-2 rounded-xl bg-jade-700 hover:bg-jade-500 active:bg-jade-500 text-ink-50 font-bold text-xs transition shadow flex items-center gap-1"
+      >
+        <span>＋ 接單</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    v-if="showStrategy"
+    class="rounded-xl border border-ink-200 bg-ink-50/90 px-3 py-2.5 text-[11px] sm:text-xs text-ink-800 space-y-1"
+  >
+    <div class="font-bold text-ink-950">📖 7 小時腳踏車不斷單跑法</div>
+    <ul class="space-y-0.5 leading-relaxed">
+      <li><span class="font-semibold text-ink-950">時段：</span><span class="font-mono">10:30–14:00</span> ＋ <span class="font-mono">17:00–20:30</span>（避開 14:30–16:30 離峰）</li>
+      <li><span class="font-semibold text-ink-950">距離：</span>最佳 <span class="font-mono">0.8–1.8 km</span>（上限 <span class="font-mono">2.5 km</span> 內熱區），<span class="font-mono">&gt;2.5 km</span> 偏僻單跳過</li>
+      <li><span class="font-semibold text-ink-950">配速：</span><span class="font-mono">15 km/h</span> 順順騎；55 元內不搶快、送達即往熱區移動</li>
+      <li><span class="font-semibold text-ink-950">目標：</span>不斷單穩拿保底（<span class="font-mono">210–225 元/hr</span>），夾單／重疊單當紅利</li>
+    </ul>
   </div>
 
   <div v-if="activeOrders.length > 0" class="space-y-1.5 pt-1 border-t border-ink-200">
