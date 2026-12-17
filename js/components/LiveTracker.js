@@ -10,12 +10,51 @@
       const nowTick = ctx.nowTick || root.Vue.ref(Date.now());
       const order25mAlert = ctx.order25mAlert || root.Vue.ref(null);
       const dismissOrder25mAlert = ctx.dismissOrder25mAlert || (() => {});
+      const trips = ctx.trips || root.Vue.ref([]);
+      const rate = ctx.rate || root.Vue.ref(null);
+      const legalRate = ctx.legalRate || root.Vue.ref(245);
       const elapsedLabel = (startMs) => {
         const diff = Math.max(0, Math.floor((nowTick.value - startMs) / 60000));
         return diff + ' 分';
       };
-      const showStrategy = root.Vue.ref(false);
-      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel, showStrategy });
+      const todayProgress = root.Vue.computed(() => {
+        const now = nowTick.value;
+        const d = new Date(now);
+        const todayStr = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const list = Array.isArray(trips.value) ? trips.value : [];
+        let savedTodayMins = 0;
+        let savedTodayOrders = 0;
+        for (const t of list) {
+          if (t && t.date === todayStr) {
+            savedTodayMins += Number(t.duration ?? t.serviceMins ?? t.statutoryMins ?? 0) || 0;
+            savedTodayOrders += Number(t.stacks || 1) || 1;
+          }
+        }
+        const activeList = Array.isArray(activeOrders.value) ? activeOrders.value : [];
+        let activeMins = 0;
+        for (const o of activeList) {
+          if (o && typeof o.startMs === 'number') {
+            activeMins += Math.max(0, Math.floor((now - o.startMs) / 60000));
+          }
+        }
+        const completedList = Array.isArray(completedOrders.value) ? completedOrders.value : [];
+        let completedMins = 0;
+        for (const o of completedList) {
+          if (o) {
+            if (typeof o.duration === 'number') completedMins += o.duration;
+            else if (typeof o.endMs === 'number' && typeof o.startMs === 'number') {
+              completedMins += Math.max(0, Math.floor((o.endMs - o.startMs) / 60000));
+            }
+          }
+        }
+        const totalTodayMins = savedTodayMins + activeMins + completedMins;
+        const totalTodayOrders = savedTodayOrders + activeList.length + completedList.length;
+        const pct = Math.min(100, Math.round((totalTodayMins / 420) * 100));
+        const effectiveRate = Number((rate && rate.value) || (legalRate && legalRate.value) || 245) || 245;
+        const estGuarantee = Math.round(totalTodayMins * (effectiveRate / 60));
+        return { totalTodayMins, totalTodayOrders, pct, estGuarantee };
+      });
+      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel, todayProgress });
     },
     template: `
 <section aria-label="即時接單打卡器" class="bg-ink-0/95 border border-ink-300 rounded-2xl p-3 sm:p-4 shadow-lg space-y-2.5">
@@ -49,14 +88,6 @@
     </div>
     <div class="flex items-center gap-1.5 shrink-0">
       <button
-        type="button"
-        @click="showStrategy = !showStrategy"
-        :aria-expanded="showStrategy"
-        class="px-2.5 py-2 rounded-xl border border-ink-300 bg-ink-50 hover:bg-ink-100 text-ink-800 font-semibold text-xs transition flex items-center gap-1"
-      >
-        <span>📖 跑法</span>
-      </button>
-      <button
         @click="trackerAcceptOrder"
         class="px-3.5 py-2 rounded-xl bg-jade-700 hover:bg-jade-500 active:bg-jade-500 text-ink-50 font-bold text-xs transition shadow flex items-center gap-1"
       >
@@ -65,17 +96,21 @@
     </div>
   </div>
 
-  <div
-    v-if="showStrategy"
-    class="rounded-xl border border-ink-200 bg-ink-50/90 px-3 py-2.5 text-[11px] sm:text-xs text-ink-800 space-y-1"
-  >
-    <div class="font-bold text-ink-950">📖 7 小時腳踏車不斷單跑法</div>
-    <ul class="space-y-0.5 leading-relaxed">
-      <li><span class="font-semibold text-ink-950">時段：</span><span class="font-mono">10:30–14:00</span> ＋ <span class="font-mono">17:00–20:30</span>（避開 14:30–16:30 離峰）</li>
-      <li><span class="font-semibold text-ink-950">距離：</span>最佳 <span class="font-mono">0.8–1.8 km</span>（上限 <span class="font-mono">2.5 km</span> 內熱區），<span class="font-mono">&gt;2.5 km</span> 偏僻單跳過</li>
-      <li><span class="font-semibold text-ink-950">配速：</span><span class="font-mono">15 km/h</span> 順順騎；55 元內不搶快、送達即往熱區移動</li>
-      <li><span class="font-semibold text-ink-950">目標：</span>不斷單穩拿保底（<span class="font-mono">210–225 元/hr</span>），夾單／重疊單當紅利</li>
-    </ul>
+  <div class="rounded-xl border border-ink-200 bg-ink-50/90 px-3 py-2 text-[11px] sm:text-xs text-ink-800 space-y-1.5">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-bold text-ink-950">今日 7 小時不斷單進度</span>
+      <span class="font-mono text-ink-700">今日累積 {{ todayProgress.totalTodayMins }} / 420 分鐘 ({{ todayProgress.pct }}%)</span>
+    </div>
+    <div class="w-full h-2 rounded-full bg-ink-200 overflow-hidden" role="progressbar" :aria-valuenow="todayProgress.pct" aria-valuemin="0" aria-valuemax="100">
+      <div
+        class="h-full rounded-full bg-jade-700 transition-all duration-300"
+        :style="{ width: todayProgress.pct + '%' }"
+      ></div>
+    </div>
+    <div class="flex items-center justify-between text-[11px] text-ink-600 font-mono">
+      <span>今日 {{ todayProgress.totalTodayOrders }} 單</span>
+      <span>預估保底 \${{ todayProgress.estGuarantee }}</span>
+    </div>
   </div>
 
   <div v-if="activeOrders.length > 0" class="space-y-1.5 pt-1 border-t border-ink-200">
