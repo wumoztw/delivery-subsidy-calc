@@ -76,9 +76,9 @@
         </button>
         <button
           @click="trackerCancelOrder(order.id)"
-          class="px-2.5 py-1 rounded-lg bg-ink-200 hover:bg-crimson-500/20 hover:text-crimson-500 text-ink-700 text-[11px] border border-ink-300 transition"
+          class="px-1.5 py-0.5 rounded bg-ink-200 hover:bg-crimson-500/20 hover:text-crimson-500 text-ink-700 text-[10px] border border-ink-300 transition"
         >
-          取消／轉單
+          取消
         </button>
       </div>
     </div>
