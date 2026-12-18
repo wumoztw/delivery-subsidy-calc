@@ -5,90 +5,7 @@
   C['tab-dashboard'] = {
     name: 'TabDashboard',
     setup() {
-      const ctx = root.Vue.inject('dsc') || {};
-      const trips = ctx.trips || root.Vue.ref([]);
-      const activeOrders = ctx.activeOrders || root.Vue.ref([]);
-      const completedOrders = ctx.completedOrders || root.Vue.ref([]);
-      const nowTick = ctx.nowTick || root.Vue.ref(Date.now());
-      const rate = ctx.rate || root.Vue.ref(null);
-      const legalRate = ctx.legalRate || root.Vue.ref(245);
-      const SHIFT_END_KEY = 'dsc_shift_end_v1';
-      const getTodayStr = (ms) => {
-        const d = new Date(ms);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      };
-      const readShiftEnd = () => {
-        try {
-          const raw = root.localStorage && root.localStorage.getItem(SHIFT_END_KEY);
-          if (!raw) return null;
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.date === getTodayStr(Date.now()) && parsed.time) {
-            return parsed;
-          }
-          return null;
-        } catch (e) {
-          return null;
-        }
-      };
-      const shiftEnd = root.Vue.ref(readShiftEnd());
-      const clockOut = () => {
-        const now = Date.now();
-        const d = new Date(now);
-        const time = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-        const payload = { date: getTodayStr(now), time };
-        shiftEnd.value = payload;
-        try {
-          if (root.localStorage) root.localStorage.setItem(SHIFT_END_KEY, JSON.stringify(payload));
-        } catch (e) {}
-      };
-      const resumeShift = () => {
-        shiftEnd.value = null;
-        try {
-          if (root.localStorage) root.localStorage.removeItem(SHIFT_END_KEY);
-        } catch (e) {}
-      };
-      const isClockedOutToday = root.Vue.computed(() => {
-        const se = shiftEnd.value;
-        return !!(se && se.date === getTodayStr(nowTick.value));
-      });
-      const todayProgress = root.Vue.computed(() => {
-        const now = nowTick.value;
-        const todayStr = getTodayStr(now);
-        const list = Array.isArray(trips.value) ? trips.value : [];
-        let savedTodayMins = 0;
-        let savedTodayOrders = 0;
-        for (const t of list) {
-          if (t && t.date === todayStr) {
-            savedTodayMins += Number(t.duration ?? t.serviceMins ?? t.statutoryMins ?? 0) || 0;
-            savedTodayOrders += Number(t.stacks || 1) || 1;
-          }
-        }
-        const activeList = Array.isArray(activeOrders.value) ? activeOrders.value : [];
-        let activeMins = 0;
-        for (const o of activeList) {
-          if (o && typeof o.startMs === 'number') {
-            activeMins += Math.max(0, Math.floor((now - o.startMs) / 60000));
-          }
-        }
-        const completedList = Array.isArray(completedOrders.value) ? completedOrders.value : [];
-        let completedMins = 0;
-        for (const o of completedList) {
-          if (o) {
-            if (typeof o.duration === 'number') completedMins += o.duration;
-            else if (typeof o.endMs === 'number' && typeof o.startMs === 'number') {
-              completedMins += Math.max(0, Math.floor((o.endMs - o.startMs) / 60000));
-            }
-          }
-        }
-        const totalTodayMins = savedTodayMins + activeMins + completedMins;
-        const totalTodayOrders = savedTodayOrders + activeList.length + completedList.length;
-        const hours = Math.floor(totalTodayMins / 60);
-        const mins = totalTodayMins % 60;
-        const effectiveRate = Number((rate && rate.value) || (legalRate && legalRate.value) || 245) || 245;
-        const estGuarantee = Math.round(totalTodayMins * (effectiveRate / 60));
-        return { totalTodayMins, totalTodayOrders, estGuarantee, hours, mins };
-      });
-      return Object.assign({}, ctx, { todayProgress, shiftEnd, isClockedOutToday, clockOut, resumeShift });
+      return root.Vue.inject('dsc') || {};
     },
     template: `
 <!-- 分頁 1: 週期結算儀表板 -->
@@ -132,41 +49,6 @@
       <span>出發</span>
       <span>車資 {{ Math.round(routeProgress) }}% 抵達保底</span>
       <span>保底 \${{ Math.round(totalLegal).toLocaleString() }}</span>
-    </div>
-  </div>
-
-  <!-- 今日不斷單累積 & 手動下班打卡 -->
-  <div class="bg-white/80 ring-1 ring-ink-200/60 shadow-sm rounded-2xl px-4 py-3 sm:px-5 sm:py-4 space-y-2">
-    <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span class="font-display font-bold text-ink-900 text-sm">今日不斷單累積</span>
-        <button
-          v-if="!isClockedOutToday"
-          type="button"
-          @click="clockOut"
-          class="px-2.5 py-0.5 rounded-lg bg-ink-200 hover:bg-ink-300 text-ink-800 font-semibold text-[11px] border border-ink-300 transition"
-        >
-          下班
-        </button>
-      </div>
-      <span class="font-mono text-xs text-ink-700">今日累積 {{ todayProgress.hours }} 小時 {{ todayProgress.mins }} 分（{{ todayProgress.totalTodayMins }} 分鐘）</span>
-    </div>
-    <div
-      v-if="isClockedOutToday"
-      class="flex items-center justify-between gap-2 rounded-xl bg-jade-700/10 border border-jade-700/25 px-3 py-2 text-xs text-jade-800"
-    >
-      <span class="font-semibold">✅ 今日已下班（{{ shiftEnd.time }}）</span>
-      <button
-        type="button"
-        @click="resumeShift"
-        class="px-2.5 py-1 rounded-lg bg-white hover:bg-ink-100 text-ink-800 font-semibold text-[11px] border border-ink-300 transition shrink-0"
-      >
-        繼續跑單
-      </button>
-    </div>
-    <div class="flex items-center justify-between text-[11px] sm:text-xs text-ink-600 font-mono">
-      <span>今日 {{ todayProgress.totalTodayOrders }} 單</span>
-      <span>預估保底 \${{ todayProgress.estGuarantee.toLocaleString() }}</span>
     </div>
   </div>
 
