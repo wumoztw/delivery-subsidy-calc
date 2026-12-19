@@ -1,107 +1,116 @@
 {
-  "updatedAt": "2026-12-18T09:17:55+08:00",
+  "updatedAt": "2026-12-19T09:05:33+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
-      "title": "外送專法上路百日：Uber Eats 指出外送效率下降，成本與費用雙漲",
+      "title": "外送專法上路百日：Uber Eats 指出單趟成本增 28%、訂單量下滑 11%",
       "summary": [
-        "外送專法實施後，單趟外送成本增加 28%。",
-        "消費者端相關費用增加 10%，訂單需求下滑 11%。",
-        "業者認為疊單計酬模式受限，導致整體營運效率下降。"
+        "外送專法實施後，平台營運成本顯著增加，導致消費者負擔上升。",
+        "數據顯示訂單需求下滑 11%，平台將矛頭指向法規限制下的「疊單計酬」機制。",
+        "市場各方皆面臨更高的營運與消費成本，產業結構正經歷調整。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qNTcxUW1ZMXdldS03Rm56elE1TnVlZlZSNGJuQWVNaFliVGlXMkhnWVJKSVRBS1JLNVNWZlNGcFp1ME9zSERFUmtrNWVjLVRUS2c?oc=5",
-      "tag": "勞權爭議",
+      "tag": "平台政策",
       "date": "2026-12-03"
     },
     {
-      "title": "工會抗議 Foodpanda 無視外送專法，籲勞動部全面勞檢與裁罰",
+      "title": "工會批 Foodpanda 無視外送專法，籲勞動部全面勞檢與裁罰",
       "summary": [
-        "工會指控 Foodpanda 累計違規達 21 件，罰款金額達 84 萬元。",
-        "呼籲勞動部應採取更嚴格的全面勞檢與裁罰措施，以保障外送員權益。"
+        "工會指控 Foodpanda 累計違規達 21 件，罰款總額達 84 萬元。",
+        "工會要求勞動部採取更強硬手段，進行全面勞檢以保障外送員權益。",
+        "強調平台應落實專法規範，而非持續無視法規要求。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9pRTVLQVRQSm5FcFh6VXhzeVdrQzNBVWR5S0MtR00yaG45MURDZkpZY0VOLWFsUVlRdGxDckxLc214UzJqYWRoeEZCZGs3a3E2UW00?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-15"
     },
     {
-      "title": "外帶自取訂單需求升溫，foodpanda 與 Uber Eats 成長顯著",
+      "title": "「外送專法」影響微乎其微？南部外送員感受訂單量下滑",
       "summary": [
-        "foodpanda 外帶自取訂單成長 92%，Uber Eats 年增逾 4 成。",
-        "顯示消費者在平台上的消費習慣正從純外送轉向多元取餐模式。"
+        "儘管部分觀點認為專法影響有限，但南部外送員實際感受訂單量明顯減少。",
+        "外送員對於專法帶來的收入變動與市場萎縮感到擔憂。",
+        "反映出專法在不同地區的執行成效與市場衝擊存在差異。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5vU1hPRjZUWEU3QVk1VXBlLV91LVFWYWl3Q2NQQ0djREo5Q1ZrdFQ2TUtKcVEtSzRIU1VJUDM0X0l3Z2tzWjRVS2NySlJQUEtJMWpWZXZqTWc3alpBLS1R0gFkQVVfeXFMUDlhSWJLR0dEMUE0YlB0dlk0ZnNlak9WYXdjbGNUVWFDMjBuanVFM094WWNHMFpIcC1VOEJUV0kycmJ0ZEpGczlaa3l1dkRudW0xOW15OXR1cHFnTkpERlRxZnJfQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9HM3lXb2lYQ3VjYk9kdDM5aEdiTEt2ZVBROVBWcFpVbndpQjRIMEtJSHpGaExEX1J5YnZSeFhfSXVudXEwYlpXS9IBTEFVX3lxTE1tZldpMWdZNzJxaGEwODl3WXVVMENiRnYxTE1JSVU0ekZZanQ5V3JFNmh0UDl2SVU1WXRYTTlkMFVWMWU4OTktZ2RkX0E?oc=5",
+      "tag": "勞權爭議",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "配合台北馬拉松賽事，Uber Eats 與 Foodpanda 部分區域暫停服務",
+      "summary": [
+        "因應 2026 台北馬拉松賽事交通管制，兩大外送平台於週末暫停部分行政區服務。",
+        "提醒外送員與消費者留意服務調整區域，避免接單或下單失敗。",
+        "平台配合大型活動進行動態調整，影響外送員週末接單範圍。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE45RzdBTXZtRS1QSTkzUzVreVFDWUc1d01LTDU0SndzdnZFWjNqb0F6amQzc2N6dGpoR0p6TFRHNUZkVWhPbjdmaHQwM0tvWk83ZU10aUJUS18?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "Foodpanda 揭曉金食獎，攜手近百家餐飲業者共築韌性",
+      "summary": [
+        "Foodpanda 透過金食獎表揚優質商家，強化與餐飲業的合作關係。",
+        "採取三大策略協助商家開拓成長商機，應對市場變局。",
+        "此舉顯示平台正積極透過行銷與合作，穩定外送生態系。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNRnA5eExUeWJqWGxhbHc1NEhIcU1Tc1RjbWJyX3RmTjR5MnMwS01iTkVkaUhFZVlBY0Zlb0p5OGowYlVoa0ttcGlMTnowMzhHVXd3ZW9hV2FNeVVpbmFZTkFRcUY0dHJScHlzS0NpbUxWZWdaYzRpQ3hnTGNYUlBqV1hhbXlTQQ?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-19"
+    },
+    {
+      "title": "Foodpanda 會員數創新高，將持續強化配送準時表現",
+      "summary": [
+        "Foodpanda 宣布會員數達到新高，顯示市場需求依然強勁。",
+        "平台將重點放在提升配送準時率，以優化消費者體驗。",
+        "對外送員而言，準時率要求可能成為後續考核的重點指標。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE95Z3N4emRfaXg0ekltOWk3MHoybEdpTXU5MVRkVkpaMnFFNktLMk15RmZ0UzlvSnJzajAwZXliendUaXZMX25ZNkUzbWpaT25PV3BQT2tTOWtLTHl6RkE?oc=5",
       "tag": "平台政策",
       "date": "2026-12-17"
     },
     {
-      "title": "foodpanda 揭露 2027 年三大策略，聚焦數據經營與配送效率",
+      "title": "Darden 集團與 Uber Eats 達成獨家合作，Olive Garden 加入外送行列",
       "summary": [
-        "foodpanda 將重點投入數據經營、獨家商品開發及提升配送效率。",
-        "目標在會員數創新高後，進一步強化配送準時率與服務品質。"
+        "Darden 旗下品牌 Olive Garden 與 Uber Eats 簽署獨家外送協議。",
+        "此合作推動 Darden 股價創新高，顯示大型餐飲集團對外送平台的依賴。",
+        "國際市場趨勢顯示，大型連鎖餐飲與外送平台的深度綁定成為主流。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE51WW9LUnJSY3dPUHBHMnJtUWxoZDRGRE4yS1A4d1hWQUFXT1BDM1hFanVCX21Tdmh0RElFS0ZUVEhfU25tMV95dEJHVnJUdUZmMnBLUHByRjVQZVN0eW1YRkk1U1Y4Zw?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-18"
-    },
-    {
-      "title": "美國參議員警告：DoorDash 與 Instacart 合併恐推高物價並削減外送員薪資",
-      "summary": [
-        "美國國會議員對兩大外送平台合併案表示擔憂。",
-        "認為市場壟斷可能導致雜貨配送成本上升，並進一步壓縮外送員的薪資報酬。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOQWNjSHFkSFhUT2JROGhEaEVxcWpTTmliazNCVmU0bGpyeEMzNEU0cFZpWmV3Q244RlVSRzNPWS15c3hRV2dqcDhMbWJMTElpUVJodjRuSm03YklBYUxxTnByOWZBc1o5SjRXWTFGM2pzVmU5NE9XRkFmLUQwQ3J5TWdRaGlYTWJZU1ZoTXh5dm9MRUJKbTdEODlyUlcwNlZ4TkEtZDFCaHZfeXBMNEtKTTJBMkZOZS0wdjRtbFgzSTA3WE9vWGtkYVZYZlQzZGI3UWZZTXpMWjRBQQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1fNDUtaldyN2otN0I3ZGwxWXZCLWhHTzVvMnM4N3diQXI3U3BRQ3k2MHcyeGM0a2NqRXo5TjlMbk9vcTlhS2thWkhtRXhQeC1kSkhPbmdNN2VIT2lCU2lYdDB6eWt4ZGhmQ2ZJb1RxMXNqZjJuOXpPejZR?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-18"
+      "date": "2026-12-19"
     },
     {
-      "title": "DoorDash 遭集體訴訟，涉及數據外洩風險",
+      "title": "DoorDash 支付 1.315 億美元和解金，外送員賠償進度遇阻",
       "summary": [
-        "DoorDash 面臨潛在的集體訴訟，起因於平台數據外洩事件。",
-        "此類資安問題對外送員的個人隱私與平台信任度造成潛在影響。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPemc4VlFpUkVPVU43ZnFUOW9Kdmw3NDRaR29ydEpYT25SWUYxSTdBVk42WDN0QnRSanlGUklUUDMzNENkMGpiczFrZ2NiTEV0Nzk4MWFPSms4VUlGNW93ZkR3UWUxOWFXQV9Kazd2M2JNa3pFc2J0M1l0eEtZWWFQUS16VFpZNzFZcnhySEhENmNHQQ?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-18"
-    },
-    {
-      "title": "DoorDash 1.3 億美元外送員和解案遭遇法律阻礙",
-      "summary": [
-        "DoorDash 原定支付 1.315 億美元與外送員達成和解，目前進度出現意外變數。",
-        "此案反映了國際間對於外送員勞動權益與賠償機制的複雜法律爭議。"
+        "DoorDash 原定支付的高額和解金，在發放過程中遭遇意料之外的困難。",
+        "此案涉及外送員勞權與薪資補償，進度延宕引發關注。",
+        "國際外送員勞權訴訟案件頻傳，賠償落實仍具挑戰。"
       ],
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNemdKZWFqV0p2dWdfRUNDZ2RQQVExMEJZbnN1YjA0dWRISFoxWWpsMjAxMjhrR1VWd3pDSmMwNDFCSlhkN2pIcnN4OUpyN1VVM0FKUUNGOHBrUDZWSHRYMUZ6ZmxmMjRBd0RvNW9jVG91eXA3enB5OXZWNFlFR0VFOGdHRnl0UUx5dzVtX1ZGQ280OGFreU1jbjJoQ2NPdU9pV3dtWVZYZ0lHWDJtOEJyRQ?oc=5",
       "tag": "國際動態",
       "date": "2026-12-17"
     },
     {
-      "title": "Uber 與 Delivery Hero 澳洲併購案面臨監管審查",
+      "title": "武漢暴雪期間外送員冒險送餐，引發社會對外送員安全討論",
       "summary": [
-        "Uber 針對 Delivery Hero 的併購計畫正接受澳洲監管機構審查。",
-        "此併購案若通過，將對全球外送市場版圖產生重大影響。"
+        "極端天氣下外送員仍持續送餐，引發網友呼籲「不要點餐」以保護外送員。",
+        "外送員表示為了生計不得不冒險，反映出平台經濟下的勞動困境。",
+        "國際間對於極端氣候下的外送員勞動保障議題持續發酵。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVUdwbU1yRjUtMDJub1pVZjFabHRkQzZJVnJWVzJidmt1SUZUdVVqeURCRkE3SkNYTFh2cFNWYzRaZWhlbjctUlpwMVZzN1lSX1VLbEQ3Nm8xS1RoRVVPODZFY1pLc0JHQXc2WDF2YWxfYWxIaWJOd1BRMWhYUGd0ZVZZNU1qYkRJZXZiVTloR3ZpYTdFbjVSaUpBcUV3U0ptU3fSAVpBVV95cUxOQW5zVkJvSUJKdExaUGN4VkNqQS1hYXg4cDdUc2hkV0pvN1lmeDlQd0ppY21SeXA0Y0h4anBIclhwMVZRNlR2dWdnVFRqaDB0ZzZzd1B6Y1pKcnc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1aLVd1eGotNmlMZlYtU05hNmYwWDdSV1JpVGVqaDVxVTF2aWt6eTVVS1h4OHZycVNlTWVkWU9pV2NEUzFTaEJKTUtwZlF1ZUJkejhIX3NDLUs1MFF6QnBlZnFhenJyTDFVd09jYlJYQUowTGtJc3RLTk9OZ3hhVmfSAWdBVV95cUxNdDhqbXRnZXpJYURXRXlJempMWmhfSEtUSDMxUWN3Y19LWUFVMHg0R2htZ1kzTl9rTjJrcF9QdzB0d19oUjQ3aG1rX0FXQUNIenBrclBSM1cxVWlJNnBzeUs0U0pnN0c0?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-17"
+      "date": "2026-12-18"
     },
     {
-      "title": "外送員與顧客糾紛頻傳：DoorDash 外送員因送餐錯誤遭控割破顧客輪胎",
+      "title": "紐約時報深入報導：外送 App 演算法下的勞動日常",
       "summary": [
-        "美國發生外送員因送餐糾紛，憤而破壞顧客車輛的事件。",
-        "此類事件凸顯外送員在面對高壓與顧客衝突時的心理健康與情緒管理挑戰。"
+        "報導揭露外送員在演算法驅動下的高壓工作模式與接單策略。",
+        "探討外送員如何應對平台系統的限制，以維持收入。",
+        "呈現全球外送員在平台經濟中面臨的共同勞動挑戰與生存壓力。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPT1FnbmNFYVBqam5VRThheGVHUXVpWHdzX2xRa0hxSXVIOTJreUhlbHBmVE45dzdRZERMTnR6VGRzMzUtU2ZBZTlPTW80UEtNSjVFb1EtRk56cmpBNDBpZG93cGtyS3lkWGxiTHJjczFCcnVhLUFEUmhnUVlkMGlpbmhKZGdqY056WUVKMld2OWx1azRlWUJVbFlQZ1QwUUVPUFZXWmdKdzlnczFnMlNucTF3WTY1UkxqaC1qcVZRVdIBxAFBVV95cUxQbWM4V2JpMTByaVlxVjNZUi1DY0VDd1c4Vk1aT3dVR2tkelM4QW9FVW1NR1hBUmszVHViLU15UHprVkZwOXBDZzR1N3BzTXRHTFpkeXZwTUtJQTNfR2JZUDItRGh1RmJzWGJnclZsQjJ6QjRISzJ0TzBnUzN0YkRETjBuZkZIb0JrVFgwWGFBaWVOX3ZNd2l2ZW1CbUkyd3NuNGFRZzI2WnltNE1McjJTSmx0OVZGVVlkZHJ3YXFaUTdOczM2?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTjdRX1NTWTJTMDJVWTBOQW9ubGJhbzVBZ003NG9BdE1UV0lmdnVUMzIyRmFJRHplS1N0LS14ZFR0TUZudVlKQ2pheXRCWEs3WTVGMU9yTnN5TzQ3dWwtdGRrZkMxaXpUdE00Nk1uNDNZQml5NGw0OEFTODd0VG1IRlBPS011RXZmalloQWJSaUdJMndOUFRHMA?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-17"
-    },
-    {
-      "title": "亞馬遜 30 分鐘配送服務擴展至 300 個美國社區，加劇外送市場競爭",
-      "summary": [
-        "亞馬遜加速佈局快速配送，與 Walmart 及 DoorDash 展開激烈競爭。",
-        "配送速度的競賽將持續改變外送產業的營運模式與勞動需求。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE15YTJrMUZheF9iRUlPdzlzR3lsNC16VWZlT1dxeTNNTE02eWVJb0NlRVJwS19Wd09nNGNKcTg3ZzFadHRhSUFLYkZn?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-15"
+      "date": "2026-12-14"
     }
   ]
 }
