@@ -1,13 +1,13 @@
 {
-  "updatedAt": "2026-12-20T08:36:44+08:00",
+  "updatedAt": "2026-12-21T09:00:14+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
-      "title": "《外送專法》上路百日：Uber Eats 指營運成本增 28%、訂單量下滑 11%",
+      "title": "《外送專法》上路百日：Uber Eats 指營運成本增 28%、訂單下滑 11%",
       "summary": [
         "Uber Eats 公布數據顯示，受專法影響，每趟外送成本增加 28%。",
-        "消費者端相關費用調漲 10%，導致整體訂單需求下滑 11%。",
-        "業者將矛頭指向法規限制下的「疊單計酬」模式改變。"
+        "消費者端相關費用增加 10%，導致整體訂單需求下滑 11%。",
+        "平台將矛頭指向「疊單計酬」限制，認為市場各方皆付出更高成本。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qNTcxUW1ZMXdldS03Rm56elE1TnVlZlZSNGJuQWVNaFliVGlXMkhnWVJKSVRBS1JLNVNWZlNGcFp1ME9zSERFUmtrNWVjLVRUS2c?oc=5",
       "tag": "平台政策",
@@ -17,100 +17,91 @@
       "title": "工會批 Foodpanda 無視《外送專法》：籲勞動部全面勞檢與裁罰",
       "summary": [
         "Foodpanda 因違反外送專法累計遭罰 21 件、共 84 萬元。",
-        "工會指控平台無視法規，要求勞動部採取更強硬的全面勞檢手段。",
-        "強調平台應落實法規保障外送員權益，而非持續違規。"
+        "工會呼籲勞動部應採取更嚴格的全面勞檢，以落實法規保障外送員權益。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9pRTVLQVRQSm5FcFh6VXhzeVdrQzNBVWR5S0MtR00yaG45MURDZkpZY0VOLWFsUVlRdGxDckxLc214UzJqYWRoeEZCZGs3a3E2UW00?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-15"
     },
     {
-      "title": "外送專法影響程度引熱議：南部外送員感受訂單量下滑",
+      "title": "外送專法影響兩極：外送員聯盟稱「微乎其微」，南部市場感受訂單下滑",
       "summary": [
-        "針對專法影響，市場出現兩極看法，部分觀點認為影響微乎其微。",
-        "南部地區外送員實際回饋，已明顯感受到訂單量減少。",
-        "法規變動對不同區域外送員的接單生態造成差異化衝擊。"
+        "針對平台數據，外送員聯盟認為專法對整體運作影響有限。",
+        "然而，南部地區外送員反映近期訂單量確實出現下滑趨勢。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9HM3lXb2lYQ3VjYk9kdDM5aEdiTEt2ZVBROVBWcFpVbndpQjRIMEtJSHpGaExEX1J5YnZSeFhfSXVudXEwYlpXS9IBTEFVX3lxTE1tZldpMWdZNzJxaGEwODl3WXVVMENiRnYxTE1JSVU0ekZZanQ5V3JFNmh0UDl2SVU1WXRYTTlkMFVWMWU4OTktZ2RkX0E?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-12"
     },
     {
-      "title": "外帶自取訂單需求升溫：Foodpanda 與 Uber Eats 成長顯著",
+      "title": "外帶自取訂單需求升溫，Foodpanda 與 Uber Eats 成長顯著",
       "summary": [
-        "Foodpanda 外帶自取訂單成長達 92%，Uber Eats 亦有 4 成增長。",
-        "平台積極推動外帶自取，以應對外送成本上升帶來的市場變化。",
-        "顯示消費者在價格敏感度提高下，轉向選擇自取服務。"
+        "受外送成本增加影響，消費者轉向外帶自取服務。",
+        "Foodpanda 外帶自取訂單成長 92%，Uber Eats 亦年增逾 4 成。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5vU1hPRjZUWEU3QVk1VXBlLV91LVFWYWl3Q2NQQ0djREo5Q1ZrdFQ2TUtKcVEtSzRIU1VJUDM0X0l3Z2tzWjRVS2NySlJQUEtJMWpWZXZqTWc3alpBLS1R0gFkQVVfeXFMUDlhSWJLR0dEMUE0YlB0dlk0ZnNlak9WYXdjbGNUVWFDMjBuanVFM094WWNHMFpIcC1VOEJUV0kycmJ0ZEpGczlaa3l1dkRudW0xOW15OXR1cHFnTkpERlRxZnJfQQ?oc=5",
       "tag": "平台政策",
       "date": "2026-12-17"
     },
     {
-      "title": "台中清水山田路事故頻傳：外送員遭撞骨折，在地居民籲改善",
+      "title": "Uber Eats 與 Darden 餐飲集團簽署獨家外送協議",
       "summary": [
-        "該路段頻繁發生車禍，近期再傳外送員遭撞飛骨折。",
-        "當地居民反映事故頻率過高，已成為外送員的高風險路段。",
-        "凸顯外送員在配送過程中的交通安全隱憂。"
+        "Uber Eats 擴大與 Darden 集團合作，將旗下 9 個餐飲品牌納入獨家外送服務。",
+        "此舉顯示平台正透過深化餐飲夥伴關係，尋求下一個十年的成長動能。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DU3haR0VmN01yNHhSeWRoUTN6dEZPd2NtR2oxZFV3UUx2el80TkpROU5aa09aMEtycDZ4UkY3Y1loTERtaDU1bERYbXFPMDZQVWNzZ05B?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-19"
-    },
-    {
-      "title": "國際動態：DoorDash 遭控因配送糾紛惡意毀損顧客輪胎",
-      "summary": [
-        "美國發生外送員因配送錯誤，憤而持利器刺破顧客輪胎的案件。",
-        "此類暴力事件引發平台對外送員行為規範與審核機制的討論。",
-        "平台面臨如何加強外送員管理與保障用戶安全的壓力。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQalhyOHh6X3ZyNUpqNXNxdUs2cXdBWXdmanVISzBQVTF5eE9QUUhUdXpSb08yektkRVVNTFVXYVppNVpPM1VsSjcxRFlTQm4yRU5RYTlNRERIYUFzQk9YaV9URXFJMjhDdFRsMFM2NmFURDRVeTF4Y1ZZTDJsb3J4U1dwX21XSE5sV1dLaE9SNmpQTnVoUGZ3WXdEQWFabmpvQVZsQlZLNGgyMTZucGhZcW530gG3AUFVX3lxTFBvcEQzUjVDQ0MtOHVOYjc3dERUNExTeXRZbGI1VmFCdG90ZERZMzVaS0Q5d0VNWXlkdVdnaEJPQzExSzlkaGVnRFVhbkpRSFFDVm45bXVVSkxFNE1hMHNkbVdzbjBxTW5Rbk9nM0tEWFM4WXU0TXdwM0lZSFFGaFpuX2FNUVpZS3EtWkN0TDZLaHB0TS1yNEZMNXBBMEVOalpaeks1SE44MEY4Y2dNN00zR2VsY3lHUQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNckxXMFYwd0hkNGNTcTlaSVNZWXZDMjJxUmV6X0tjYkJJQUVwSF9KYmRvOG4yVDFMTERHVERnY25mem56bDJ4V0ltLVhkdXliWXRUaXQ3RUVSblNRM3RqN0Q1dUo5NjItZ0pkNVJEWktRN0Flb3RXbG9QM3loT1lRb3R1c2NRYnpHeDlvT2p0eTdlM3dlUTJOMS1uWDk2RllFbU9sWXB3Ty1pYWpCakdhMklaclBOVXZEbmZscEhtcFZ3S1U?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-16"
+      "date": "2026-12-18"
     },
     {
-      "title": "國際動態：DoorDash 支付 1.3 億美元和解金面臨法律阻礙",
+      "title": "DoorDash 支付 1.3 億美元和解金面臨法律挑戰",
       "summary": [
-        "DoorDash 原計畫支付 1.3 億美元解決外送員勞工權益訴訟。",
-        "該和解方案近期遭遇法律程序上的意外阻礙，進度停滯。",
-        "此案反映全球外送平台在勞工身分認定與賠償上的法律挑戰。"
+        "DoorDash 原定支付 1.315 億美元以解決與外送員的勞資糾紛，但目前遭遇意外阻礙。",
+        "此案反映國際間對於外送員勞動身份認定與補償的持續爭議。"
       ],
       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNemdKZWFqV0p2dWdfRUNDZ2RQQVExMEJZbnN1YjA0dWRISFoxWWpsMjAxMjhrR1VWd3pDSmMwNDFCSlhkN2pIcnN4OUpyN1VVM0FKUUNGOHBrUDZWSHRYMUZ6ZmxmMjRBd0RvNW9jVG91eXA3enB5OXZWNFlFR0VFOGdHRnl0UUx5dzVtX1ZGQ280OGFreU1jbjJoQ2NPdU9pV3dtWVZYZ0lHWDJtOEJyRQ?oc=5",
-      "tag": "國際動態",
+      "tag": "勞權爭議",
       "date": "2026-12-17"
     },
     {
-      "title": "國際動態：Uber Eats 與 Olive Garden 簽署獨家配送協議",
+      "title": "DoorDash 擴大與 Alphabet 旗下 Wing 無人機配送合作",
       "summary": [
-        "Uber Eats 擴大與連鎖餐廳 Darden 的合作，納入 Olive Garden 獨家配送。",
-        "平台透過與大型連鎖品牌深度綁定，強化市場競爭力。",
-        "此舉顯示平台正積極透過獨家合作來提升訂單穩定性。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDY4eHpyTUFZU3ZxYTVGb0ltdkVtcGlFRGdBLVhUb3FxWXhYT0R6S2NpR2ExaGdOT21qSXFvYy1aakpnMkktTUdNWkxIaXdjWUtZZWxWSHNsdi1YdVNMUDFQaHhxdzZwRE9KNVlMcXJzV2pGNUhTN1JiMUpoc05YdGw2MGFuUG9CWW40cnJwTGV6aUhfa09paDM0Nmg5bmZjWU5OcENudHdnZnBoSnc?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-19"
-    },
-    {
-      "title": "國際動態：Alphabet 旗下 Wing 無人機配送擴大與 DoorDash 合作",
-      "summary": [
-        "無人機配送服務 Wing 宣布擴大與 DoorDash 的合作範圍。",
-        "科技巨頭持續投入自動化配送，試圖降低最後一哩路的物流成本。",
-        "未來配送模式可能因無人機技術的普及而產生結構性轉變。"
+        "DoorDash 持續推動自動化配送，擴大與無人機服務商 Wing 的合作夥伴關係。",
+        "無人機配送預計將成為未來提升配送效率的重要技術手段。"
       ],
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPbDFULWRlbWlYcG9sZHRnb2Q5YzlRTWxnbm1IZnFlTUxLRFktOTQzVlQyVzlkSG9ieXdrc2lKNjFIcGt4QUVsQXRfT3lELTlBeG15U0Y3dXVLS3gwSVJBc09TWFBvYzEwQXlrVTBRaVhPdWRvSGQyZ2NGUTZqbEcyQkpBWk1wNWYwTUJ2NllzNjJwamZzMVdQNVFCX0FBYXowX3llNVRLOGZGTWhDalE?oc=5",
       "tag": "國際動態",
       "date": "2026-12-07"
     },
     {
-      "title": "國際動態：Uber 與 Delivery Hero 合併案面臨澳洲監管審查",
+      "title": "外送員與顧客衝突事件頻傳：DoorDash 外送員遭控毀損顧客車輛",
       "summary": [
-        "Uber 擬收購 Delivery Hero 資產的計畫，正接受澳洲監管機構審查。",
-        "監管單位擔憂市場壟斷風險，審查過程可能影響全球外送版圖。",
-        "此案凸顯大型平台併購案在各國面臨的反壟斷壓力。"
+        "美國發生一起外送員因配送錯誤，憤而割破顧客輪胎的衝突事件。",
+        "此類事件凸顯外送員在面對高壓工作環境下的情緒管理與職業素養挑戰。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPVUdwbU1yRjUtMDJub1pVZjFabHRkQzZJVnJWVzJidmt1SUZUdVVqeURCRkE3SkNYTFh2cFNWYzRaZWhlbjctUlpwMVZzN1lSX1VLbEQ3Nm8xS1RoRVVPODZFY1pLc0JHQXc2WDF2YWxfYWxIaWJOd1BRMWhYUGd0ZVZZNU1qYkRJZXZiVTloR3ZpYTdFbjVSaUpBcUV3U0ptU3fSAVpBVV95cUxOQW5zVkJvSUJKdExaUGN4VkNqQS1hYXg4cDdUc2hkV0pvN1lmeDlQd0ppY21SeXA0Y0h4anBIclhwMVZRNlR2dWdnVFRqaDB0ZzZzd1B6Y1pKcnc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQalhyOHh6X3ZyNUpqNXNxdUs2cXdBWXdmanVISzBQVTF5eE9QUUhUdXpSb08yektkRVVNTFVXYVppNVpPM1VsSjcxRFlTQm4yRU5RYTlNRERIYUFzQk9YaV9URXFJMjhDdFRsMFM2NmFURDRVeTF4Y1ZZTDJsb3J4U1dwX21XSE5sV1dLaE9SNmpQTnVoUGZ3WXdEQWFabmpvQVZsQlZLNGgyMTZucGhZcW530gG3AUFVX3lxTFBvcEQzUjVDQ0MtOHVOYjc3dERUNExTeXRZbGI1VmFCdG90ZERZMzVaS0Q5d0VNWXlkdVdnaEJPQzExSzlkaGVnRFVhbkpRSFFDVm45bXVVSkxFNE1hMHNkbVdzbjBxTW5Rbk9nM0tEWFM4WXU0TXdwM0lZSFFGaFpuX2FNUVpZS3EtWkN0TDZLaHB0TS1yNEZMNXBBMEVOalpaeks1SE44MEY4Y2dNN00zR2VsY3lHUQ?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-17"
+      "date": "2026-12-16"
+    },
+    {
+      "title": "歐盟監管機構審查 Uber 收購 Delivery Hero 資產案",
+      "summary": [
+        "歐盟委員會正密切審查 Uber 與 Delivery Hero 的資產出售計畫。",
+        "監管機構擔憂此收購案可能對市場競爭產生負面影響。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOalp1dW1zaVF0bWJkV01nVmFqbjRNYmtOcUtLUk5UbEVCb1FYYThKM3VpaG9DYXNLYzdBbmxvWVd2N3dOZWxHRjljMExzRmtmS3RHQkQ4N0RoQ2RJOVgydmxDSm9rcjBtcUU0Z1NaaUJla3NOS09Nc0FqeFlWbGJwSWxaWWh2LW1YOUR5X0NkR2wtLXUwN1diNVpjeHpKYmx2aXByXzBLbG1LUWhna3BMR1BB?oc=5",
+      "tag": "國際動態",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "暖心故事：67 歲截肢外送員獲社群募款超過 2.5 萬美元",
+      "summary": [
+        "一名 67 歲截肢外送員堅持工作的身影被曝光，引發社會廣泛關注。",
+        "餐廳老闆發起募款活動，成功為其籌集超過 2.5 萬美元，展現外送產業中的人情味。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5KY1VsS1A1MXAxeV82b2s3M1locjIyZjNzZDZvWl9ZTEJmbEU0NzRkSzVFc25RYkxHWl85aDNiRlBHa05IMm9CNTlWNVVWMlg4VTEtY084eWRoZjZYTjY5SVdWVXZmY1ZOdGY3Nmp6UWFlTEFJUmNVaFBldFVVUQ?oc=5",
+      "tag": "國際動態",
+      "date": "2026-12-21"
     }
   ]
 }
