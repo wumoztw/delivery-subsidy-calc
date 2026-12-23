@@ -11,125 +11,126 @@
 <!-- 分頁 1: 週期結算儀表板 -->
 <div v-show="activeTab === 'dashboard'" class="space-y-4 sm:space-y-6">
 
-  <!-- 本期旅程：基本車資朝法定保底前進的路線 -->
-  <div class="bg-white/80 ring-1 ring-ink-200/60 shadow-sm rounded-2xl px-4 py-3 sm:px-5 sm:py-4">
-    <div class="flex items-center justify-between text-[11px] sm:text-xs text-ink-700 mb-2">
-      <span class="font-display font-bold text-ink-900 text-sm">本期旅程</span>
-      <span class="font-mono">{{ totalDistance.toFixed(1) }} km · {{ visibleTrips.length }} 單</span>
-    </div>
-    <div class="route" role="progressbar" :aria-valuenow="Math.round(routeProgress)" aria-valuemin="0" aria-valuemax="100" aria-label="基本車資達成法定保底的比例">
-      <span class="route-pin route-start" aria-hidden="true"></span>
-      <span class="route-done" :style="{ width: routeProgress + '%' }"></span>
-      <span class="route-rider" :style="{ left: routeProgress + '%' }" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h5l2-6h-3M14 17l-2-5H7"/><rect x="4" y="6" width="5" height="5" rx=".5"/></svg>
-      </span>
-      <span class="route-goal" :class="routeProgress >= 100 ? 'reached' : ''" aria-hidden="true"></span>
-      <span class="route-flag" aria-hidden="true">⛰</span>
-    </div>
-    <div class="flex justify-between text-[10px] sm:text-[11px] text-ink-600 mt-1.5">
-      <span>出發</span>
-      <span>車資 {{ Math.round(routeProgress) }}% 抵達保底</span>
-      <span>保底 \${{ Math.round(totalLegal).toLocaleString() }}</span>
-    </div>
-  </div>
-
-  <!-- 核心指標四宮格 -->
-  <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-    
-    <!-- 1. 法定申報累計總工時 (含疊單獨立累加) -->
-    <div class="kpi-card flex flex-col justify-between">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1"><ico name="clock"/>法定申報總工時</span>
-        <span class="text-[9px] sm:text-[10px] bg-mist-500/10 text-mist-400 px-1.5 py-0.5 rounded font-mono">疊單放大</span>
+  <!-- 整合摘要卡片：本期旅程 + 核心指標 + 次要指標 -->
+  <div class="bg-white/80 ring-1 ring-ink-200/60 shadow-sm rounded-2xl overflow-hidden">
+    <!-- 1. 本期旅程進度 -->
+    <div class="px-4 py-3 sm:px-5 sm:py-4 border-b border-ink-200/70">
+      <div class="flex items-center justify-between text-[11px] sm:text-xs text-ink-700 mb-2">
+        <span class="font-display font-bold text-ink-900 text-sm">本期旅程</span>
+        <span class="font-mono whitespace-nowrap">{{ totalDistance.toFixed(1) }} km · {{ visibleTrips.length }} 單</span>
       </div>
-      <div class="kpi-num text-mist-300 my-1 sm:my-2">
-        {{ totalStatutoryHours.toFixed(2) }} <span class="text-xs font-normal text-ink-700">hr</span>
-      </div>
-      <div class="text-[10px] sm:text-xs text-ink-600 flex justify-between">
-        <span>物理 {{ totalPhysicalHours.toFixed(1) }}h ({{ totalPhysicalMins.toFixed(0) }}分)</span>
-        <span>共 {{ totalOrdersCount }} 單</span>
-      </div>
-    </div>
-
-    <!-- 2. 法定最低保底 -->
-    <div class="kpi-card flex flex-col justify-between">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1"><ico name="coins"/>法定最低保底</span>
-        <span class="text-[9px] sm:text-[10px] bg-ink-200 text-ink-700 px-1.5 py-0.5 rounded font-mono">@\${{ displayRateText }}</span>
-      </div>
-      <div class="kpi-num text-ink-950 my-1 sm:my-2">
-        \${{ Math.round(totalLegal).toLocaleString() }}
-      </div>
-      <div class="text-[10px] sm:text-xs text-ink-600 truncate">
-        {{ totalStatutoryHours.toFixed(2) }}h × NT\${{ displayRateText }}
-      </div>
-    </div>
-
-    <!-- 3. 實領基本車資 -->
-    <div class="kpi-card flex flex-col justify-between">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1"><ico name="wallet"/>實領基本車資</span>
-        <span :class="subsidy > 0 ? 'bg-ochre-200/10 text-ochre-500' : 'bg-jade-500/10 text-jade-500'" class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded font-mono">
-          {{ subsidy > 0 ? '需補發' : '已超標' }}
+      <div class="route" role="progressbar" :aria-valuenow="Math.round(routeProgress)" aria-valuemin="0" aria-valuemax="100" aria-label="基本車資達成法定保底的比例">
+        <span class="route-pin route-start" aria-hidden="true"></span>
+        <span class="route-done" :style="{ width: routeProgress + '%' }"></span>
+        <span class="route-rider" :style="{ left: routeProgress + '%' }" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h5l2-6h-3M14 17l-2-5H7"/><rect x="4" y="6" width="5" height="5" rx=".5"/></svg>
         </span>
+        <span class="route-goal" :class="routeProgress >= 100 ? 'reached' : ''" aria-hidden="true"></span>
+        <span class="route-flag" aria-hidden="true">⛰</span>
       </div>
-      <div class="kpi-num text-ink-950 my-1 sm:my-2">
-        \${{ Math.round(totalBasePay).toLocaleString() }}
-      </div>
-      <div class="text-[10px] sm:text-xs text-ink-600 flex justify-between">
-        <span>均單 \${{ avgBasePay.toFixed(0) }}</span>
-        <span v-if="totalDistance > 0">\${{ (totalBasePay / totalDistance).toFixed(1) }}/km</span>
-      </div>
-    </div>
-
-    <!-- 4. 預估差額補貼款 -->
-    <div class="kpi-card flex flex-col justify-between" :class="subsidy > 0 ? 'kpi-due' : 'kpi-ok'">
-      <div class="flex items-center justify-between">
-        <span class="text-[11px] sm:text-xs text-ink-800 font-bold inline-flex items-center gap-1"><ico name="scale"/>預估差額補貼</span>
-        <span :class="subsidy > 0 ? 'bg-ochre-200/20 text-ochre-500' : 'bg-jade-500/10 text-jade-700'" class="text-[10px] px-1.5 py-0.5 rounded font-bold">{{ subsidy > 0 ? '補發款' : '已達標' }}</span>
-      </div>
-      <div class="kpi-num my-1 sm:my-2" :class="subsidy > 0 ? 'text-ochre-500' : 'text-jade-700'">
-        \${{ Math.round(subsidy).toLocaleString() }}
-      </div>
-      <div class="text-[10px] sm:text-xs text-ink-700 font-medium truncate">
-        {{ subsidy > 0 ? '兩週結算後全額補發' : '基本車資已達法定保底' }}
+      <div class="flex justify-between text-[10px] sm:text-[11px] text-ink-600 mt-1.5">
+        <span>出發</span>
+        <span>車資 {{ Math.round(routeProgress) }}% 抵達保底</span>
+        <span>保底 \${{ Math.round(totalLegal).toLocaleString() }}</span>
       </div>
     </div>
 
-  </div>
-
-  <!-- 進階作戰指標面板 -->
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 bg-ink-100/50 p-3.5 rounded-2xl text-xs">
-    <div class="space-y-1">
-      <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="route"/>累計總里程</span>
-      <div class="text-base sm:text-lg font-bold font-mono text-ink-900">
-        {{ totalDistance.toFixed(2) }} <span class="text-[10px] font-normal text-ink-700">km</span>
+    <!-- 2. 核心指標（手機 2×2，桌面 4 欄） -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-ink-200/60 border-b border-ink-200/70">
+      <!-- 法定申報總工時 -->
+      <div class="p-3 sm:p-4 flex flex-col justify-between min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1 truncate"><ico name="clock"/>申報總工時</span>
+          <span class="text-[9px] sm:text-[10px] bg-mist-500/10 text-mist-400 px-1.5 py-0.5 rounded font-mono whitespace-nowrap shrink-0">疊單放大</span>
+        </div>
+        <div class="kpi-num text-mist-300 my-1">
+          {{ totalStatutoryHours.toFixed(2) }} <span class="text-xs font-normal text-ink-700">hr</span>
+        </div>
+        <div class="text-[10px] sm:text-xs text-ink-600 flex items-center justify-between gap-1">
+          <span class="truncate">物理 {{ totalPhysicalHours.toFixed(1) }}h ({{ totalPhysicalMins.toFixed(0) }}分)</span>
+          <span class="whitespace-nowrap shrink-0">{{ totalOrdersCount }} 單</span>
+        </div>
       </div>
-      <div class="text-[10px] text-ink-600">均趟 {{ avgDistance.toFixed(2) }} km</div>
+
+      <!-- 法定最低保底 -->
+      <div class="p-3 sm:p-4 flex flex-col justify-between min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1 truncate"><ico name="coins"/>最低保底</span>
+          <span class="text-[9px] sm:text-[10px] bg-ink-200 text-ink-700 px-1.5 py-0.5 rounded font-mono whitespace-nowrap shrink-0">@\${{ displayRateText }}</span>
+        </div>
+        <div class="kpi-num text-ink-950 my-1">
+          \${{ Math.round(totalLegal).toLocaleString() }}
+        </div>
+        <div class="text-[10px] sm:text-xs text-ink-600 truncate">
+          {{ totalStatutoryHours.toFixed(2) }}h × NT\${{ displayRateText }}
+        </div>
+      </div>
+
+      <!-- 實領基本車資 -->
+      <div class="p-3 sm:p-4 flex flex-col justify-between min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1 truncate"><ico name="wallet"/>基本車資</span>
+          <span :class="subsidy > 0 ? 'bg-ochre-200/15 text-ochre-500' : 'bg-jade-500/10 text-jade-500'" class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded font-mono whitespace-nowrap shrink-0">
+            {{ subsidy > 0 ? '需補發' : '已超標' }}
+          </span>
+        </div>
+        <div class="kpi-num text-ink-950 my-1">
+          \${{ Math.round(totalBasePay).toLocaleString() }}
+        </div>
+        <div class="text-[10px] sm:text-xs text-ink-600 flex items-center justify-between gap-1">
+          <span class="whitespace-nowrap">均單 \${{ avgBasePay.toFixed(0) }}</span>
+          <span v-if="totalDistance > 0" class="whitespace-nowrap">\${{ (totalBasePay / totalDistance).toFixed(1) }}/km</span>
+        </div>
+      </div>
+
+      <!-- 預估差額補貼 -->
+      <div class="p-3 sm:p-4 flex flex-col justify-between min-w-0" :class="subsidy > 0 ? 'bg-ochre-0/35' : 'bg-jade-0/25'">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[11px] sm:text-xs text-ink-800 font-bold inline-flex items-center gap-1 truncate"><ico name="scale"/>差額補貼</span>
+          <span :class="subsidy > 0 ? 'bg-ochre-200/20 text-ochre-500' : 'bg-jade-500/10 text-jade-700'" class="text-[9px] sm:text-[10px] px-1.5 py-0.5 rounded font-bold whitespace-nowrap shrink-0">{{ subsidy > 0 ? '補發款' : '已達標' }}</span>
+        </div>
+        <div class="kpi-num my-1" :class="subsidy > 0 ? 'text-ochre-500' : 'text-jade-700'">
+          \${{ Math.round(subsidy).toLocaleString() }}
+        </div>
+        <div class="text-[10px] sm:text-xs text-ink-700 font-medium truncate">
+          {{ subsidy > 0 ? '兩週結算後全額補發' : '基本車資已達法定保底' }}
+        </div>
+      </div>
     </div>
 
-    <div class="space-y-1">
-      <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="gauge"/>每公里實質產值</span>
-      <div class="text-base sm:text-lg font-bold font-mono text-teal-300">
-        NT$ {{ perKmIncome.toFixed(1) }} <span class="text-[10px] font-normal text-ink-700">/ km</span>
+    <!-- 3. 次要指標列 -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-2.5 bg-ink-50/70 px-4 py-3 sm:px-5 text-xs">
+      <div class="space-y-0.5">
+        <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="route"/>累計總里程</span>
+        <div class="text-sm sm:text-base font-bold font-mono text-ink-900">
+          {{ totalDistance.toFixed(2) }} <span class="text-[10px] font-normal text-ink-700">km</span>
+        </div>
+        <div class="text-[10px] text-ink-600">均趟 {{ avgDistance.toFixed(2) }} km</div>
       </div>
-      <div class="text-[10px] text-ink-600">基本 NT$ {{ perKmBase.toFixed(1) }}/km</div>
-    </div>
 
-    <div class="space-y-1">
-      <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="flame"/>平台加成總額</span>
-      <div class="text-base sm:text-lg font-bold font-mono text-ochre-500">
-        NT$ {{ Math.round(totalBoostFare) }}
+      <div class="space-y-0.5">
+        <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="gauge"/>每公里實質產值</span>
+        <div class="text-sm sm:text-base font-bold font-mono text-teal-300">
+          NT$ {{ perKmIncome.toFixed(1) }} <span class="text-[10px] font-normal text-ink-700">/ km</span>
+        </div>
+        <div class="text-[10px] text-ink-600">基本 NT$ {{ perKmBase.toFixed(1) }}/km</div>
       </div>
-      <div class="text-[10px] text-ink-600">加成率 {{ avgBoostRate.toFixed(1) }}%</div>
-    </div>
 
-    <div class="space-y-1">
-      <span class="text-[10px] text-ink-700">⭐ Uber Pro 點數</span>
-      <div class="text-base sm:text-lg font-bold font-mono text-jade-500">
-        {{ totalPoints }} <span class="text-[10px] font-normal text-ink-700">點</span>
+      <div class="space-y-0.5">
+        <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="flame"/>平台加成總額</span>
+        <div class="text-sm sm:text-base font-bold font-mono text-ochre-500">
+          NT$ {{ Math.round(totalBoostFare) }}
+        </div>
+        <div class="text-[10px] text-ink-600">加成率 {{ avgBoostRate.toFixed(1) }}%</div>
       </div>
-      <div class="text-[10px] text-ink-600">小費總計 NT\${{ Math.round(totalTips) }} ({{ tipPercentage.toFixed(0) }}%)</div>
+
+      <div class="space-y-0.5">
+        <span class="text-[10px] text-ink-700">⭐ Uber Pro 點數</span>
+        <div class="text-sm sm:text-base font-bold font-mono text-jade-500">
+          {{ totalPoints }} <span class="text-[10px] font-normal text-ink-700">點</span>
+        </div>
+        <div class="text-[10px] text-ink-600">小費總計 NT\${{ Math.round(totalTips) }} ({{ tipPercentage.toFixed(0) }}%)</div>
+      </div>
     </div>
   </div>
 
