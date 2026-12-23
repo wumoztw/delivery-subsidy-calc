@@ -288,57 +288,6 @@
   <!-- ── 智慧診斷建議區塊 ── -->
   <div v-if="visibleTrips.length > 0" class="space-y-4">
 
-    <!-- 診斷區頂部標頭與操作列 -->
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 bg-white/80 p-3.5 sm:p-4 rounded-2xl ring-1 ring-ink-200/60 shadow-sm">
-      <div class="flex items-center gap-2">
-        <span class="text-lg">🎯</span>
-        <div>
-          <h3 class="text-sm font-bold text-ink-900">外送專法戰略診斷中心</h3>
-          <p class="text-[11px] text-ink-700">依據第一原理推算之週期改善方針與每單產值逐筆評級</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <button @click="copyReport" class="flex-1 sm:flex-none px-3 py-1.5 bg-ink-200 hover:bg-ink-300 active:bg-ink-500 text-ink-900 text-xs rounded-xl border border-ink-300 flex items-center justify-center gap-1.5 transition">
-          <span>📋</span> <span class="font-mono">{{ copyBtnText }}</span>
-        </button>
-        <button @click="downloadReport" class="flex-1 sm:flex-none px-3 py-1.5 bg-jade-700 hover:bg-jade-500 active:bg-jade-800 text-ink-50 font-bold text-xs rounded-xl transition shadow flex items-center justify-center gap-1.5">
-          <span>📥</span> <span>下載診斷報告 (.md)</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 整體戰略建議 -->
-    <div v-if="globalInsights.length > 0" class="bg-white/80 p-4 sm:p-5 rounded-2xl ring-1 ring-ink-200/60 shadow-sm">
-      <div class="flex items-center gap-2 mb-3">
-        <span class="text-base">🧠</span>
-        <h3 class="text-sm font-bold text-ink-900">週期戰略診斷建議</h3>
-        <span class="text-[10px] px-2 py-0.5 rounded bg-ink-200 text-ink-700 font-mono ml-auto">{{ visibleTrips.length }} 張訂單</span>
-      </div>
-      <div class="space-y-2.5">
-        <template v-for="(item, idx) in globalInsights" :key="idx">
-          <div class="flex gap-3 p-3 rounded-xl border"
-            :class="{
-              'bg-crimson-0/40 border-crimson-200/30': item.level === 'danger',
-              'bg-ochre-0/40 border-ochre-200/30': item.level === 'warning',
-              'bg-jade-0/40 border-jade-500/30': item.level === 'success',
-              'bg-mist-0/40 border-mist-500/30': item.level === 'info',
-            }">
-            <span class="text-lg flex-shrink-0 mt-0.5">{{ item.icon }}</span>
-            <div class="min-w-0">
-              <div class="text-xs font-bold mb-0.5"
-                :class="{
-                  'text-crimson-500': item.level === 'danger',
-                  'text-ochre-500': item.level === 'warning',
-                  'text-jade-200': item.level === 'success',
-                  'text-mist-300': item.level === 'info',
-                }">{{ item.title }}</div>
-              <div class="text-[11px] text-ink-700 leading-relaxed">{{ item.desc }}</div>
-            </div>
-          </div>
-        </template>
-      </div>
-    </div>
-
     <!-- 每單逐筆診斷 -->
     <div class="bg-white/80 p-4 sm:p-5 rounded-2xl ring-1 ring-ink-200/60 shadow-sm">
       <div class="flex items-center gap-2 mb-3">

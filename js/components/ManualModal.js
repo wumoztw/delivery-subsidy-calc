@@ -34,10 +34,6 @@
         <input type="number" step="0.01" inputmode="decimal" v-model.number="newTrip.duration" placeholder="例: 19.63" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 font-mono focus:border-jade-500 focus:outline-none">
       </div>
       <div>
-        <label class="text-[11px] text-ink-700 block mb-1">距離 (公里 km)</label>
-        <input type="number" step="0.01" inputmode="decimal" v-model.number="newTrip.distance" placeholder="例: 1.58" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 font-mono focus:border-jade-500 focus:outline-none">
-      </div>
-      <div>
         <label class="text-[11px] text-ink-700 block mb-1">基本行程費用 (NT$)</label>
         <input type="number" inputmode="numeric" v-model.number="newTrip.baseFare" @input="syncNewTripBasePay" placeholder="例: 93" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 font-mono focus:border-jade-500 focus:outline-none">
       </div>
@@ -67,10 +63,6 @@
       <div>
         <label class="text-[11px] text-ink-700 block mb-1">顧客小費 (NT$)</label>
         <input type="number" inputmode="numeric" v-model.number="newTrip.tips" placeholder="無則留空" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 font-mono focus:border-jade-500 focus:outline-none">
-      </div>
-      <div>
-        <label class="text-[11px] text-ink-700 block mb-1">商家名稱 (可選)</label>
-        <input type="text" v-model="newTrip.merchant" placeholder="例: 熱門便當店" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 focus:border-jade-500 focus:outline-none">
       </div>
       <div class="col-span-2 space-y-1">
         <label class="text-[11px] text-ink-700 block mb-1">逐單時間（選填）</label>
