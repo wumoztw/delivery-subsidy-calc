@@ -284,67 +284,6 @@
     </div>
   </template>
 
-
-  <!-- ── 智慧診斷建議區塊 ── -->
-  <div v-if="visibleTrips.length > 0" class="space-y-4">
-
-    <!-- 每單逐筆診斷 -->
-    <div class="bg-white/80 p-4 sm:p-5 rounded-2xl ring-1 ring-ink-200/60 shadow-sm">
-      <div class="flex items-center gap-2 mb-3">
-        <span class="text-base">🔍</span>
-        <h3 class="text-sm font-bold text-ink-900">每單逐筆診斷報告</h3>
-      </div>
-      <div class="space-y-3">
-        <template v-for="ins in tripInsights" :key="ins.t.id">
-          <div class="bg-ink-50/70 rounded-xl border border-ink-200 overflow-hidden">
-            <!-- 訂單標頭列 -->
-            <div class="flex items-center justify-between px-3 py-2 border-b border-ink-200/60">
-              <div class="flex items-center gap-2 text-xs">
-                <span class="font-bold font-mono text-ink-800">單 #{{ ins.idx + 1 }}</span>
-                <span class="text-ink-600">{{ ins.t.merchant || '未填商家' }}</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <span class="text-[10px] font-mono text-ink-700">{{ ins.stacks }}疊 · {{ ins.dist.toFixed(1) }}km · {{ ins.dur }}分</span>
-                <span class="text-[11px] font-black font-mono px-2 py-0.5 rounded" :class="ins.gradeColor"
-                  :style="{ background: ins.grade==='SSR' ? 'rgba(234,179,8,0.1)' : ins.grade==='A' ? 'rgba(52,211,153,0.1)' : ins.grade==='B' ? 'rgba(56,189,248,0.1)' : 'rgba(244,63,94,0.1)' }">
-                  {{ toned(ins.grade) }}
-                </span>
-              </div>
-            </div>
-            <!-- 指標列 -->
-            <div class="grid grid-cols-3 divide-x divide-ink-200/60 text-center text-[10px] border-b border-ink-200/60">
-              <div class="py-1.5">
-                <div class="text-ink-600">法定保底</div>
-                <div class="font-mono font-bold text-ink-900">NT\${{ Math.round(ins.legal) }}</div>
-              </div>
-              <div class="py-1.5">
-                <div class="text-ink-600">工時倍率</div>
-                <div class="font-mono font-bold" :class="ins.efficiency >= 2.0 ? 'text-jade-500' : ins.efficiency >= 1.5 ? 'text-mist-400' : 'text-crimson-500'">{{ ins.efficiency.toFixed(2) }}x</div>
-              </div>
-              <div class="py-1.5">
-                <div class="text-ink-600">差額補貼</div>
-                <div class="font-mono font-bold text-ochre-500">+NT\${{ Math.round(ins.subsidy) }}</div>
-              </div>
-            </div>
-            <!-- 診斷訊息 -->
-            <div class="px-3 py-2 space-y-1" v-if="ins.tips.length > 0 || ins.warnings.length > 0">
-              <div v-for="w in ins.warnings" :key="w.type" class="flex gap-1.5 text-[11px] text-ochre-500/90">
-                <span class="flex-shrink-0">{{ w.icon }}</span>
-                <span>{{ w.text }}</span>
-              </div>
-              <div v-for="tip in ins.tips" :key="tip.type" class="flex gap-1.5 text-[11px] text-jade-500/90">
-                <span class="flex-shrink-0">{{ tip.icon }}</span>
-                <span>{{ tip.text }}</span>
-              </div>
-            </div>
-          </div>
-        </template>
-      </div>
-    </div>
-
-  </div>
-  <!-- 無資料時不顯示 -->
-
 </div>
 `
   };
