@@ -11,25 +11,6 @@
 <!-- 分頁 1: 週期結算儀表板 -->
 <div v-show="activeTab === 'dashboard'" class="space-y-4 sm:space-y-6">
 
-  <!-- 全域外送載具模式切換列 -->
-  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-white/80 p-3 sm:p-3.5 rounded-2xl ring-1 ring-ink-200/60 shadow-sm">
-    <div class="flex items-center gap-2.5">
-      <span class="text-2xl">{{ currentVehicleConfig.icon }}</span>
-      <div>
-        <div class="flex items-center gap-2">
-          <span class="text-xs sm:text-sm font-bold text-ink-900">外送載具分析模式：{{ currentVehicleConfig.name }}</span>
-          <span class="text-[10px] px-2 py-0.2 rounded bg-ink-200 text-ink-800 font-mono">{{ currentVehicleConfig.speed }}</span>
-        </div>
-        <p class="text-[11px] text-ink-700 mt-0.5">{{ currentVehicleConfig.desc }}</p>
-      </div>
-    </div>
-    <div class="seg self-stretch sm:self-auto" role="group" aria-label="載具模式">
-      <button type="button" @click="setGlobalVehicleMode('walk')" :class="vehicleMode === 'walk' ? 'seg-on' : ''" :aria-pressed="vehicleMode === 'walk'" class="seg-btn"><ico name="walking"/><span>步行</span></button>
-      <button type="button" @click="setGlobalVehicleMode('bike')" :class="vehicleMode === 'bike' ? 'seg-on' : ''" :aria-pressed="vehicleMode === 'bike'" class="seg-btn"><ico name="bike"/><span>腳踏車</span></button>
-      <button type="button" @click="setGlobalVehicleMode('motorcycle')" :class="vehicleMode === 'motorcycle' ? 'seg-on' : ''" :aria-pressed="vehicleMode === 'motorcycle'" class="seg-btn"><ico name="motorcycle"/><span>機車</span></button>
-    </div>
-  </div>
-
   <!-- 本期旅程：基本車資朝法定保底前進的路線 -->
   <div class="bg-white/80 ring-1 ring-ink-200/60 shadow-sm rounded-2xl px-4 py-3 sm:px-5 sm:py-4">
     <div class="flex items-center justify-between text-[11px] sm:text-xs text-ink-700 mb-2">
