@@ -46,18 +46,18 @@
         <input type="number" inputmode="numeric" v-model.number="newTrip.basePay" placeholder="例: 113" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-jade-200 font-bold font-mono focus:border-jade-500 focus:outline-none">
       </div>
       <div>
-        <label class="text-[11px] text-ink-700 block mb-1">派單型態 (疊單數)</label>
+        <label class="text-[11px] text-ink-700 block mb-1">派單型態 (夾單數)</label>
         <select v-model.number="newTrip.stacks" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 font-mono focus:border-jade-500 focus:outline-none">
-          <option :value="1">1 單 (單發 - 1.0x)</option>
-          <option :value="2">2 疊 (雙單 - 1.75x)</option>
-          <option :value="3">3 疊 (三單 - 2.50x)</option>
-          <option :value="4">4 疊 (四單 - 3.25x)</option>
-          <option :value="5">5 疊 (五單 - 4.00x)</option>
-          <option :value="6">6 疊 (六單 - 4.75x)</option>
-          <option :value="7">7 疊 (七單 - 5.50x)</option>
-          <option :value="8">8 疊 (八單 - 6.25x)</option>
-          <option :value="9">9 疊 (九單 - 7.00x)</option>
-          <option :value="10">10 疊 (十單 - 7.75x)</option>
+          <option :value="1">1 單 (單發常態)</option>
+          <option :value="2">2 單 (途中夾單 / 雙單)</option>
+          <option :value="3">3 單 (三單夾單)</option>
+          <option :value="4">4 單 (四單夾單)</option>
+          <option :value="5">5 單 (五單夾單)</option>
+          <option :value="6">6 單 (六單夾單)</option>
+          <option :value="7">7 單 (七單夾單)</option>
+          <option :value="8">8 單 (八單夾單)</option>
+          <option :value="9">9 單 (九單夾單)</option>
+          <option :value="10">10 單 (十單夾單)</option>
         </select>
       </div>
       <div>

@@ -39,7 +39,7 @@
       <div class="min-w-0">
         <h2 class="text-xs sm:text-sm font-bold text-ink-950 truncate">即時接單／完成打卡器</h2>
         <p class="text-[11px] text-ink-600 truncate">
-          <template v-if="activeOrders.length === 0 && completedOrders.length === 0">支援單張與多疊單，全部送達後自動結算</template>
+          <template v-if="activeOrders.length === 0 && completedOrders.length === 0">支援單發與途中夾單計時，送達即可逐筆或合併結算</template>
           <template v-else-if="activeOrders.length > 0 && completedOrders.length > 0">進行中 {{ activeOrders.length }} 單 · 本批已完成 {{ completedOrders.length }} 單</template>
           <template v-else-if="activeOrders.length > 0">進行中 {{ activeOrders.length }} 單</template>
           <template v-else>本批已完成 {{ completedOrders.length }} 單</template>

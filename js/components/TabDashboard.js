@@ -41,7 +41,7 @@
       <div class="p-3 sm:p-4 flex flex-col justify-between min-w-0">
         <div class="flex items-center justify-between gap-1">
           <span class="text-[11px] sm:text-xs text-ink-700 inline-flex items-center gap-1 truncate"><ico name="clock"/>申報總工時</span>
-          <span class="text-[9px] sm:text-[10px] bg-mist-500/10 text-mist-400 px-1.5 py-0.5 rounded font-mono whitespace-nowrap shrink-0">疊單放大</span>
+          <span class="text-[9px] sm:text-[10px] bg-mist-500/10 text-mist-400 px-1.5 py-0.5 rounded font-mono whitespace-nowrap shrink-0">{{ totalStatutoryMins > totalPhysicalMins + 0.5 ? '夾單重疊' : '逐單實計' }}</span>
         </div>
         <div class="kpi-num text-mist-300 my-1">
           {{ totalStatutoryHours.toFixed(2) }} <span class="text-xs font-normal text-ink-700">hr</span>
@@ -160,7 +160,7 @@
         <div class="flex items-center justify-between text-[11px] sm:text-xs text-ink-700 mb-1">
           <span>實質落袋純時薪</span>
           <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded font-mono" :class="stackingMultiplier >= 1.5 ? 'bg-jade-500/20 text-jade-500' : 'bg-ink-200 text-ink-800'">
-            {{ stackingMultiplier.toFixed(2) }}x 疊單倍數
+            {{ stackingMultiplier.toFixed(2) }}x 工時倍率
           </span>
         </div>
         <div class="text-2xl sm:text-3xl font-black font-mono text-teal-300">
