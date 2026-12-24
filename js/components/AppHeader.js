@@ -51,7 +51,7 @@
             <span class="sky-chip" :class="'sky-' + timeOfDay.key" :title="timeOfDay.text">{{ timeOfDay.label }}</span>
           </div>
         </div>
-        <p class="text-[11px] sm:text-xs text-ink-700 mt-1 line-clamp-1 block">智慧雙單疊單工時放大 × 戰力評級 × 秒級精算 × 差額補貼</p>
+        <p class="text-[11px] sm:text-xs text-ink-700 mt-1 line-clamp-1 block">逐單起迄計時 × 途中夾單重疊精算 × 雙週保底差額對帳</p>
       </div>
     </div>
   </div>

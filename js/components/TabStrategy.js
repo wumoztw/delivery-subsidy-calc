@@ -13,7 +13,7 @@
       <h2 class="text-base sm:text-lg font-bold text-jade-500 flex items-center gap-2">
         <span>🚲</span> 腳踏車保底跑法實戰指南
       </h2>
-      <p class="text-[11px] text-ink-700 mt-0.5">以「低耗能、不斷單、吃滿每分鐘 4.08 元保底」為核心的單車外送節奏策略。</p>
+      <p class="text-[11px] text-ink-700 mt-0.5">因應 Uber Eats 取消傳統疊單、改為單發＋途中夾單，以「低耗能、不斷單、吃滿 4.08 元／分保底」為核心。</p>
     </div>
     <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-jade-500/10 border border-jade-500/30 text-jade-600 font-semibold text-[11px] self-start sm:self-auto">
       目標時薪：約 210–225 元/小時
@@ -24,18 +24,18 @@
   <section class="space-y-2.5 bg-ink-50 p-3.5 sm:p-4 rounded-xl border border-ink-200">
     <h3 class="text-xs sm:text-sm font-bold text-ink-950 flex items-center gap-1.5">
       <span class="w-5 h-5 rounded-md bg-jade-500/15 text-jade-600 inline-flex items-center justify-center text-[11px] font-bold">1</span>
-      時段配置：兩段高密度出勤
+      時段配置：鎖定高密度尖峰與新熱區
     </h3>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
       <div class="bg-ink-0 p-3 rounded-lg border border-ink-200 space-y-1">
         <div class="font-bold text-jade-600">建議高密度時段</div>
         <div class="text-sm font-mono font-bold text-ink-950">10:30–14:00 ＋ 17:00–20:30</div>
-        <p class="text-[11px] text-ink-700">拆成午、晚兩段用餐尖峰，維持高單量密度，減少無單空等。</p>
+        <p class="text-[11px] text-ink-700">專法漲價後整體單量略減約一成，拆成午、晚兩段尖峰，並靠攏<strong>單人餐（199 超值選）商圈與優市</strong>，最能維持不斷單。</p>
       </div>
       <div class="bg-ink-0 p-3 rounded-lg border border-ink-200 space-y-1">
         <div class="font-bold text-amber-600">避開離峰與彈性調整</div>
         <div class="text-sm font-mono font-bold text-ink-950">避開 14:30–16:30 斷層</div>
-        <p class="text-[11px] text-ink-700">下午離峰易斷單且體力耗損不划算；總時數可依個人體力彈性調整 <strong>5～8 小時</strong>。</p>
+        <p class="text-[11px] text-ink-700">下午離峰斷單風險更高；總時數依體力彈性跑 <strong>5～8 小時</strong>（專法下每單報酬提升，不必再硬撐 12 小時）。</p>
       </div>
     </div>
   </section>
@@ -44,13 +44,14 @@
   <section class="space-y-2.5 bg-ink-50 p-3.5 sm:p-4 rounded-xl border border-ink-200">
     <h3 class="text-xs sm:text-sm font-bold text-ink-950 flex items-center gap-1.5">
       <span class="w-5 h-5 rounded-md bg-jade-500/15 text-jade-600 inline-flex items-center justify-center text-[11px] font-bold">2</span>
-      接單距離：控距防空車
+      接單距離：控距防拉遠、守住熱區
     </h3>
+    <p class="text-[11px] text-ink-700">取消傳統疊單後，平台平均每單耗時增加約 30%、里程增加兩成以上，更要控好距離避免被拉出熱區。</p>
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
       <div class="bg-ink-0 p-3 rounded-lg border border-jade-500/40 space-y-1">
         <div class="text-[11px] font-bold text-jade-600">最佳甜蜜區</div>
         <div class="text-sm font-mono font-bold text-ink-950">0.8–1.8 km</div>
-        <p class="text-[11px] text-ink-700">約 10–15 分鐘完成，幾乎零空車回程，最容易無縫接下一單。</p>
+        <p class="text-[11px] text-ink-700">約 10–15 分鐘完成，幾乎零空車回程，最容易無縫接下一單或觸發途中順路夾單。</p>
       </div>
       <div class="bg-ink-0 p-3 rounded-lg border border-ink-200 space-y-1">
         <div class="text-[11px] font-bold text-blue-600">接單上限</div>
@@ -69,20 +70,20 @@
   <section class="space-y-2.5 bg-ink-50 p-3.5 sm:p-4 rounded-xl border border-ink-200">
     <h3 class="text-xs sm:text-sm font-bold text-ink-950 flex items-center gap-1.5">
       <span class="w-5 h-5 rounded-md bg-jade-500/15 text-jade-600 inline-flex items-center justify-center text-[11px] font-bold">3</span>
-      騎乘與節奏：穩速吃滿保底
+      騎乘與節奏：穩速順送、精記夾單
     </h3>
     <ul class="space-y-2 text-[11px] sm:text-xs text-ink-800">
       <li class="bg-ink-0 p-2.5 rounded-lg border border-ink-200 flex items-start gap-2">
         <span class="text-jade-500 font-bold">•</span>
-        <span><strong>維持 15 km/h 輕鬆配速</strong>：不搶快、不硬衝，保留體力才能跑滿雙段高密度時段。</span>
+        <span><strong>維持 15 km/h 輕鬆配速，不刻意拖單</strong>：專法每單起跳 45 元，平台也持續監測店家與顧客端停留時間；自然順暢送達、吃滿 <strong class="font-mono text-ink-950">4.08 元/分鐘</strong> 並快速銜接下一單，才最安全穩健。</span>
       </li>
       <li class="bg-ink-0 p-2.5 rounded-lg border border-ink-200 flex items-start gap-2">
         <span class="text-jade-500 font-bold">•</span>
-        <span><strong>55 元以下近單順順騎</strong>：順暢完成即可吃滿 <strong class="font-mono text-ink-950">4.08 元/分鐘</strong> 保底基準，不必為小單焦慮。</span>
+        <span><strong>遇到途中加派夾單，立即按「＋ 接單」打卡</strong>：現行改為送單途中塞入短重疊夾單，重疊的每分鐘仍依法分別計入工時，用上方打卡器記下起迄即可精準對帳。</span>
       </li>
       <li class="bg-ink-0 p-2.5 rounded-lg border border-ink-200 flex items-start gap-2">
         <span class="text-jade-500 font-bold">•</span>
-        <span><strong>偏僻點即刻回補熱區</strong>：一旦送達非熱區，立刻往最近餐廳熱區移動，邊騎邊等單縮短空窗。</span>
+        <span><strong>偏僻點即刻回補熱區</strong>：一旦送達非熱區，立刻往最近餐廳或優市熱區移動，邊騎邊等單縮短空窗。</span>
       </li>
     </ul>
   </section>
@@ -91,10 +92,10 @@
   <section class="space-y-2 bg-jade-500/10 p-3.5 sm:p-4 rounded-xl border border-jade-500/30">
     <h3 class="text-xs sm:text-sm font-bold text-jade-700 flex items-center gap-1.5">
       <span class="w-5 h-5 rounded-md bg-jade-500 text-white inline-flex items-center justify-center text-[11px] font-bold">4</span>
-      心態定位：不斷單就是贏
+      心態定位：單發不斷單就是贏
     </h3>
     <p class="text-xs text-ink-900 leading-relaxed">
-      <strong>不斷單 ＝ 穩拿保底（約 210–225 元/小時）</strong>；遇到夾單／重疊單 ＝ <strong>額外紅利</strong>。把重心放在「維持熱區循環與穩定配速」，讓保底機制替你托底，夾單自然會成為淨賺加碼。
+      傳統大疊單已取消，不必挑單空等。<strong>單發不斷單 ＝ 穩拿保底（約 210–225 元/小時）</strong>；送單途中跳出順路「夾單」＝ <strong>額外重疊工時紅利</strong>。守住熱區循環與穩定配速，讓雙週補發機制替你托底。
     </p>
   </section>
 </div>
