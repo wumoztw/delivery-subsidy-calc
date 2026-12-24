@@ -186,7 +186,6 @@
           <div class="flex items-center justify-between pt-1 border-t border-ink-200/50 text-[10px] text-ink-700">
             <span v-if="t.merchant" class="truncate max-w-[150px]"><ico name="store"/> {{ t.merchant }}</span>
             <span v-else class="text-ink-500">無商家備註</span>
-            <span class="text-mist-400 font-mono"><ico name="sparkle"/> {{ t.points || Math.max(2, (t.stacks || 1) * 2) }} 點</span>
           </div>
         </div>
 

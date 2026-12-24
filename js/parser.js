@@ -252,7 +252,6 @@
       basePay: basePay != null ? basePay : 0,
       tips: tips != null ? tips : 0,
       incentives: incentives != null ? incentives : 0,
-      points: points != null ? points : 0,
       // 有逐單時間時，疊單數＝抓到的單數；否則維持預設 1 疊，需手動切換
       stacks: orderCount > 0 ? Math.min(10, orderCount) : 1,
       merchant: merchant || '',
@@ -265,7 +264,6 @@
         basePay: basePay != null && basePay > 0 && !fallbackUsed,
         tips: tips != null,
         incentives: incentives != null,
-        points: points != null,
         merchant: Boolean(merchant),
         orderTimes: Boolean(orderTimes)
       },

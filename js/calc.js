@@ -161,7 +161,6 @@
     let totalBoostFare = 0;
     let totalTips = 0;
     let totalIncentives = 0;
-    let totalPoints = 0;
     let totalDistance = 0;
     const ratesUsed = new Set();
     let exactCount = 0;
@@ -177,7 +176,6 @@
       totalBoostFare += num(t.boostFare);
       totalTips += num(t.tips);
       totalIncentives += num(t.incentives);
-      totalPoints += num(t.points);
       totalDistance += num(t.distance);
       ratesUsed.add(c.rate);
     }
@@ -206,7 +204,6 @@
       totalBoostFare,
       totalTips,
       totalIncentives,
-      totalPoints,
       totalDistance,
       avgBasePay: list.length ? totalBasePay / list.length : 0,
       avgDistance: list.length ? totalDistance / list.length : 0,

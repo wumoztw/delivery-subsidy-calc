@@ -125,11 +125,11 @@
       </div>
 
       <div class="space-y-0.5">
-        <span class="text-[10px] text-ink-700">⭐ Uber Pro 點數</span>
+        <span class="text-[10px] text-ink-700 inline-flex items-center gap-1"><ico name="coins"/>小費總計</span>
         <div class="text-sm sm:text-base font-bold font-mono text-jade-500">
-          {{ totalPoints }} <span class="text-[10px] font-normal text-ink-700">點</span>
+          NT$ {{ Math.round(totalTips) }}
         </div>
-        <div class="text-[10px] text-ink-600">小費總計 NT\${{ Math.round(totalTips) }} ({{ tipPercentage.toFixed(0) }}%)</div>
+        <div class="text-[10px] text-ink-600">佔總收入 {{ tipPercentage.toFixed(0) }}%</div>
       </div>
     </div>
   </div>

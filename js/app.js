@@ -583,7 +583,6 @@
             { key: 'baseFare', label: '基本行程費', core: false },
             { key: 'boostFare', label: '基本報酬加成', core: false },
             { key: 'tips', label: '小費', core: false },
-            { key: 'points', label: '點數', core: false },
             { key: 'merchant', label: '商家', core: false }
           ];
           const found = [];
@@ -642,7 +641,6 @@
         const totalBoostFare = computed(() => summary.value.totalBoostFare);
         const totalTips = computed(() => summary.value.totalTips);
         const totalIncentives = computed(() => summary.value.totalIncentives);
-        const totalPoints = computed(() => summary.value.totalPoints);
         const totalDistance = computed(() => summary.value.totalDistance);
         const avgBasePay = computed(() => summary.value.avgBasePay);
         const avgDistance = computed(() => summary.value.avgDistance);
@@ -776,7 +774,7 @@
           netTotalIncome, netHourlyRate,
           totalPhysicalMins, totalPhysicalHours, totalStatutoryMins, totalStatutoryHours, totalOrdersCount,
           totalLegal, totalBasePay, totalBoostFare, totalTips, totalIncentives,
-          totalPoints, totalDistance, avgBasePay, avgDistance, avgBoostRate,
+          totalDistance, avgBasePay, avgDistance, avgBoostRate,
           perKmIncome, perKmBase, tipPercentage,
           subsidy, totalIncome, stackingMultiplier, realHourlyRate, pieSlices,
           tripInsights, globalInsights,
