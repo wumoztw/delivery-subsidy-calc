@@ -40,10 +40,9 @@
   - App 文字剪貼簿秒貼，預覽標示「已抓到／漏欄」；疊單數不會自動推算，預設 1 疊，需手動切換。
   - CSV 批量匯入／匯出（繁中 UTF-8 含 BOM），以及手動快速記帳。
   - 費用拆解：基本行程費用、基本報酬加成、行程小計、顧客小費、活動獎勵。
-- 📊 **三合一社群戰報生成**
-  - 一鍵產生社團分享短貼、申訴草稿與完整雙週對帳單。
-  - 對帳單可存成圖片、列印／存 PDF、複製文字。
-  - 正式／輕鬆語氣切換（只改顯示文字，不影響計算）。
+- 🧾 **雙週對帳單與備份**
+  - 一鍵產生完整雙週對帳單，可存成圖片（手機支援直接分享）、列印／存 PDF、複製文字。
+  - 支援明細 CSV 匯出／匯入備份。
 
 另提供費率表年度提醒：11、12 月尚無明年最低工資、或跨年後沒有今年費率時，頁面會提示更新 `js/config.js`。
 
@@ -52,10 +51,10 @@
 | 層面 | 內容 |
 | --- | --- |
 | 前端 | Vue 3.5 多元件架構（`js/components/*.js` 字串模板元件，狀態由 `js/app.js` 以 `provide('dsc')` 提供）、Tailwind CSS（日系戶外手帳美學）、純原生 SVG 向量圖示系統（`js/icons.js`，Tabler/Lucide 俐落風格） |
-| 計算核心 | 一律走 `js/calc.js`；`cycle.js`（週期歸屬）、`parser.js`（文字解析）、`statement.js`（對帳單）、`tone.js`（語氣）、`report.js`（戰報） |
+| 計算核心 | 一律走 `js/calc.js`；`cycle.js`（週期歸屬）、`parser.js`（文字解析）、`statement.js`（對帳單） |
 | 離線優先 | Service Worker（PWA，可加入手機主畫面）、以 `CACHE_VERSION` 為準的 Cache-Busting 自動快取更新 |
 | 自動化（無伺服器） | GitHub Actions 定時工作流（每日台灣時間 06:00）＋ Python 抓取腳本 `scripts/fetch_news.py` ＋ Gemini 3.1 Flash Lite API，結果寫入 `data/daily_news.json` |
-| 測試 | 內建 59 項純本機 Node.js 單元測試，涵蓋計算引擎、週期歸屬、文字解析 |
+| 測試 | 內建 57 項純本機 Node.js 單元測試，涵蓋計算引擎、週期歸屬、文字解析、對帳單與即時打卡器 |
 
 ## 快速上手與本機開發
 
@@ -63,7 +62,7 @@
 
 ```bash
 npm ci          # 安裝依賴
-npm test        # 執行 59 項單元測試（node --test）
+npm test        # 執行單元測試（node --test）
 npm run build   # 複製 vendor 並編譯 Tailwind CSS
 ```
 

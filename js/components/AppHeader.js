@@ -121,18 +121,6 @@
     <p v-if="statutoryMode === 'independent'" class="text-[11px] text-ink-600 px-1 -mt-1">
       本期 {{ exactCount }} / {{ visibleTrips.length }} 趟有逐單起迄時間（精算）；其餘以「整趟 × 疊單數」近似。可在訂單明細的「逐單時間」欄補上。
     </p>
-
-    <!-- 建議文字語氣 -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-ink-0 p-2 sm:p-2.5 rounded-lg border border-ink-200 text-xs">
-      <div class="text-ink-700">
-        建議文字語氣：
-        <span class="text-ink-900 font-medium">{{ tone === 'formal' ? '正式（適合分享）' : '輕鬆（跑單口吻）' }}</span>
-      </div>
-      <div class="flex items-center gap-1 shrink-0">
-        <button @click="tone = 'casual'" :class="tone === 'casual' ? 'bg-ochre-0 text-amber-800 border-ochre-700 font-semibold shadow-sm' : 'bg-white text-ink-600 border-ink-900 hover:bg-ink-0'" class="text-[11px] sm:text-xs px-2.5 py-1 rounded-md border transition">輕鬆</button>
-        <button @click="tone = 'formal'" :class="tone === 'formal' ? 'bg-blue-50 text-blue-900 border-blue-300 font-semibold shadow-sm' : 'bg-white text-ink-600 border-ink-900 hover:bg-ink-0'" class="text-[11px] sm:text-xs px-2.5 py-1 rounded-md border transition">正式</button>
-      </div>
-    </div>
   </div>
 </header>
 

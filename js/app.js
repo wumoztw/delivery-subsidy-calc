@@ -48,22 +48,6 @@
         });
         watch(showSettings, (v) => { try { localStorage.setItem('dsc_settings_open', v ? '1' : '0'); } catch (e) {} });
 
-        // ── 建議文字語氣：casual（輕鬆跑單口吻）| formal（正式，分享給別人時用）──
-        let savedTone = 'casual';
-        try { savedTone = localStorage.getItem('dsc_tone') === 'formal' ? 'formal' : 'casual'; } catch (e) {}
-        const tone = ref(savedTone);
-        watch(tone, (v) => { try { localStorage.setItem('dsc_tone', v); } catch (e) {} });
-        const toneApi = (window.DSC || {}).tone;
-        const toned = (text) => (toneApi ? toneApi.applyTone(text, tone.value) : text);
-        const toneItem = (o) => {
-          if (!o || typeof o !== 'object') return o;
-          const out = { ...o };
-          ['text', 'title', 'desc', 'label'].forEach((k) => { if (typeof out[k] === 'string') out[k] = toned(out[k]); });
-          if (Array.isArray(out.tips)) out.tips = out.tips.map(toneItem);
-          if (Array.isArray(out.warnings)) out.warnings = out.warnings.map(toneItem);
-          return out;
-        };
-
         // ── 費率表年度提醒（11、12 月還沒有明年費率，或跨年後沒有今年費率）──
         const rateReminderRaw = Cfg.checkRateSchedule ? Cfg.checkRateSchedule(new Date()) : null;
         const reminderKey = rateReminderRaw ? `dsc_rate_reminder_${rateReminderRaw.level}_${rateReminderRaw.year}` : '';
@@ -233,8 +217,6 @@
           settleCompletedBatch();
         };
 
-        const copyBtnText = ref('複製完整社團戰報');
-        const reportCopyMode = ref('full');
         const customPhysicalHours = ref(null);
 
         // 自動同步手動輸入金額
@@ -435,7 +417,7 @@
         );
         const getTripStatutoryMins = (t) => Calc.getTripStatutoryMins(t, calcOpts.value);
         const tripLegal = (t) => Math.round(Calc.calcTrip(t, calcOpts.value).legal);
-        const getTierLabel = (t) => toned(Calc.getTierLabel(t, calcOpts.value));
+        const getTierLabel = (t) => Calc.getTierLabel(t, calcOpts.value);
         // 逐單時間：解析結果與「疊單數跟著單數走」
         const orderTimesInfo = (t) => {
           const list = Calc.parseOrderTimes(t && t.orderTimes);
@@ -647,63 +629,6 @@
           alert('已載入示範跑單數據（含基本行程費、加成與小費拆解）！');
         };
 
-                // 將畫面結算資料交由共用戰報模組產生，避免 UI 與報表各自計算。
-        const getReportSummary = () => summary.value;
-        const getReportTrips = () => visibleTrips.value;
-        const getReportCycle = () => selectedCycleInfo.value;
-        const getReportContext = () => calcOpts.value;
-
-        const generateFullReportText = () => {
-          const report = window.DSC && window.DSC.report;
-          if (!report) return '戰報模組尚未載入。';
-          return toned(report.generateFullReport(getReportSummary(), getReportTrips(), getReportCycle(), getReportContext()));
-        };
-
-        // 一鍵複製所選戰報格式
-        const copyReport = () => {
-          if (visibleTrips.value.length === 0) {
-            alert('目前篩選的週期沒有訂單資料！');
-            return;
-          }
-          const report = window.DSC && window.DSC.report;
-          if (!report) {
-            alert('戰報模組尚未載入，請重新整理頁面。');
-            return;
-          }
-          const args = [getReportSummary(), getReportTrips(), getReportCycle(), getReportContext()];
-          // 申訴草稿本身就是正式語氣，不再轉換
-          const text = reportCopyMode.value === 'short'
-            ? toned(report.generateShortPost(...args))
-            : reportCopyMode.value === 'complaint'
-              ? report.generateLaborComplaintDraft(...args)
-              : toned(report.generateFullReport(...args));
-          const label = reportCopyMode.value === 'short' ? '短貼' : reportCopyMode.value === 'complaint' ? '申訴草稿' : '完整社團戰報';
-          navigator.clipboard.writeText(text).then(() => {
-            copyBtnText.value = `✅ 已複製${label}！`;
-            setTimeout(() => { copyBtnText.value = '複製完整社團戰報'; }, 2500);
-          });
-        };
-
-        // 一鍵下載完整戰報 (.md)
-        const downloadReport = () => {
-          if (visibleTrips.value.length === 0) {
-            alert('目前篩選的週期沒有訂單可供下載戰報！');
-            return;
-          }
-          const text = generateFullReportText();
-          const now = new Date();
-          const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-          const blob = new Blob(['\uFEFF' + text], { type: 'text/markdown;charset=utf-8;' });
-          const url = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.setAttribute('href', url);
-          link.setAttribute('download', `外送專法綜合結算戰報_${dateStr}.md`);
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
-        };
-
         // 計算屬性：整期彙總（只算目前篩選的週期）
         const summary = computed(() => Calc.calcSummary(visibleTrips.value, calcOpts.value));
         const totalPhysicalMins = computed(() => summary.value.totalPhysicalMins);
@@ -773,9 +698,9 @@
         });
 
 
-        // ── 每單診斷、整體建議、戰力統計 ──
-        const tripInsights = computed(() => Calc.computeTripInsights(visibleTrips.value, calcOpts.value).map(toneItem));
-        const globalInsights = computed(() => Calc.computeGlobalInsights(visibleTrips.value, calcOpts.value, summary.value).map(toneItem));
+        // ── 每單摘要與整體統計 ──
+        const tripInsights = computed(() => Calc.computeTripInsights(visibleTrips.value, calcOpts.value));
+        const globalInsights = computed(() => Calc.computeGlobalInsights(visibleTrips.value, calcOpts.value, summary.value));
         const exactCount = computed(() => summary.value.exactCount || 0);
 
         // ── 雙週對帳單（圖片／列印存 PDF／純文字）──
@@ -840,14 +765,14 @@
         });
 
         const ctx = {
-          tone, toned, rateReminder, dismissRateReminder, orderTimesInfo, syncStacksFromOrderTimes, exactCount,
+          rateReminder, dismissRateReminder, orderTimesInfo, syncStacksFromOrderTimes, exactCount,
           showStatementModal, statement, openStatement, statementBusy, downloadStatementPNG, printStatement, copyStatementText,
           activeTab, showSettings, timeOfDay, routeProgress, rate, rateMode, rateScheduleHint, displayRateText, statutoryMode, statutoryModeLabel, trips, visibleTrips, newTrip, storageStatus,
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
           activeOrders, completedOrders, nowTick, order25mAlert, dismissOrder25mAlert, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
           settleAsStacked, settleAsIndependent,
-          copyBtnText, reportCopyMode, customPhysicalHours,
+          customPhysicalHours,
           netTotalIncome, netHourlyRate,
           totalPhysicalMins, totalPhysicalHours, totalStatutoryMins, totalStatutoryHours, totalOrdersCount,
           totalLegal, totalBasePay, totalBoostFare, totalTips, totalIncentives,
@@ -859,7 +784,7 @@
           syncNewTripBasePay, syncTripBasePay,
           addTrip, addTripFromModal, openPasteModal, readClipboard, confirmPasteTrip,
           cycleStacks, getTripStatutoryMins, getStackMultiplier, getTierLabel, getTierBadgeClass,
-          handleFileUpload, exportCSV, loadSampleData, copyReport, downloadReport, generateFullReportText
+          handleFileUpload, exportCSV, loadSampleData
         };
         // 各區塊元件（js/components/*.js）以 inject('dsc') 取用同一份狀態
         provide('dsc', ctx);

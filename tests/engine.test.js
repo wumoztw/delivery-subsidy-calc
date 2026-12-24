@@ -3,7 +3,6 @@ const assert = require('node:assert/strict');
 const config = require('../js/config.js');
 const calc = require('../js/calc.js');
 const cycle = require('../js/cycle.js');
-const report = require('../js/report.js');
 
 describe('最低工資費率表', () => {
   it('依日期取保障時薪（最低工資 × 1.25）', () => {
@@ -74,15 +73,6 @@ describe('統一計算引擎（網頁與測試共用）', () => {
     assert.equal(typeof calc.getTierLabel(trips[0], 'walk', 245), 'string');
     assert.equal(calc.getTierLabel(trips[0], 'walk', 245), calc.getTierLabel(trips[0], 'motorcycle', 245));
     assert.equal(calc.computeSummary(trips, 245, 'bike').totalVehicleCost, 0);
-  });
-});
-
-describe('戰報逐筆差額', () => {
-  it('逐筆差額不再固定為 0', () => {
-    const trips = [{ duration: 60, stacks: 1, basePay: 200 }];
-    const s = calc.calcSummary(trips, { rate: 245 });
-    const text = report.generateFullReport(s, trips, { cycleLabel: 'X' }, { rate: 245 });
-    assert.match(text, /差額NT\$45/);
   });
 });
 

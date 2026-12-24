@@ -171,18 +171,8 @@
       </div>
     </div>
 
-    <!-- 快捷操作按鈕 (整合完整戰報複製與下載) -->
+    <!-- 快捷操作按鈕 -->
     <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 pt-1">
-      <select v-model="reportCopyMode" aria-label="戰報複製格式" class="px-2 py-2.5 min-h-[40px] bg-ink-200 text-ink-900 text-xs rounded-xl border border-ink-300">
-        <option value="short">短貼</option>
-        <option value="full">完整社團戰報</option>
-      </select>
-      <button @click="copyReport" class="px-3.5 py-2.5 min-h-[40px] bg-ink-200 active:bg-ink-300 hover:bg-ink-300 text-ink-900 text-xs rounded-xl border border-ink-300 flex items-center justify-center gap-1.5 transition">
-        <span>📋</span> <span class="truncate font-mono">{{ copyBtnText }}</span>
-      </button>
-      <button @click="downloadReport" class="px-3.5 py-2.5 min-h-[40px] bg-jade-700 hover:bg-jade-500 active:bg-jade-800 text-white font-bold text-xs rounded-xl transition shadow-md shadow-sky-500/20 flex items-center justify-center gap-1.5">
-        <span>📥</span> <span>下載完整戰報 (.md)</span>
-      </button>
       <button @click="openStatement" class="px-3.5 py-2.5 min-h-[40px] bg-jade-700 hover:bg-jade-500 active:bg-jade-800 text-ink-50 font-bold text-xs rounded-xl transition shadow flex items-center justify-center gap-1.5">
         <span>🧾</span> <span>雙週對帳單</span>
       </button>

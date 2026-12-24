@@ -2,7 +2,6 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const calc = require('../js/calc.js');
 const parser = require('../js/parser.js');
-const tone = require('../js/tone.js');
 const config = require('../js/config.js');
 const statement = require('../js/statement.js');
 
@@ -68,19 +67,6 @@ describe('解析器抓逐單時間', () => {
     const t = parser.parseDeliveryText('行程費用 NT$80\n服務時間 15 分鐘');
     assert.equal(t.orderTimes, '');
     assert.equal(t.stacks, 1);
-  });
-});
-
-describe('建議文字語氣', () => {
-  it('正式語氣替換口語詞，輕鬆語氣原樣', () => {
-    const raw = '🌟 SSR 機車黃金疊單';
-    assert.equal(tone.applyTone(raw, 'casual'), raw);
-    assert.equal(tone.applyTone(raw, 'formal'), '🌟 特優 機車黃金疊單');
-    assert.equal(tone.applyTone('SSR', 'formal'), '特優');
-    assert.equal(tone.applyTone('A', 'formal'), 'A');
-    const w = tone.formalize('單發單超過 4.0km 是標準雷單（回程空車耗油無收入），果斷轉單！');
-    assert.ok(!/雷單|果斷|！/.test(w), w);
-    assert.ok(w.includes('低效率訂單'));
   });
 });
 
