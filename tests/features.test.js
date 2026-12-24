@@ -95,8 +95,8 @@ describe('費率表年度提醒', () => {
 });
 
 describe('目標時薪反推', () => {
-  const params = { avgServiceMins: 18, physicalMins: 25, idleMins: 10, distanceKm: 7, basePayPerOrder: 60, tipsPerOrder: 8 };
-  const opts = { statutoryMode: 'table', rate: 245, vehicleMode: 'motorcycle' };
+  const params = { avgServiceMins: 18, physicalMins: 25, idleMins: 10, distanceKm: 7, basePayPerOrder: 60, tipsPerOrder: 8, costPerKm: 1.5 };
+  const opts = { statutoryMode: 'table', rate: 245 };
 
   it('每列與模擬器一致，最少疊數為第一個達標者', () => {
     const r = calc.solveTargetHourly(400, params, opts, 5);
@@ -117,9 +117,9 @@ describe('目標時薪反推', () => {
     assert.ok(Math.abs(sim.perHour.net - 400) < 1e-6);
   });
 
-  it('步行沒有里程成本時不限里程；目標太高時達不到', () => {
-    const walk = calc.solveTargetHourly(100, params, { ...opts, vehicleMode: 'walk' }, 3);
-    assert.equal(walk.rows[0].maxKm, Infinity);
+  it('預設不扣載具成本時不限里程；目標太高時達不到', () => {
+    const unified = calc.solveTargetHourly(100, { ...params, costPerKm: 0 }, opts, 3);
+    assert.equal(unified.rows[0].maxKm, Infinity);
     const huge = calc.solveTargetHourly(99999, params, opts, 3);
     assert.equal(huge.minStacks, null);
     assert.equal(huge.rows[0].maxKm, null);

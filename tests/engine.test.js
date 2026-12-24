@@ -47,27 +47,33 @@ describe('統一計算引擎（網頁與測試共用）', () => {
     assert.equal(indep.totalStatutoryMins, 30 + 40 * 2);
   });
 
-  it('載具成本與淨時薪', () => {
-    const s = calc.calcSummary(trips, { rate: 245, vehicleMode: 'motorcycle' });
-    assert.equal(s.totalVehicleCost, 5 * 1.5);
-    assert.ok(Math.abs(s.netHourlyRate - (s.totalIncome - 7.5) / (70 / 60)) < 1e-9);
+  it('不分載具統一計算：不扣載具成本，實質時薪 = 總收入 ÷ 物理時數', () => {
+    const s = calc.calcSummary(trips, { rate: 245 });
+    assert.equal(s.totalVehicleCost, 0);
+    assert.equal(s.netTotalIncome, s.totalIncome);
+    assert.ok(Math.abs(s.netHourlyRate - s.totalIncome / (70 / 60)) < 1e-9);
+    // 傳入舊式載具參數結果完全一致
+    const sLegacy = calc.calcSummary(trips, { rate: 245, vehicleMode: 'motorcycle' });
+    assert.equal(sLegacy.totalVehicleCost, 0);
+    assert.equal(sLegacy.netHourlyRate, s.netHourlyRate);
   });
 
-  it('戰力標籤、診斷、統計在 independent 模式也可運作且無 NaN', () => {
-    const opts = { rate: 245, statutoryMode: 'independent', vehicleMode: 'bike' };
+  it('訂單標籤、摘要、統計在 independent 模式可運作且無 NaN', () => {
+    const opts = { rate: 245, statutoryMode: 'independent' };
     const ins = calc.computeTripInsights(trips, opts);
     assert.equal(ins.length, 2);
     ins.forEach((i) => assert.ok(Number.isFinite(i.legal) && Number.isFinite(i.kmRate)));
-    // 單發單升級提示用該模式的倍率：雙疊多賺 = 30 分 × (2-1) / 60 × 245
-    assert.match(ins[0].warnings.find((w) => w.type === 'stack').text, /雙疊可多賺 NT\$123/);
+    // 單發單升級提示用該模式的倍率：雙單多計 = 30 分 × (2-1) / 60 × 245
+    assert.match(ins[0].warnings.find((w) => w.type === 'stack').text, /雙單重疊最多可多計 NT\$123/);
     const stats = calc.computeTierStats(trips, opts);
     assert.equal(stats.ssr + stats.sr + stats.normal + stats.warning, 2);
     assert.ok(calc.computeGlobalInsights(trips, opts).length >= 1);
   });
 
-  it('舊式位置參數呼叫仍相容', () => {
+  it('舊式位置參數呼叫仍相容且不分載具', () => {
     assert.equal(typeof calc.getTierLabel(trips[0], 'walk', 245), 'string');
-    assert.equal(calc.computeSummary(trips, 245, 'bike').totalVehicleCost, 5 * 0.15);
+    assert.equal(calc.getTierLabel(trips[0], 'walk', 245), calc.getTierLabel(trips[0], 'motorcycle', 245));
+    assert.equal(calc.computeSummary(trips, 245, 'bike').totalVehicleCost, 0);
   });
 });
 

@@ -20,10 +20,11 @@ describe('跑單時薪模擬器', () => {
     assert.equal(r.perHour.legal, 160 * 1.5);
   });
 
-  it('實拿 = max(車資, 保底) + 小費 − 里程成本', () => {
-    const r = simulateSession({ ...base, tipsPerOrder: 10 }, { rate: 240, statutoryMode: 'independent', vehicleMode: 'motorcycle' });
-    // 保底 160 > 車資 100 → 160；小費 20；成本 4km × 1.5 = 6
-    assert.equal(r.perHour.net, (160 + 20 - 6) * 1.5);
+  it('實拿 = max(車資, 保底) + 小費（不分載具，預設不扣載具成本）', () => {
+    const r = simulateSession({ ...base, tipsPerOrder: 10 }, { rate: 240, statutoryMode: 'independent' });
+    // 保底 160 > 車資 100 → 160；小費 20；不扣載具成本
+    assert.equal(r.perHour.cost, 0);
+    assert.equal(r.perHour.net, (160 + 20) * 1.5);
     assert.equal(r.subsidyPerBatch, 60);
     const rich = simulateSession({ ...base, basePayPerOrder: 200 }, { rate: 240, statutoryMode: 'independent' });
     assert.equal(rich.subsidyPerBatch, 0);

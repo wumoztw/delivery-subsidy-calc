@@ -57,13 +57,13 @@
   <!-- 3. 非同步載入 JetBrains Mono 降低阻塞 -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" onload="this.rel='stylesheet'">
   <!-- 樣式：Tailwind CLI 建置後的精簡 CSS（npm run build:css） -->
-  <link rel="stylesheet" href="css/app.css?v=20261224a">
+  <link rel="stylesheet" href="css/app.css?v=20261224b">
   <!-- 執行期函式庫改為本地 vendor，離線（PWA）也能開 -->
   <script src="vendor/vue.global.prod.js?v=20261024e"></script>
   <script src="vendor/papaparse.min.js?v=20261024e"></script>
   <!-- 核心模組（順序有依賴：config → calc → cycle/parser/report → app） -->
-  <script src="js/config.js?v=20261024e"></script>
-  <script src="js/calc.js?v=20261024e"></script>
+  <script src="js/config.js?v=20261224b"></script>
+  <script src="js/calc.js?v=20261224b"></script>
   <script src="js/cycle.js?v=20261024e"></script>
   <script src="js/parser.js?v=20261024e"></script>
   <script src="js/report.js?v=20261024e"></script>
@@ -71,18 +71,12 @@
   <script src="js/statement.js?v=20261024e"></script>
   <!-- 畫面元件（在 app.js 之前載入，由 app.js 統一註冊） -->
   <script src="js/icons.js?v=20261024e"></script>
-  <script src="js/components/AppHeader.js?v=20261224a"></script>
+  <script src="js/components/AppHeader.js?v=20261224b"></script>
   <script src="js/components/RateReminder.js?v=20261024e"></script>
-  <script src="js/components/TabDashboard.js?v=20261224a"></script>
+  <script src="js/components/TabDashboard.js?v=20261224b"></script>
   <script src="js/components/DailyNews.js?v=20261115b"></script>
-  <script src="js/components/TabTrips.js?v=20261024e"></script>
-  <script src="js/components/SimPanel.js?v=20261024e"></script>
-  <script src="js/components/VehicleMatrix.js?v=20261024e"></script>
-  <script src="js/components/SingleOrderPlan.js?v=20261024e"></script>
-  <script src="js/components/VehicleHandbook.js?v=20261024e"></script>
-  <script src="js/components/WatchVsBill.js?v=20261024e"></script>
-  <script src="js/components/TabTactics.js?v=20261024e"></script>
-  <script src="js/components/TabStrategy.js?v=20261224a"></script>
+  <script src="js/components/TabTrips.js?v=20261224b"></script>
+  <script src="js/components/TabStrategy.js?v=20261224b"></script>
   <script src="js/components/TabRules.js?v=20261224a"></script>
   <script src="js/liveTracker.js?v=20261215b"></script>
   <script src="js/components/LiveTracker.js?v=20261224a"></script>
@@ -103,7 +97,6 @@
       <daily-news></daily-news>
     </section>
     <tab-trips></tab-trips>
-    <tab-tactics></tab-tactics>
     <tab-strategy></tab-strategy>
     <tab-rules></tab-rules>
     <mobile-status-bar></mobile-status-bar>
@@ -113,7 +106,7 @@
 
     <!-- 底部版權宣告 -->
     <footer class="text-center text-[10px] sm:text-xs text-ink-500 py-3 border-t border-ink-200/60 flex flex-col sm:flex-row items-center justify-between gap-1">
-      <div>外送專法與疊單收益精算系統 · 開源離線版（純本機運算）</div>
+      <div>外送專法收益精算系統 · 開源離線版（純本機運算）</div>
       <div>Powered by Vue 3.5</div>
     </footer>
 
@@ -146,6 +139,6 @@
         + '<pre style="white-space:pre-wrap;font-size:.75rem;color:#be123c;margin-top:1rem">' + String(msg).replace(/</g, '&lt;') + '</pre></div>';
     };
   </script>
-  <script src="js/app.js?v=20261215f"></script>
+  <script src="js/app.js?v=20261224b"></script>
 </body>
 </html>

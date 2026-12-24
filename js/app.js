@@ -237,43 +237,6 @@
         const reportCopyMode = ref('full');
         const customPhysicalHours = ref(null);
 
-        // 全域外送載具模式：步行 (walk) / 腳踏車 (bike) / 機車 (motorcycle)
-        const vehicleMode = ref(localStorage.getItem('delivery_calc_vehicle_mode') || 'motorcycle');
-        const simVehicleMode = ref(vehicleMode.value);
-        const tacticsGuideTab = ref(vehicleMode.value);
-        // 模擬器參數（一批 = 一次出發到全部送達），會記在本機
-        const SIM_KEY = 'delivery_calc_sim_v2';
-        const simBase = () => ({ ...Cfg.simDefaultsMap[vehicleMode.value] || Cfg.simDefaultsMap.motorcycle, hoursPerDay: 6, daysPerCycle: 12 });
-        const sim = ref(simBase());
-        try {
-          const savedSim = JSON.parse(localStorage.getItem(SIM_KEY) || 'null');
-          if (savedSim && typeof savedSim === 'object') Object.assign(sim.value, savedSim);
-        } catch (e) {}
-        const simScenarioA = ref(null);
-        const simNotice = ref('');
-
-        const vehicleConfigMap = Cfg.vehicleConfigMap;
-
-        const currentVehicleConfig = computed(() => vehicleConfigMap[vehicleMode.value] || vehicleConfigMap.motorcycle);
-
-        const setGlobalVehicleMode = (mode) => {
-          vehicleMode.value = mode;
-          simVehicleMode.value = mode;
-          tacticsGuideTab.value = mode;
-          try {
-            localStorage.setItem('delivery_calc_vehicle_mode', mode);
-          } catch(e){}
-          setVehicleMode(mode);
-        };
-
-        const setVehicleMode = (mode) => {
-          simVehicleMode.value = mode;
-          tacticsGuideTab.value = mode;
-          const keep = { hoursPerDay: sim.value.hoursPerDay, daysPerCycle: sim.value.daysPerCycle };
-          sim.value = { ...(Cfg.simDefaultsMap[mode] || Cfg.simDefaultsMap.motorcycle), ...keep };
-          simNotice.value = '';
-        };
-
         // 自動同步手動輸入金額
         const syncNewTripBasePay = () => {
           const fare = Number(newTrip.value.baseFare) || 0;
@@ -462,8 +425,7 @@
         const calcOpts = computed(() => ({
           rate: rate.value,
           rateMode: rateMode.value,
-          statutoryMode: statutoryMode.value,
-          vehicleMode: vehicleMode.value
+          statutoryMode: statutoryMode.value
         }));
         const getStackMultiplier = (stacks) => Calc.getStackMultiplier(stacks, statutoryMode.value);
         const statutoryModeLabel = computed(() =>
@@ -768,7 +730,6 @@
           return Math.max(0, Math.min(100, (Number(summary.value.totalBasePay) || 0) / legal * 100));
         });
         const totalIncome = computed(() => summary.value.totalIncome);
-        const totalVehicleCost = computed(() => summary.value.totalVehicleCost);
         const netTotalIncome = computed(() => summary.value.netTotalIncome);
         const netHourlyRate = computed(() => summary.value.netHourlyRate);
         const perKmIncome = computed(() => summary.value.perKmIncome);
@@ -878,79 +839,16 @@
           return list.length ? totalTips.value / list.length : 0;
         });
 
-        // 模擬器計算（含 3 種載具成本與純淨時薪計算）
-        // ── 跑單時薪模擬（與主計算器同一套 calc.js：跟著工時模式與費率走） ──
-        const simOptsFor = (mode) => ({ ...calcOpts.value, vehicleMode: mode });
-        const simResult = computed(() => Calc.simulateSession({ ...sim.value, date: nowLocal() }, simOptsFor(simVehicleMode.value)));
-        // 目標時薪反推：記在本機
-        let savedTarget = 400;
-        try { const v = Number(localStorage.getItem('dsc_sim_target')); if (v > 0) savedTarget = v; } catch (e) {}
-        const simTarget = ref(savedTarget);
-        watch(simTarget, (v) => { try { localStorage.setItem('dsc_sim_target', String(v)); } catch (e) {} });
-        const simTargetResult = computed(() => Calc.solveTargetHourly(simTarget.value, { ...sim.value, date: nowLocal() }, simOptsFor(simVehicleMode.value), 5));
-        const simVehicleCompare = computed(() => ['walk', 'bike', 'motorcycle'].map((mode) => ({
-          mode,
-          name: vehicleConfigMap[mode].name,
-          icon: vehicleConfigMap[mode].icon,
-          costPerKm: vehicleConfigMap[mode].costPerKm,
-          r: Calc.simulateSession({ ...sim.value, date: nowLocal() }, simOptsFor(mode))
-        })));
-        // 各載具預設情境的試算結果（給作戰指南顯示即時數字，不再寫死）
-        const simGuidePreview = computed(() => {
-          const out = {};
-          for (const mode of ['walk', 'bike', 'motorcycle']) {
-            out[mode] = Calc.simulateSession({ ...Cfg.simDefaultsMap[mode], date: nowLocal() }, simOptsFor(mode));
-          }
-          return out;
-        });
-        const simScenarioAResult = computed(() => {
-          const a = simScenarioA.value;
-          return a ? Calc.simulateSession({ ...a.params, date: nowLocal() }, simOptsFor(a.mode)) : null;
-        });
-        const saveSimScenarioA = () => {
-          simScenarioA.value = {
-            mode: simVehicleMode.value,
-            label: `${vehicleConfigMap[simVehicleMode.value].icon} ${sim.value.stacks} 疊・${sim.value.distanceKm}km`,
-            params: { ...sim.value }
-          };
-        };
-        const clearSimScenarioA = () => { simScenarioA.value = null; };
-        const loadSimFromRecords = () => {
-          const list = visibleTrips.value.filter((t) => Number(t.duration) > 0);
-          if (!list.length) {
-            simNotice.value = '目前篩選的週期沒有可用的訂單紀錄。';
-            return;
-          }
-          const n = list.length;
-          const sum = (f) => list.reduce((acc, t) => acc + (Number(f(t)) || 0), 0);
-          const orders = sum((t) => Math.max(1, Number(t.stacks) || 1));
-          const avgDur = sum((t) => t.duration) / n;
-          sim.value = {
-            ...sim.value,
-            stacks: Math.max(1, Math.min(10, Math.round(orders / n))),
-            avgServiceMins: Math.round(avgDur),
-            physicalMins: Math.max(5, Math.round(avgDur)),
-            distanceKm: Math.round((sum((t) => t.distance) / n) * 10) / 10,
-            basePayPerOrder: Math.round(sum((t) => t.basePay) / orders),
-            tipsPerOrder: Math.round((sum((t) => t.tips) + sum((t) => t.incentives)) / orders)
-          };
-          simNotice.value = `已帶入 ${n} 趟紀錄的平均值。紀錄只有整趟時間，空檔分鐘請依實際情況自行調整。`;
-        };
-        watch(sim, (v) => {
-          try { localStorage.setItem(SIM_KEY, JSON.stringify(v)); } catch (e) {}
-        }, { deep: true });
-
         const ctx = {
           tone, toned, rateReminder, dismissRateReminder, orderTimesInfo, syncStacksFromOrderTimes, exactCount,
           showStatementModal, statement, openStatement, statementBusy, downloadStatementPNG, printStatement, copyStatementText,
-          simTarget, simTargetResult,
           activeTab, showSettings, timeOfDay, routeProgress, rate, rateMode, rateScheduleHint, displayRateText, statutoryMode, statutoryModeLabel, trips, visibleTrips, newTrip, storageStatus,
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
           activeOrders, completedOrders, nowTick, order25mAlert, dismissOrder25mAlert, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
           settleAsStacked, settleAsIndependent,
           copyBtnText, reportCopyMode, customPhysicalHours,
-          vehicleMode, setGlobalVehicleMode, currentVehicleConfig, totalVehicleCost, netTotalIncome, netHourlyRate, simVehicleMode, setVehicleMode, tacticsGuideTab, sim, simResult, simVehicleCompare, simGuidePreview, simScenarioA, simScenarioAResult, saveSimScenarioA, clearSimScenarioA, loadSimFromRecords, simNotice,
+          netTotalIncome, netHourlyRate,
           totalPhysicalMins, totalPhysicalHours, totalStatutoryMins, totalStatutoryHours, totalOrdersCount,
           totalLegal, totalBasePay, totalBoostFare, totalTips, totalIncentives,
           totalPoints, totalDistance, avgBasePay, avgDistance, avgBoostRate,
