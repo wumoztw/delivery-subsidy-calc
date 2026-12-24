@@ -146,6 +146,9 @@
     <button @click="activeTab = 'news'" :class="activeTab === 'news' ? 'tab-on' : 'tab-off'" class="index-tab">
       <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h12a1 1 0 011 1v13H6a2 2 0 01-2-2z"/><path d="M17 9h3v8a2 2 0 01-2 2M7.5 9h6M7.5 13h6M7.5 16h3"/></svg> 全球外送情報
     </button>
+    <button @click="activeTab = 'reddit'" :class="activeTab === 'reddit' ? 'tab-on' : 'tab-off'" class="index-tab">
+      <svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg> 海外司機討論
+    </button>
   </nav>
   </div>
   <!-- 右側漸層遮罩與提示箭頭（手機端且未滑到底時顯示） -->
