@@ -9,8 +9,8 @@ describe('最低工資費率表', () => {
     assert.equal(config.getStatutoryRateForDate('2025-06-01T12:00'), 237.5);
     assert.equal(config.getStatutoryRateForDate('2026-10-12T12:00'), 245);
     assert.equal(config.getStatutoryRateForDate('2026-12-31T23:59'), 245);
-    // 2027 尚未加入表中前，沿用最後一筆（245）
-    assert.equal(config.getStatutoryRateForDate('2027-01-01T00:30'), 245);
+    // 2027 年起套用新費率（205 × 1.25 = 256.25）
+    assert.equal(config.getStatutoryRateForDate('2027-01-01T00:30'), 256.25);
     // 早於表上第一筆時沿用第一筆
     assert.equal(config.getStatutoryRateForDate('2020-01-01T12:00'), 237.5);
   });

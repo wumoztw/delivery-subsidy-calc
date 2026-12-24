@@ -72,11 +72,11 @@ describe('解析器抓逐單時間', () => {
 
 describe('費率表年度提醒', () => {
   it('10 月不提醒、11 月缺明年提醒、跨年缺今年警告', () => {
-    assert.equal(config.checkRateSchedule(new Date(2026, 9, 13)), null);
-    assert.deepEqual(config.checkRateSchedule(new Date(2026, 10, 1)), { level: 'upcoming', year: 2027 });
-    const m = config.checkRateSchedule(new Date(2027, 0, 5));
+    assert.equal(config.checkRateSchedule(new Date(2027, 9, 13)), null);
+    assert.deepEqual(config.checkRateSchedule(new Date(2027, 10, 1)), { level: 'upcoming', year: 2028 });
+    const m = config.checkRateSchedule(new Date(2028, 0, 5));
     assert.equal(m.level, 'missing');
-    assert.equal(m.lastHourly, 196);
+    assert.equal(m.lastHourly, 205);
   });
 });
 
