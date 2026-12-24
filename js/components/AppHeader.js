@@ -140,9 +140,6 @@
       <svg class="tab-ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6"/></svg> 訂單明細
       <span v-if="trips.length > 0" class="text-[10px] px-1.5 py-0.2 rounded-full bg-blue-100 text-blue-900 font-mono">{{ trips.length }}</span>
     </button>
-    <button @click="activeTab = 'strategy'" :class="activeTab === 'strategy' ? 'tab-on' : 'tab-off'" class="index-tab">
-      🎯 保底跑法
-    </button>
     <button @click="activeTab = 'rules'" :class="activeTab === 'rules' ? 'tab-on' : 'tab-off'" class="index-tab">
       <svg class="tab-ico" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg> 專法準則
     </button>
