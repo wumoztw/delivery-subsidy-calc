@@ -89,52 +89,21 @@
     10: 7.75
   };
 
-  // 載具作戰參數與成本模型
-  const vehicleConfigMap = {
-    walk: {
-      name: '步行',
-      icon: '🚶',
-      speed: '4-5 km/h',
-      costPerKm: 0,
-      costPerHour: 0,
-      maxDist: 0.8,
-      redDist: 1.2,
-      desc: '極短距高密度、零油耗 100% 淨賺'
-    },
-    bike: {
-      name: '腳踏車',
-      icon: '🚲',
-      speed: '12-18 km/h',
-      costPerKm: 0.15,
-      costPerHour: 2,
-      maxDist: 2.5,
-      redDist: 3.2,
-      desc: '2.5km 內生活圈雙疊/三疊，輕齒比慢騎持久拉工時'
-    },
-    motorcycle: {
-      name: '機車',
-      icon: '🛵',
-      speed: '40-50 km/h',
-      costPerKm: 1.5,
-      costPerHour: 22,
-      maxDist: 5.0,
-      redDist: 6.0,
-      desc: '拒接長距單發，鎖定大商圈 3 疊高速吞吐'
-    }
-  };
-
   /**
-   * 模擬器各載具的預設情境（一批 = 一次取餐出發到全部送達）。
-   * idleMins：送完到接下一批之間的空檔（等派單、回商圈）；distanceKm：一批總里程。
+   * 預設試算情境（不區分載具，所有外送員適用同一套計酬基準）。
    */
-  const simDefaultsMap = {
-    walk: { stacks: 2, avgServiceMins: 18, physicalMins: 28, idleMins: 8, distanceKm: 1.2, basePayPerOrder: 50, tipsPerOrder: 8 },
-    bike: { stacks: 2, avgServiceMins: 24, physicalMins: 30, idleMins: 8, distanceKm: 3.5, basePayPerOrder: 60, tipsPerOrder: 8 },
-    motorcycle: { stacks: 3, avgServiceMins: 18, physicalMins: 25, idleMins: 10, distanceKm: 7, basePayPerOrder: 60, tipsPerOrder: 8 }
+  const DEFAULT_SIM_PARAMS = {
+    stacks: 1,
+    avgServiceMins: 18,
+    physicalMins: 18,
+    idleMins: 6,
+    distanceKm: 1.5,
+    basePayPerOrder: 50,
+    tipsPerOrder: 0
   };
 
   return {
-    simDefaultsMap,
+    DEFAULT_SIM_PARAMS,
     STORAGE_KEY,
     LEGACY_STORAGE_KEY,
     RATE_FACTOR,
@@ -144,7 +113,6 @@
     getMinWageForDate,
     getStatutoryRateForDate,
     checkRateSchedule,
-    stackMultiplierMap,
-    vehicleConfigMap
+    stackMultiplierMap
   };
 });

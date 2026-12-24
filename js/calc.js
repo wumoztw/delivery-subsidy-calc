@@ -4,12 +4,12 @@
  * 網頁（js/app.js）與測試都只透過這個模組計算，確保「畫面上的數字」就是「測試保護的數字」。
  *
  * 共用選項 opts：
- *   - statutoryMode: 'table'（經驗倍率表，預設）| 'independent'（服務時間 × 疊單數）
+ *   - statutoryMode: 'table'（經驗倍率表，預設）| 'independent'（逐單起迄累加或服務時間 × 單數）
  *   - rateMode:      'custom'（用 opts.rate，預設）| 'auto'（依每筆訂單日期查最低工資表 × 1.25）
  *   - rate:          自訂保障時薪；清空或非正數時回退 DEFAULT_RATE
- *   - vehicleMode:   'motorcycle'（預設）| 'bike' | 'walk'
  *   - now:           auto 模式下，沒有日期的訂單使用的日期（預設今天）
  *
+ * 所有載具（步行／腳踏車／機車）一律採同一套法定計酬標準計算，不另區分載具模式。
  * 支援瀏覽器原生 (window.DeliveryCalc / window.DSC.calc) 與 Node.js (CommonJS) 雙環境。
  */
 (function (root, factory) {
@@ -23,7 +23,7 @@
 })(typeof self !== 'undefined' ? self : this, function (config) {
   'use strict';
 
-  const { stackMultiplierMap, DEFAULT_RATE, vehicleConfigMap, getStatutoryRateForDate } = config;
+  const { stackMultiplierMap, DEFAULT_RATE, getStatutoryRateForDate } = config;
 
   const num = (v) => {
     const n = Number(v);
@@ -31,20 +31,15 @@
   };
   const clampStacks = (stacks) => Math.min(10, Math.max(1, Math.round(num(stacks)) || 1));
 
-  /** 正規化選項；相容舊呼叫法 fn(trips, rate, vehicleMode)。 */
-  function normalizeOpts(options, legacyVehicle) {
+  /** 正規化選項；不區分載具模式。 */
+  function normalizeOpts(options) {
     const opts = options !== null && typeof options === 'object' ? options : { rate: options };
     return {
       rate: opts.rate,
       rateMode: opts.rateMode === 'auto' ? 'auto' : 'custom',
       statutoryMode: opts.statutoryMode === 'independent' ? 'independent' : 'table',
-      vehicleMode: opts.vehicleMode || legacyVehicle || 'motorcycle',
       now: opts.now
     };
-  }
-
-  function getVehicleConfig(mode) {
-    return vehicleConfigMap[mode] || vehicleConfigMap.motorcycle;
   }
 
   function getEffectiveRate(rate) {
@@ -153,11 +148,10 @@
     return { statMins, legal, basePay, physicalMins, subsidy, gap: subsidy, rate, multiplier, exact };
   }
 
-  /** 整期彙總：法定工時、保底、差額、收入、載具成本與各種效率指標。 */
-  function calcSummary(trips, options, legacyVehicle) {
-    const opts = normalizeOpts(options, legacyVehicle);
+  /** 整期彙總：法定工時、保底、差額、總收入與各種效率指標（不分載具統一計算）。 */
+  function calcSummary(trips, options) {
+    const opts = normalizeOpts(options);
     const list = Array.isArray(trips) ? trips : [];
-    const vCfg = getVehicleConfig(opts.vehicleMode);
 
     let totalPhysicalMins = 0;
     let totalStatutoryMins = 0;
@@ -197,8 +191,8 @@
 
     const subsidy = Math.max(0, totalLegal - totalBasePay);
     const totalIncome = totalBasePay + subsidy + totalTips + totalIncentives;
-    const totalVehicleCost = totalDistance * vCfg.costPerKm;
-    const netTotalIncome = Math.max(0, totalIncome - totalVehicleCost);
+    const totalVehicleCost = 0;
+    const netTotalIncome = totalIncome;
     const stackingMultiplier = totalPhysicalHours > 0 ? totalStatutoryHours / totalPhysicalHours : 1.0;
 
     return {
@@ -221,7 +215,7 @@
       totalIncome,
       totalVehicleCost,
       netTotalIncome,
-      netHourlyRate: totalPhysicalHours > 0 ? netTotalIncome / totalPhysicalHours : 0,
+      netHourlyRate: totalPhysicalHours > 0 ? totalIncome / totalPhysicalHours : 0,
       perKmIncome: totalDistance > 0 ? totalIncome / totalDistance : 0,
       perKmBase: totalDistance > 0 ? totalBasePay / totalDistance : 0,
       tipPercentage: totalIncome > 0 ? (totalTips / totalIncome) * 100 : 0,
@@ -237,44 +231,30 @@
   // 舊名稱保留（等同 calcSummary）
   const computeSummary = calcSummary;
 
-  /** 單筆戰力等級標籤（含多疊密度豁免）。 */
+  /** 單筆訂單類型標籤（不分載具統一評定）。 */
   function getTierLabel(trip, options, legacyRate) {
     if (!trip) return '⚡ 標準單';
     const opts = typeof options === 'string'
-      ? normalizeOpts({ rate: legacyRate, vehicleMode: options })
+      ? normalizeOpts({ rate: legacyRate })
       : normalizeOpts(options);
     const dur = num(trip.duration);
     const dist = num(trip.distance);
     const stacks = clampStacks(trip.stacks);
     const { legal } = calcTrip(trip, opts);
     const kmRate = dist > 0 ? legal / dist : 0;
-    const avgDistPerStack = dist / stacks;
     const isMultiStack = stacks >= 2;
-    const mode = opts.vehicleMode;
 
-    if (mode === 'walk') {
-      if (isMultiStack && avgDistPerStack <= 0.8) return stacks >= 3 ? '👑 SSR 步行群單神單' : '🌟 SSR 步行黃金疊單';
-      if (stacks === 1 && (dist > 1.0 || dur >= 30)) return '🚫 步行超距雷單';
-      if (avgDistPerStack > 0.8) return '⚠️ 步行偏遠單';
-      if (dist <= 0.8 && dur <= 20) return '🎯 SR 步行短單';
-      return '⚡ 標準單';
+    if (isMultiStack) {
+      if (stacks >= 3 || kmRate >= 80) return '👑 SSR 多單夾單';
+      return '🌟 SSR 途中夾單';
     }
-    if (mode === 'bike') {
-      if (isMultiStack && avgDistPerStack <= 2.5) return (stacks >= 4 || kmRate >= 80) ? '👑 SSR 5疊奇蹟神單' : '🌟 SSR 腳踏車黃金疊單';
-      if (stacks === 1 && (dist >= 3.2 || dur >= 35)) return '🚫 腳踏車超距雷單';
-      if (avgDistPerStack > 2.5) return '⚠️ 腳踏車偏遠單';
-      if (dist <= 2.5 && dur <= 22) return '🎯 SR 腳踏車單';
-      return '⚡ 標準單';
-    }
-    if (isMultiStack && avgDistPerStack <= 3.5) return (stacks >= 4 || kmRate >= 70) ? '👑 SSR 機車高速群單' : '🌟 SSR 機車黃金疊單';
-    if (stacks === 1 && (dist >= 3.5 || dur >= 35)) return '🚫 長距單發雷單';
-    if (avgDistPerStack > 4.0) return '⚠️ 跨區長距單';
-    if (dist <= 3.0 && dur <= 20) return '🎯 SR 商圈快單';
+    if (stacks === 1 && dur >= 35) return '⚠️ 長耗時單發';
+    if (dur > 0 && dur <= 20) return '🎯 SR 短時快單';
     return '⚡ 標準單';
   }
 
   function isWarningLabel(label) {
-    return label.includes('雷單') || label.includes('遠距') || label.includes('偏遠') || label.includes('跨區');
+    return label.includes('雷單') || label.includes('長耗時') || label.includes('遠距') || label.includes('偏遠') || label.includes('跨區');
   }
 
   function getTierBadgeClass(trip, options, legacyRate) {
@@ -286,14 +266,12 @@
     return 'bg-ink-200 text-ink-800 border border-ink-300';
   }
 
-  /** 每單智慧診斷（依載具與多疊密度）。 */
+  /** 每單摘要指標（不分載具統一計算）。 */
   function computeTripInsights(trips, options, legacyRate) {
     const list = Array.isArray(trips) ? trips : [];
     const opts = typeof options === 'string'
-      ? normalizeOpts({ rate: legacyRate, vehicleMode: options })
+      ? normalizeOpts({ rate: legacyRate })
       : normalizeOpts(options);
-    const mode = opts.vehicleMode;
-    const vCfg = getVehicleConfig(mode);
 
     return list.map((t, idx) => {
       const dur = num(t.duration);
@@ -303,130 +281,71 @@
       const { statMins, legal, basePay, subsidy, rate } = c;
       const efficiency = dur > 0 ? statMins / dur : 1;
       const kmRate = dist > 0 ? legal / dist : 0;
-      const tripCost = dist * vCfg.costPerKm;
-      const netPay = Math.max(0, legal - tripCost);
+      const tripCost = 0;
+      const netPay = legal;
       const tips = [];
       const warnings = [];
 
-      const avgDistPerStack = dist / stacks;
-      const isMultiStack = stacks >= 2;
-      const isHighDensityStack = isMultiStack && (
-        (mode === 'walk' && avgDistPerStack <= 0.8) ||
-        (mode === 'bike' && avgDistPerStack <= 2.5) ||
-        (mode !== 'walk' && mode !== 'bike' && avgDistPerStack <= 3.5)
-      );
-
-      if (mode === 'walk') {
-        if (isHighDensityStack) {
-          tips.push({ type: 'stack_god', icon: '🌟', text: `[SSR 步行工時放大] ${stacks} 疊工時並聯！平均每單僅 ${avgDistPerStack.toFixed(2)}km (總距 ${dist.toFixed(1)}km)，每公里產值 NT$${kmRate.toFixed(0)}，免油錢純落袋神單！` });
-        } else if (stacks === 1 && dist > 1.0) {
-          warnings.push({ type: 'dist_bad', icon: '🚫', text: `單發單超過 ${dist.toFixed(1)}km 嚴重超出步行極限(0.8km)，來回消耗過多體力且無單，果斷拒接！` });
-        } else if (dist > 1.2 && avgDistPerStack > 0.8) {
-          warnings.push({ type: 'dist_warn', icon: '⚠️', text: `總距離 ${dist.toFixed(1)}km 偏長 (均單 ${avgDistPerStack.toFixed(1)}km)，建議鎖定百貨/夜市 800m 內短單` });
-        } else if (dist > 0) {
-          tips.push({ type: 'good_dist', icon: '🎯', text: `距離 ${dist.toFixed(1)}km 為步行黃金距離，零油耗 100% 淨賺！` });
-        }
-      } else if (mode === 'bike') {
-        if (isHighDensityStack) {
-          tips.push({ type: 'stack_god', icon: '🌟', text: `[SSR 腳踏車工時並聯] ${stacks} 疊工時並聯！平均每單僅 ${avgDistPerStack.toFixed(2)}km (總距 ${dist.toFixed(1)}km)，每公里法定產值 NT$${kmRate.toFixed(0)}，完美吃滿專法工時倍率！` });
-        } else if (stacks === 1 && dist > 3.0) {
-          warnings.push({ type: 'dist_bad', icon: '🚫', text: `單發單超過 ${dist.toFixed(1)}km 超出腳踏車舒適圈(2.5km)，回程耗時費力，建議轉單` });
-        } else if (dist > 3.2 && avgDistPerStack > 2.5) {
-          warnings.push({ type: 'dist_warn', icon: '⚠️', text: `總距離 ${dist.toFixed(1)}km 偏遠 (均單 ${avgDistPerStack.toFixed(1)}km)，腳踏車建議鎖定 2.5km 內生活圈` });
-        } else if (dist > 0 && stacks >= 2) {
-          tips.push({ type: 'good_dist', icon: '🚲', text: `距離 ${dist.toFixed(1)}km 搭配雙疊，慢騎拉工時最佳組合！` });
-        }
-      } else {
-        if (isHighDensityStack) {
-          tips.push({ type: 'stack_god', icon: '🌟', text: `[SSR 機車高速多疊] ${stacks} 疊工時並聯！平均每單僅 ${avgDistPerStack.toFixed(2)}km (總距 ${dist.toFixed(1)}km)，每公里法定產值 NT$${kmRate.toFixed(0)}，高速吞吐最佳神單！` });
-        } else if (stacks === 1 && dist > 3.5) {
-          warnings.push({ type: 'dist_bad', icon: '🚫', text: `單發單超過 ${dist.toFixed(1)}km 是標準雷單（回程空車耗油無收入），果斷轉單！` });
-        } else if (dist > 6.0 && avgDistPerStack > 3.5) {
-          warnings.push({ type: 'dist_bad', icon: '⚠️', text: `總距離 ${dist.toFixed(1)}km 跨區過遠 (均單 ${avgDistPerStack.toFixed(1)}km)，需確認終點是否鄰近下一商圈` });
-        } else if (stacks >= 2 && dist <= 5.5) {
-          tips.push({ type: 'good_dist', icon: '🚀', text: `機車高速多疊單（${dist.toFixed(1)}km），工時並聯效益極佳！` });
-        }
+      if (stacks >= 2) {
+        tips.push({ type: 'stack_god', icon: '🌟', text: `${stacks} 單重疊夾單，工時倍率 ${efficiency.toFixed(2)}x，法定保底 NT$${Math.round(legal)}。` });
+      } else if (dur >= 35) {
+        warnings.push({ type: 'dur_long', icon: '⚠️', text: `單發耗時 ${dur.toFixed(0)} 分偏長，留意是否影響熱區銜接。` });
       }
 
-      // 疊單升級潛力：用目前模式的倍率試算
       if (stacks === 1) {
         const gain2 = (dur * getStackMultiplier(2, opts.statutoryMode) / 60) * rate - legal;
         const gain3 = (dur * getStackMultiplier(3, opts.statutoryMode) / 60) * rate - legal;
-        warnings.push({ type: 'stack', icon: '⚡', text: `單發單，若升級為雙疊可多賺 NT$${Math.round(gain2)}，三疊可多賺 NT$${Math.round(gain3)}` });
+        warnings.push({ type: 'stack', icon: '⚡', text: `單發單，若遇雙單重疊最多可多計 NT$${Math.round(gain2)}，三單可多計 NT$${Math.round(gain3)}` });
       }
 
       if (dist > 0 && kmRate >= 80 && !tips.some((x) => x.type === 'stack_god')) {
         tips.push({ type: 'km_good', icon: '💎', text: `每公里法定產值 NT$${kmRate.toFixed(0)}，超高效率！` });
       }
 
-      let grade = 'C';
-      let gradeColor = 'text-ink-700';
-      const SSR = () => { grade = 'SSR'; gradeColor = 'text-yellow-300'; };
-      const A = () => { grade = 'A'; gradeColor = 'text-jade-500'; };
-      const B = () => { grade = 'B'; gradeColor = 'text-mist-400'; };
-      const D = () => { grade = 'D'; gradeColor = 'text-crimson-500'; };
-      if (mode === 'walk') {
-        if (isHighDensityStack || (stacks >= 2 && dist <= 0.8)) SSR();
-        else if (dist <= 0.8) A();
-        else if (dist <= 1.2 || avgDistPerStack <= 1.0) B();
-        else D();
-      } else if (mode === 'bike') {
-        if (isHighDensityStack || (stacks >= 2 && dist <= 2.5)) SSR();
-        else if (dist <= 2.5 || avgDistPerStack <= 2.0) A();
-        else if (dist <= 3.2 || avgDistPerStack <= 2.8) B();
-        else D();
-      } else {
-        if (isHighDensityStack || (stacks >= 3 && dist <= 5.5) || (stacks >= 2 && dist <= 3.0)) SSR();
-        else if (stacks >= 2 && dist <= 5.5) A();
-        else if (dist <= 3.5 || avgDistPerStack <= 3.0) B();
-        else D();
+      let grade = 'B';
+      let gradeColor = 'text-mist-400';
+      if (stacks >= 2 || efficiency >= 1.2) {
+        grade = 'SSR';
+        gradeColor = 'text-yellow-300';
+      } else if (dur > 0 && dur <= 20) {
+        grade = 'A';
+        gradeColor = 'text-jade-500';
+      } else if (dur >= 35) {
+        grade = 'C';
+        gradeColor = 'text-ink-700';
       }
 
       return { idx, t, dur, dist, stacks, basePay, statMins, legal, subsidy, rate, efficiency, kmRate, tripCost, netPay, tips, warnings, grade, gradeColor };
     });
   }
 
-  /** 整體週期戰略建議。summary 可傳入已算好的 calcSummary 結果以免重算。 */
-  function computeGlobalInsights(trips, options, summaryOrCost, legacyNetHourly) {
+  /** 整體週期摘要建議（不分載具）。 */
+  function computeGlobalInsights(trips, options, summaryOrLegacy) {
     const list = Array.isArray(trips) ? trips : [];
     if (!list.length) return [];
-    const opts = typeof options === 'string' ? normalizeOpts({ vehicleMode: options }) : normalizeOpts(options);
-    const summary = summaryOrCost && typeof summaryOrCost === 'object'
-      ? summaryOrCost
-      : Object.assign(calcSummary(list, opts), typeof summaryOrCost === 'number'
-        ? { totalVehicleCost: summaryOrCost, netHourlyRate: num(legacyNetHourly) }
-        : {});
-    const mode = opts.vehicleMode;
-    const vCfg = getVehicleConfig(mode);
+    const opts = typeof options === 'string' ? normalizeOpts({}) : normalizeOpts(options);
+    const summary = summaryOrLegacy && typeof summaryOrLegacy === 'object'
+      ? summaryOrLegacy
+      : calcSummary(list, opts);
     const insights = computeTripInsights(list, opts);
     const results = [];
 
     const totalCount = insights.length;
-    const singleCount = insights.filter((i) => i.stacks === 1).length;
-    const farCount = insights.filter((i) => i.dist > vCfg.maxDist && i.stacks === 1).length;
-    const redCount = insights.filter((i) => i.dist > vCfg.redDist && (i.dist / i.stacks) > vCfg.maxDist).length;
-    const singleRatio = singleCount / totalCount;
     const avgEff = insights.reduce((s, i) => s + i.efficiency, 0) / totalCount;
-    const cost = Math.round(num(summary.totalVehicleCost));
 
-    if (mode === 'walk') {
-      results.push({ level: 'info', icon: '🚶', title: '目前為【步行外送模式】', desc: '最佳半徑 ≤ 800m。本週期載具成本 NT$0 元，所有保底收入 100% 轉為純利。' });
-      if (redCount > 0) results.push({ level: 'danger', icon: '🚨', title: `${redCount} 張超出步行極限（>1.2km）`, desc: '步行超過 1.2km 耗時過長且空車回程體力負擔沉重，建議嚴格設定 800m 內短單。' });
-    } else if (mode === 'bike') {
-      results.push({ level: 'info', icon: '🚲', title: '目前為【腳踏車模式】', desc: `最佳半徑 1.0~2.5km。預估週期營運成本約 NT$${cost} 元。` });
-      if (farCount > 0) results.push({ level: 'warning', icon: '⚠️', title: `${farCount} 張訂單超出 2.5km`, desc: '腳踏車超過 2.5km 會降低每小時雙疊率，建議專注 2.5km 內生活圈。' });
-    } else {
-      results.push({ level: 'info', icon: '🛵', title: '目前為【機車外送模式】', desc: `時速 40~50km/h。預估週期油耗車損成本約 NT$${cost} 元（每公里 NT$${vCfg.costPerKm}）。` });
-      if (insights.some((i) => i.stacks === 1 && i.dist > 3.0)) {
-        results.push({ level: 'danger', icon: '🚫', title: '偵測到長距單發雷單！', desc: '機車單發單超過 3km 會因為空車折返導致時薪下滑，務必果斷拒接/轉單！' });
-      }
-    }
-
-    if (singleRatio > 0.5) {
-      results.push({ level: 'danger', icon: '🚨', title: '單發單比例過高', desc: `本週期 ${singleCount}/${totalCount} 張為單發單（${Math.round(singleRatio * 100)}%），壓低整體時薪。建議優先等待疊單。` });
-    }
-    if (avgEff >= 1.8) {
-      results.push({ level: 'success', icon: '🏆', title: '整體疊單效率優秀', desc: `平均工時放大倍數 ${avgEff.toFixed(2)}x，實質淨時薪達 NT$${num(summary.netHourlyRate).toFixed(1)}/時！` });
+    results.push({
+      level: 'info',
+      icon: '⚖️',
+      title: '全載具統一法定計酬模式',
+      desc: `本期共 ${totalCount} 趟，平均工時倍率 ${avgEff.toFixed(2)}x，實質時薪 NT$${num(summary.netHourlyRate).toFixed(1)}/時。`
+    });
+    if (avgEff >= 1.2) {
+      results.push({
+        level: 'success',
+        icon: '🏆',
+        title: '夾單重疊效益良好',
+        desc: `平均工時倍率達 ${avgEff.toFixed(2)}x，實質時薪 NT$${num(summary.netHourlyRate).toFixed(1)}/時。`
+      });
     }
     return results;
   }
@@ -445,29 +364,19 @@
   }
 
   /**
-   * 跑單時薪模擬：以「一批」為單位推算每小時與整期收入。
-   * 法定工時沿用與主計算器相同的 calcTrip（服務時間 × 疊單倍率，跟著 statutoryMode / 費率走）。
-   *
-   * params:
-   *   stacks           每批疊單數
-   *   avgServiceMins   每單平均服務時間（不可超過 physicalMins）
-   *   physicalMins     一批從出發到全部送達的實際耗時
-   *   idleMins         批與批之間的空檔（等派單、空車回商圈）
-   *   distanceKm       一批總里程（計算載具成本）
-   *   basePayPerOrder  每單平台基本車資；tipsPerOrder 每單平均小費＋獎勵
-   *   hoursPerDay / daysPerCycle  整期推估（預設 6 小時 × 12 天）
-   *   date             試算日期（auto 費率用）
+   * 跑單時薪模擬：以「一批」為單位推算每小時與整期收入（不分載具，預設不扣載具成本）。
+   * 法定工時沿用與主計算器相同的 calcTrip（跟著 statutoryMode / 費率走）。
    */
   function simulateSession(params, options) {
     const opts = normalizeOpts(options);
     const p = params || {};
-    const vCfg = getVehicleConfig(opts.vehicleMode);
     const stacks = clampStacks(p.stacks);
     const physicalMins = Math.max(1, num(p.physicalMins));
     const rawService = Math.max(0, num(p.avgServiceMins));
     const avgServiceMins = Math.min(rawService, physicalMins);
     const idleMins = Math.max(0, num(p.idleMins));
     const distanceKm = Math.max(0, num(p.distanceKm));
+    const costPerKm = Math.max(0, num(p.costPerKm));
     const hoursPerDay = Math.max(0, p.hoursPerDay == null ? 6 : num(p.hoursPerDay));
     const daysPerCycle = Math.max(0, p.daysPerCycle == null ? 12 : num(p.daysPerCycle));
 
@@ -476,13 +385,12 @@
       warnings.push(`每單服務時間（${rawService} 分）不可能超過整批實際耗時（${physicalMins} 分），已以 ${physicalMins} 分計算。`);
     }
 
-    // 以平均服務時間 × 疊單倍率計算一批的法定工時（與主計算器同一套）
     const batch = calcTrip({ duration: avgServiceMins, stacks, basePay: num(p.basePayPerOrder) * stacks, date: p.date }, opts);
     const basePay = batch.basePay;
     const tips = num(p.tipsPerOrder) * stacks;
-    const payout = Math.max(batch.legal, basePay); // 平台車資與保底取高者
+    const payout = Math.max(batch.legal, basePay);
     const subsidy = Math.max(0, batch.legal - basePay);
-    const cost = distanceKm * vCfg.costPerKm;
+    const cost = distanceKm * costPerKm;
     const cycleMins = physicalMins + idleMins;
     const batchesPerHour = 60 / cycleMins;
 
@@ -497,7 +405,6 @@
     };
 
     const cycleHours = hoursPerDay * daysPerCycle;
-    // 整期補差額依專法以「整期合計」計算；同一情境重複時與逐批加總相同
     const perCycle = {
       hours: cycleHours,
       batches: batchesPerHour * cycleHours,
@@ -520,7 +427,6 @@
       rate: batch.rate,
       multiplier: batch.multiplier,
       statMinsPerBatch: batch.statMins,
-      // 法定工時 ÷ 實際耗時（不含空檔）與 ÷ 總時間（含空檔）
       leverageOnRoad: batch.statMins / physicalMins,
       leverageOverall: batch.statMins / cycleMins,
       legalPerBatch: batch.legal,
@@ -536,14 +442,12 @@
   }
 
   /**
-   * 目標時薪反推：在其他條件（服務時間、耗時、空檔、車資、小費）不變下，
-   * 列出 1～maxStacks 疊各自的每小時實拿，以及要達標時一批里程最多能跑幾公里。
-   * 一批里程只影響載具成本，因此可直接解：net ≥ 目標 ⇔ 里程 ≤ (每批實拿含小費 − 目標 ÷ 每小時批數) ÷ 每公里成本。
+   * 目標時薪反推：列出 1～maxStacks 單各自的每小時實拿（不分載具）。
    */
   function solveTargetHourly(targetNet, params, options, maxStacks) {
     const target = Math.max(0, num(targetNet));
     const opts = normalizeOpts(options);
-    const vCfg = getVehicleConfig(opts.vehicleMode);
+    const costPerKm = Math.max(0, num(params && params.costPerKm));
     const limit = Math.min(10, Math.max(1, Math.round(num(maxStacks)) || 5));
     const rows = [];
     for (let k = 1; k <= limit; k += 1) {
@@ -551,9 +455,9 @@
       const grossPerBatch = r.payoutPerBatch + r.tipsPerBatch;
       const needPerBatch = target / r.batchesPerHour;
       let maxKm;
-      if (grossPerBatch < needPerBatch) maxKm = null; // 里程 0 也達不到
-      else if (vCfg.costPerKm <= 0) maxKm = Infinity;
-      else maxKm = (grossPerBatch - needPerBatch) / vCfg.costPerKm;
+      if (grossPerBatch < needPerBatch) maxKm = null;
+      else if (costPerKm <= 0) maxKm = Infinity;
+      else maxKm = (grossPerBatch - needPerBatch) / costPerKm;
       rows.push({
         stacks: k,
         netPerHour: r.perHour.net,
@@ -563,7 +467,7 @@
       });
     }
     const first = rows.find((x) => x.reached) || null;
-    return { target, rows, minStacks: first ? first.stacks : null, costPerKm: vCfg.costPerKm };
+    return { target, rows, minStacks: first ? first.stacks : null, costPerKm };
   }
 
   return {
@@ -573,7 +477,6 @@
     hasExactOrderTimes,
     simulateSession,
     normalizeOpts,
-    getVehicleConfig,
     getEffectiveRate,
     getTableMultiplier,
     getStackMultiplier,

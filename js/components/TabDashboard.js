@@ -134,7 +134,7 @@
     </div>
   </div>
 
-  <!-- 總收入與實質落袋淨利 Banner (含載具成本扣除) -->
+  <!-- 總收入與實質時薪 Banner（全載具統一計算） -->
   <div class="ticket relative p-4 sm:p-6 space-y-3.5 sm:space-y-4">
     <div v-if="visibleTrips.length > 0" class="hanko" :class="subsidy > 0 ? 'hanko-pending' : ''" aria-hidden="true">{{ subsidy > 0 ? '補貼' : '達標' }}</div>
     <div class="!mt-0 flex items-center justify-between text-[10px] sm:text-[11px] text-ink-600 font-mono tracking-widest">
@@ -144,21 +144,20 @@
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-3 ticket-tear">
       <div>
         <div class="flex items-center gap-2">
-          <span class="text-[10px] sm:text-xs text-ink-700 uppercase tracking-wider font-semibold">實質落袋淨利 (扣除{{ currentVehicleConfig.name }}成本)</span>
-          <span v-if="totalVehicleCost > 0" class="text-[10px] px-1.5 py-0.2 rounded bg-crimson-200/20 text-crimson-500 font-mono">成本 -\${{ Math.round(totalVehicleCost) }}</span>
+          <span class="text-[10px] sm:text-xs text-ink-700 uppercase tracking-wider font-semibold">預估總收入（實領合計）</span>
         </div>
         <div class="text-3xl sm:text-5xl font-black font-mono text-jade-700 mt-0.5">
-          NT$ {{ Math.round(netTotalIncome).toLocaleString() }}
+          NT$ {{ Math.round(totalIncome).toLocaleString() }}
         </div>
         <p class="text-[11px] sm:text-xs text-ink-700 mt-1">
-          毛額 \${{ Math.round(totalIncome) }} (基本\${{ Math.round(totalBasePay) }} + 補貼\${{ Math.round(subsidy) }} + 小費\${{ Math.round(totalTips) }})
+          基本車資 \${{ Math.round(totalBasePay) }} + 補貼 \${{ Math.round(subsidy) }} + 小費 \${{ Math.round(totalTips) }}<span v-if="totalIncentives > 0"> + 獎勵 \${{ Math.round(totalIncentives) }}</span>
         </p>
       </div>
 
-      <!-- 實質落袋純時薪指標 -->
+      <!-- 實質時薪指標 -->
       <div class="bg-ink-100/50 p-3 sm:p-4 rounded-xl">
         <div class="flex items-center justify-between text-[11px] sm:text-xs text-ink-700 mb-1">
-          <span>實質落袋純時薪</span>
+          <span>實質時薪</span>
           <span class="text-[10px] sm:text-xs px-2 py-0.5 rounded font-mono" :class="stackingMultiplier >= 1.5 ? 'bg-jade-500/20 text-jade-500' : 'bg-ink-200 text-ink-800'">
             {{ stackingMultiplier.toFixed(2) }}x 工時倍率
           </span>
@@ -167,7 +166,7 @@
           NT$ {{ netHourlyRate.toFixed(1) }} <span class="text-xs font-normal text-ink-700">/ 物理時</span>
         </div>
         <div class="mt-1 flex items-center gap-2 text-[10px] sm:text-xs text-ink-600">
-          <span>毛時薪 NT\${{ realHourlyRate.toFixed(1) }} · {{ totalPhysicalHours.toFixed(2) }}h</span>
+          <span>保底時薪 NT\${{ realHourlyRate.toFixed(1) }} · {{ totalPhysicalHours.toFixed(2) }}h</span>
         </div>
       </div>
     </div>

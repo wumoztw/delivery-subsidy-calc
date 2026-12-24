@@ -65,15 +65,9 @@
     <div class="px-4 sm:px-5 py-3.5 border-b border-ink-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
       <div class="flex items-center gap-3">
         <div class="flex items-center gap-1.5">
-          <span class="text-base">{{ currentVehicleConfig.icon }}</span>
+          <span class="text-base">🧾</span>
           <h3 class="text-xs sm:text-sm font-bold text-ink-900">訂單明細清單</h3>
           <span class="text-xs text-ink-700 font-mono">({{ visibleTrips.length }} 筆)</span>
-        </div>
-        <!-- 載具快選 -->
-        <div class="flex items-center gap-1 p-0.5 bg-ink-50 rounded-lg border border-ink-200 text-[10px]">
-          <button type="button" @click="setGlobalVehicleMode('walk')" :class="vehicleMode === 'walk' ? 'bg-ochre-200/20 text-ochre-500 font-bold' : 'text-ink-700'" class="px-2 py-0.5 rounded transition"><ico name="walking"/> 步行</button>
-          <button type="button" @click="setGlobalVehicleMode('bike')" :class="vehicleMode === 'bike' ? 'bg-jade-500/20 text-jade-200 font-bold' : 'text-ink-700'" class="px-2 py-0.5 rounded transition"><ico name="bike"/> 腳踏車</button>
-          <button type="button" @click="setGlobalVehicleMode('motorcycle')" :class="vehicleMode === 'motorcycle' ? 'bg-mist-500/20 text-mist-300 font-bold' : 'text-ink-700'" class="px-2 py-0.5 rounded transition"><ico name="motorcycle"/> 機車</button>
         </div>
       </div>
       <button v-if="visibleTrips.length > 0" @click="clearVisibleTrips()" class="text-xs text-crimson-500 hover:text-crimson-500 px-2.5 py-1 rounded bg-crimson-200/10 active:bg-crimson-200/20 transition self-end sm:self-auto">
