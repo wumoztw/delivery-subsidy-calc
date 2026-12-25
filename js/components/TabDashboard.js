@@ -179,6 +179,13 @@
       <button @click="exportCSV" class="px-3.5 py-2.5 min-h-[40px] bg-ink-200 active:bg-ink-300 hover:bg-ink-300 text-ink-900 text-xs rounded-xl border border-ink-300 flex items-center justify-center gap-1.5 transition">
         <span>💾</span> <span>匯出明細 CSV</span>
       </button>
+      <button @click="exportBackupJSON" class="px-3.5 py-2.5 min-h-[40px] bg-ink-200 active:bg-ink-300 hover:bg-ink-300 text-ink-900 text-xs rounded-xl border border-ink-300 flex items-center justify-center gap-1.5 transition">
+        <span>📦</span> <span>備份 JSON</span>
+      </button>
+      <label class="px-3.5 py-2.5 min-h-[40px] bg-ink-200 active:bg-ink-300 hover:bg-ink-300 text-ink-900 text-xs rounded-xl border border-ink-300 flex items-center justify-center gap-1.5 transition cursor-pointer">
+        <span>📥</span> <span>還原 JSON</span>
+        <input type="file" accept=".json,application/json" @change="importBackupJSON" class="hidden">
+      </label>
     </div>
   </div>
 
