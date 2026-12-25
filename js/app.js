@@ -135,7 +135,9 @@
         const openManualModalWithDraft = (settlement) => {
           newTrip.value = {
             duration: settlement.serviceMins || '',
-            distance: '',
+            distance: settlement.distanceKm != null ? settlement.distanceKm : '',
+            startGeo: settlement.startGeo || null,
+            endGeo: settlement.endGeo || null,
             baseFare: '',
             boostFare: '',
             basePay: '',
@@ -189,6 +191,32 @@
           }
         };
 
+        const patchOrderGeo = (orderId, field, geo) => {
+          if (!geo) return;
+          const LT = window.LiveTracker;
+          let matched = false;
+          activeOrders.value = activeOrders.value.map((o) => {
+            if (o.id !== orderId) return o;
+            matched = true;
+            return Object.assign({}, o, { [field]: geo });
+          });
+          if (!matched) {
+            completedOrders.value = completedOrders.value.map((o) => {
+              if (o.id !== orderId) return o;
+              matched = true;
+              return Object.assign({}, o, { [field]: geo });
+            });
+          }
+          if (!matched && showManualModal.value && newTrip.value) {
+            const updated = Object.assign({}, newTrip.value, { [field]: geo });
+            if (LT && updated.startGeo && updated.endGeo) {
+              const km = LT.haversineKm(updated.startGeo, updated.endGeo);
+              if (km != null) updated.distance = km;
+            }
+            newTrip.value = updated;
+          }
+        };
+
         const trackerAcceptOrder = () => {
           const LT = window.LiveTracker;
           if (!LT) return;
@@ -196,6 +224,9 @@
           trackerNextSeq.value += 1;
           activeOrders.value = activeOrders.value.concat([order]);
           nowTick.value = Date.now();
+          if (typeof LT.captureGeo === 'function') {
+            LT.captureGeo(5000).then((geo) => patchOrderGeo(order.id, 'startGeo', geo));
+          }
         };
 
         const trackerCompleteOrder = (id) => {
@@ -205,6 +236,9 @@
           activeOrders.value = res.activeOrders;
           completedOrders.value = res.completedOrders;
           settleCompletedBatch();
+          if (typeof LT.captureGeo === 'function') {
+            LT.captureGeo(5000).then((geo) => patchOrderGeo(id, 'endGeo', geo));
+          }
         };
 
         const trackerCancelOrder = (id) => {

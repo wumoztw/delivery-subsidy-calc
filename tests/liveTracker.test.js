@@ -73,7 +73,17 @@ describe('即時接單／完成打卡器 (LiveTracker)', () => {
 
     const drafts = LiveTracker.settleIndividual(completed, DeliveryCalc);
     assert.equal(drafts.length, 2);
-    assert.deepEqual(drafts[0], { orderTimes: '14:05-14:32', stacks: 1, serviceMins: 27 });
-    assert.deepEqual(drafts[1], { orderTimes: '14:10-14:40', stacks: 1, serviceMins: 30 });
+    assert.deepEqual(drafts[0], { orderTimes: '14:05-14:32', stacks: 1, serviceMins: 27, startGeo: null, endGeo: null, distanceKm: null });
+    assert.deepEqual(drafts[1], { orderTimes: '14:10-14:40', stacks: 1, serviceMins: 30, startGeo: null, endGeo: null, distanceKm: null });
+  });
+
+  it('haversineKm 與 mapsUrl：計算兩點直線距離與地圖連結', () => {
+    const start = { lat: 25.033964, lng: 121.564468, acc: 15 };
+    const end = { lat: 25.04776, lng: 121.517058, acc: 20 };
+    const km = LiveTracker.haversineKm(start, end);
+    assert.ok(km > 4.5 && km < 5.5, 'Taipei 101 to Main Station ~5km');
+    assert.equal(LiveTracker.haversineKm(start, null), null);
+    assert.equal(LiveTracker.mapsUrl(start), 'https://www.google.com/maps?q=25.033964,121.564468');
+    assert.equal(LiveTracker.mapsUrl(null), '');
   });
 });

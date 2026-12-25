@@ -14,7 +14,8 @@
         const diff = Math.max(0, Math.floor((nowTick.value - startMs) / 60000));
         return diff + ' 分';
       };
-      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel });
+      const mapsUrl = (geo) => (root.LiveTracker && typeof root.LiveTracker.mapsUrl === 'function' ? root.LiveTracker.mapsUrl(geo) : '');
+      return Object.assign({}, ctx, { activeOrders, completedOrders, order25mAlert, dismissOrder25mAlert, elapsedLabel, mapsUrl });
     },
     template: `
 <section aria-label="即時接單打卡器" class="bg-ink-0/95 border border-ink-300 rounded-2xl p-3 sm:p-4 shadow-lg space-y-2.5">
@@ -39,7 +40,7 @@
       <div class="min-w-0">
         <h2 class="text-xs sm:text-sm font-bold text-ink-950 truncate">即時接單／完成打卡器</h2>
         <p class="text-[11px] text-ink-600 truncate">
-          <template v-if="activeOrders.length === 0 && completedOrders.length === 0">支援單發與途中夾單計時，送達即可逐筆或合併結算</template>
+          <template v-if="activeOrders.length === 0 && completedOrders.length === 0">支援單發與途中夾單計時，送達即可逐筆或合併結算（自動紀錄 GPS）</template>
           <template v-else-if="activeOrders.length > 0 && completedOrders.length > 0">進行中 {{ activeOrders.length }} 單 · 本批已完成 {{ completedOrders.length }} 單</template>
           <template v-else-if="activeOrders.length > 0">進行中 {{ activeOrders.length }} 單</template>
           <template v-else>本批已完成 {{ completedOrders.length }} 單</template>
@@ -62,10 +63,15 @@
       :key="order.id"
       class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-ink-50 border border-ink-200 rounded-xl px-3 py-2 text-xs"
     >
-      <div class="flex items-center gap-2 font-mono whitespace-nowrap">
+      <div class="flex items-center gap-2 font-mono whitespace-nowrap flex-wrap">
         <span class="px-1.5 py-0.5 rounded bg-jade-700/20 text-jade-500 font-bold">#{{ order.seq }}</span>
         <span class="text-ink-950 font-semibold">{{ order.startHHMM }} 接單</span>
         <span class="text-[11px] text-ink-600">已跑 {{ elapsedLabel(order.startMs) }}</span>
+        <a v-if="order.startGeo && mapsUrl(order.startGeo)" :href="mapsUrl(order.startGeo)" target="_blank" rel="noopener noreferrer"
+          class="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200 hover:underline"
+          :title="'GPS 誤差約 ±' + (order.startGeo.acc || '?') + 'm'">
+          📍 接單點
+        </a>
       </div>
       <div class="flex items-center justify-end gap-1.5 shrink-0">
         <button
