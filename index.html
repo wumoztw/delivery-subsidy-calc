@@ -57,7 +57,7 @@
   <!-- 3. 非同步載入 JetBrains Mono 降低阻塞 -->
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&display=swap" onload="this.rel='stylesheet'">
   <!-- 樣式：Tailwind CLI 建置後的精簡 CSS（npm run build:css） -->
-  <link rel="stylesheet" href="css/app.css?v=20261224k">
+  <link rel="stylesheet" href="css/app.css?v=20261224l">
   <!-- 執行期函式庫改為本地 vendor，離線（PWA）也能開 -->
   <script src="vendor/vue.global.prod.js?v=20261024e"></script>
   <script src="vendor/papaparse.min.js?v=20261024e"></script>
@@ -78,6 +78,7 @@
   <script src="js/components/TabRules.js?v=20261224h"></script>
   <script src="js/liveTracker.js?v=20261224j"></script>
   <script src="js/components/LiveTracker.js?v=20261224j"></script>
+  <script src="js/components/DailyGoal.js?v=20261224l"></script>
   <script src="js/components/MobileStatusBar.js?v=20261024e"></script>
   <script src="js/components/PasteModal.js?v=20261224g"></script>
   <script src="js/components/ManualModal.js?v=20261224a"></script>
@@ -89,6 +90,7 @@
     <!-- 跨年度費率提醒 -->
     <rate-reminder></rate-reminder>
     <live-tracker></live-tracker>
+    <daily-goal></daily-goal>
     <tab-dashboard></tab-dashboard>
     <!-- 全球外送情報子頁面 -->
     <section v-show="activeTab === 'news'" class="space-y-4">
