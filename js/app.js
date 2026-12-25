@@ -582,6 +582,71 @@
           setTimeout(() => URL.revokeObjectURL(url), 1500);
         };
 
+        // JSON 完整備份匯出（含所有訂單、GPS 座標、設定與即時打卡狀態）
+        const exportBackupJSON = () => {
+          const payload = {
+            app: 'delivery-subsidy-calc',
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            data: {
+              rate: rate.value,
+              rateMode: rateMode.value,
+              statutoryMode: statutoryMode.value,
+              trips: trips.value
+            },
+            liveTracker: {
+              activeOrders: activeOrders.value,
+              completedOrders: completedOrders.value,
+              nextSeq: trackerNextSeq.value
+            }
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8;' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.setAttribute('href', url);
+          link.setAttribute('download', `外送專法備份_${new Date().toISOString().slice(0, 10)}.json`);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+        };
+
+        // JSON 完整備份還原
+        const importBackupJSON = (e) => {
+          const file = e && e.target && e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            try {
+              const parsed = JSON.parse(String(ev.target.result || ''));
+              const data = parsed && typeof parsed.data === 'object' && parsed.data !== null ? parsed.data : parsed;
+              if (!data || !Array.isArray(data.trips)) {
+                alert('備份檔格式不正確，找不到訂單資料（trips）。');
+                return;
+              }
+              const count = data.trips.length;
+              const ok = confirm(`確定要從備份檔還原 ${count} 筆訂單與設定嗎？\n這將會覆蓋目前本機的資料。`);
+              if (!ok) return;
+              if (data.rate !== undefined && !Number.isNaN(Number(data.rate))) rate.value = Number(data.rate);
+              if (data.rateMode === 'auto' || data.rateMode === 'custom') rateMode.value = data.rateMode;
+              if (data.statutoryMode === 'independent' || data.statutoryMode === 'table') statutoryMode.value = data.statutoryMode;
+              trips.value = data.trips;
+              if (parsed.liveTracker && typeof parsed.liveTracker === 'object') {
+                if (Array.isArray(parsed.liveTracker.activeOrders)) activeOrders.value = parsed.liveTracker.activeOrders;
+                if (Array.isArray(parsed.liveTracker.completedOrders)) completedOrders.value = parsed.liveTracker.completedOrders;
+                if (Number.isInteger(parsed.liveTracker.nextSeq) && parsed.liveTracker.nextSeq >= 1) trackerNextSeq.value = parsed.liveTracker.nextSeq;
+              }
+              storageStatus.value = 'ok';
+              alert(`✅ 已成功還原 ${count} 筆訂單與設定！`);
+            } catch (err) {
+              alert('無法讀取備份檔，請確認選擇的是有效的 JSON 備份檔。');
+            }
+          };
+          reader.onerror = () => alert('讀取檔案失敗，請重試。');
+          reader.readAsText(file, 'utf-8');
+          e.target.value = '';
+        };
+
         // 委託獨立測試模組 js/parser.js 解析（若離線未載入則提供兜底）
         const parseDeliveryText = (rawText) => {
           if (window.DSC && window.DSC.parser && typeof window.DSC.parser.parseDeliveryText === 'function') {
@@ -816,7 +881,7 @@
           syncNewTripBasePay, syncTripBasePay,
           addTrip, addTripFromModal, openPasteModal, readClipboard, confirmPasteTrip,
           cycleStacks, getTripStatutoryMins, getStackMultiplier, getTierLabel, getTierBadgeClass,
-          handleFileUpload, exportCSV, loadSampleData
+          handleFileUpload, exportCSV, exportBackupJSON, importBackupJSON, loadSampleData
         };
         // 各區塊元件（js/components/*.js）以 inject('dsc') 取用同一份狀態
         provide('dsc', ctx);
