@@ -28,7 +28,7 @@
       const { ref, computed, watch, inject } = root.Vue;
       const dsc = inject('dsc') || {};
       const trips = dsc.trips || ref([]);
-      const netHourlyRate = dsc.netHourlyRate || ref(0);
+      const statutoryMode = dsc.statutoryMode || ref('independent');
       const effectiveRate = dsc.effectiveRate || ref(245);
 
       let initial = 2000;
@@ -53,8 +53,11 @@
 
       const stats = computed(() => {
         const target = Math.max(1, Number(goal.value) || 2000);
+        const rate = Number(effectiveRate.value) || 245;
+        const calc = root.DeliveryCalc;
+        const opts = { statutoryMode: statutoryMode.value || 'independent', rate };
         const dayTotals = Object.create(null);
-        const dayMins = Object.create(null);
+        const dayStatMins = Object.create(null);
         const dayCount = Object.create(null);
 
         const list = Array.isArray(trips.value) ? trips.value : [];
@@ -62,16 +65,23 @@
           const t = list[i];
           const k = parseDayKey(t && t.date);
           if (!k) continue;
-          const inc = (Number(t.basePay) || 0) + (Number(t.tips) || 0) + (Number(t.incentives) || 0);
-          dayTotals[k] = (dayTotals[k] || 0) + inc;
-          dayMins[k] = (dayMins[k] || 0) + (Number(t.duration) || 0);
+          let sMins = Number(t.duration) || 0;
+          let timeIncome = (sMins / 60) * rate;
+          if (calc && typeof calc.calcTrip === 'function') {
+            const c = calc.calcTrip(t, opts);
+            sMins = Number(c.statMins) || 0;
+            timeIncome = Number(c.legal) || 0;
+          }
+          dayStatMins[k] = (dayStatMins[k] || 0) + sMins;
+          dayTotals[k] = (dayTotals[k] || 0) + timeIncome;
           dayCount[k] = (dayCount[k] || 0) + 1;
         }
 
         const now = new Date();
         const todayStr = dateKey(now);
         const todayIncome = Math.round(dayTotals[todayStr] || 0);
-        const todayMins = dayMins[todayStr] || 0;
+        const todayStatMins = Math.round(dayStatMins[todayStr] || 0);
+        const todayHours = (todayStatMins / 60).toFixed(2);
         const todayCount = dayCount[todayStr] || 0;
         const pctRaw = Math.round((todayIncome / target) * 100);
         const barPct = Math.min(100, Math.max(0, pctRaw));
@@ -79,10 +89,7 @@
         const remaining = Math.max(0, target - todayIncome);
         const overflow = Math.max(0, todayIncome - target);
 
-        const hourlyBasis = todayMins > 0
-          ? todayIncome / (todayMins / 60)
-          : (Number(netHourlyRate.value) > 0 ? Number(netHourlyRate.value) : (Number(effectiveRate.value) || 245));
-        const estHours = remaining > 0 && hourlyBasis > 0 ? remaining / hourlyBasis : 0;
+        const estHours = remaining > 0 && rate > 0 ? remaining / rate : 0;
 
         // 連勝紀錄：若今天已達標就從今天往回算；尚未達標則從昨天往回算（避免早上剛開工斷掉）
         let streak = 0;
@@ -110,6 +117,8 @@
         return {
           target,
           todayIncome,
+          todayStatMins,
+          todayHours,
           todayCount,
           pctRaw,
           barPct,
@@ -117,7 +126,7 @@
           remaining,
           overflow,
           estHours: estHours.toFixed(1),
-          hourlyBasis: Math.round(hourlyBasis),
+          hourlyBasis: Math.round(rate),
           streak,
           weekHit
         };
@@ -168,6 +177,7 @@
     <div class="text-ink-800 font-medium">
       <span class="font-mono font-bold text-ink-950">NT$ {{ stats.todayIncome }}</span>
       <span class="text-ink-500"> / NT$ {{ stats.target }}</span>
+      <span class="ml-1 text-ink-500 font-mono">（{{ stats.todayHours }}h）</span>
       <template v-if="stats.reached">
         <span class="ml-1.5 font-bold text-amber-800">🎉 今日已達標，超額 NT$ {{ stats.overflow }}</span>
       </template>
