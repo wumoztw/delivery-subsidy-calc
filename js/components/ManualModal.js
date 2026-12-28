@@ -76,6 +76,15 @@
         <label class="text-[11px] text-ink-700 block mb-1">日期時間（決定歸入哪一期、套用哪年費率）</label>
         <input type="datetime-local" v-model="newTrip.date" class="w-full bg-ink-50 border border-ink-300 p-2 rounded-xl text-ink-950 font-mono focus:border-jade-500 focus:outline-none">
       </div>
+      <div class="col-span-2">
+        <label class="flex items-start gap-2 p-2.5 rounded-xl bg-ochre-0/40 border border-ochre-200/70 cursor-pointer select-none">
+          <input type="checkbox" v-model="newTrip.isLogistics" class="mt-0.5 rounded border-ink-300 text-jade-700 focus:ring-jade-500">
+          <span class="text-[11px] leading-snug text-ink-800">
+            <strong class="text-ink-950">優物流／優快送行程</strong>
+            <span class="block text-[10px] text-ink-600 mt-0.5">開啟後，此單原則上不適用外送專法，不計入法定工時、保底金額與差額補貼抵扣。</span>
+          </span>
+        </label>
+      </div>
     </div>
 
     <div class="flex gap-2 pt-2 flex-wrap">

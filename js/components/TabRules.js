@@ -22,6 +22,24 @@
     </p>
   </section>
 
+  <!-- 2027/01/01 基本報酬保障依法調整（官方公告整理） -->
+  <section class="space-y-2 bg-jade-0/50 p-3.5 sm:p-4 rounded-xl border border-jade-500/30">
+    <h3 class="text-xs sm:text-sm font-bold text-jade-700">📣 2027/01/01 起基本報酬保障依法調整（Uber Eats 官方公告）</h3>
+    <div class="text-[11px] text-ink-800 space-y-1.5 leading-relaxed">
+      <p>
+        勞動部公告自 <strong>2027 年 1 月 1 日 00:00</strong> 起，最低工資時薪由 NT$196 調升至 <strong>NT$205</strong>：
+      </p>
+      <ul class="list-disc list-inside space-y-0.5 pl-1">
+        <li><strong>每趟基本報酬下限</strong>：由 NT$45 調升至 <strong>NT$48</strong>（疊單逐趟獨立適用，如兩趟疊單合計不低於 <strong>NT$96</strong>）。</li>
+        <li><strong>法定時薪保障（× 1.25）</strong>：由 NT$245／時調升至 <strong>NT$256.25／時</strong>。</li>
+        <li><strong>新舊制判定</strong>：以<strong>「接受派單時間」</strong>為準；2026/12/31 23:59 前接單仍適用舊制（即使 1/1 00:00 後才完成）。</li>
+        <li><strong>跨年雙週期（2026/12/21–2027/01/04）</strong>：系統依每趟接單時間分別套用舊制或新制，逐趟列於差額明細。</li>
+        <li><strong>官方試算對照（實際 18 分鐘、基本費 NT$50）</strong>：舊制 <code class="font-mono">18÷60×245 = NT$73.5</code>（補 <strong>NT$23.5</strong>）；新制 <code class="font-mono">18÷60×256.25 ≈ NT$76.9</code>（補 <strong>NT$26.9</strong>）。</li>
+        <li><strong>例外提醒</strong>：<strong>優物流、優快送</strong>原則上<strong>不適用外送專法</strong>。若於新增行程時勾選「優物流／優快送」，系統會自動排除於專法工時與差額計算之外。</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- 1. 核心結算三大基本公式 -->
   <section class="space-y-2.5 bg-ink-50 p-3.5 sm:p-4 rounded-xl border border-ink-200">
     <h3 class="text-xs sm:text-sm font-bold text-ink-950">1. 核心結算三大基本公式</h3>

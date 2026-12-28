@@ -131,6 +131,10 @@
     const orders = parseOrderTimes(trip.orderTimes);
     let physicalMins = Math.max(0, num(trip.duration));
     if (!physicalMins && orders.length) physicalMins = unionMins(orders);
+    const basePay = num(trip.basePay);
+    if (trip.isLogistics) {
+      return { statMins: 0, legal: 0, basePay, physicalMins, subsidy: 0, gap: 0, rate, multiplier: 0, exact: false, isLogistics: true };
+    }
     let statMins;
     let multiplier;
     let exact = false;
@@ -143,9 +147,8 @@
       statMins = physicalMins * multiplier;
     }
     const legal = (statMins / 60) * rate;
-    const basePay = num(trip.basePay);
     const subsidy = Math.max(0, legal - basePay);
-    return { statMins, legal, basePay, physicalMins, subsidy, gap: subsidy, rate, multiplier, exact };
+    return { statMins, legal, basePay, physicalMins, subsidy, gap: subsidy, rate, multiplier, exact, isLogistics: false };
   }
 
   /** 整期彙總：法定工時、保底、差額、總收入與各種效率指標（不分載具統一計算）。 */
@@ -158,6 +161,7 @@
     let totalOrdersCount = 0;
     let totalLegal = 0;
     let totalBasePay = 0;
+    let totalSubsidyBasePay = 0;
     let totalBoostFare = 0;
     let totalTips = 0;
     let totalIncentives = 0;
@@ -173,11 +177,14 @@
       totalOrdersCount += clampStacks(t.stacks);
       totalLegal += c.legal;
       totalBasePay += c.basePay;
+      if (!c.isLogistics) {
+        totalSubsidyBasePay += c.basePay;
+        ratesUsed.add(c.rate);
+      }
       totalBoostFare += num(t.boostFare);
       totalTips += num(t.tips);
       totalIncentives += num(t.incentives);
       totalDistance += num(t.distance);
-      ratesUsed.add(c.rate);
     }
 
     const totalPhysicalHours = totalPhysicalMins / 60;
@@ -187,7 +194,7 @@
       ? totalLegal / totalStatutoryHours
       : getTripRate(null, opts);
 
-    const subsidy = Math.max(0, totalLegal - totalBasePay);
+    const subsidy = Math.max(0, totalLegal - totalSubsidyBasePay);
     const totalIncome = totalBasePay + subsidy + totalTips + totalIncentives;
     const totalVehicleCost = 0;
     const netTotalIncome = totalIncome;
