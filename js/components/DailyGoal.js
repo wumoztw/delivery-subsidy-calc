@@ -58,40 +58,54 @@
         const opts = { statutoryMode: statutoryMode.value || 'independent', rate };
         const dayTotals = Object.create(null);
         const dayLegal = Object.create(null);
+        const dayBasePay = Object.create(null);
         const dayLogistics = Object.create(null);
         const dayLogisticsCount = Object.create(null);
         const dayStatMins = Object.create(null);
         const dayCount = Object.create(null);
+        const allDays = Object.create(null);
 
         const list = Array.isArray(trips.value) ? trips.value : [];
         for (let i = 0; i < list.length; i++) {
           const t = list[i];
           const k = parseDayKey(t && t.date);
           if (!k) continue;
+          allDays[k] = true;
           if (t && t.isLogistics) {
             const logPay = Number(t.basePay) || 0;
             dayLogistics[k] = (dayLogistics[k] || 0) + logPay;
             dayLogisticsCount[k] = (dayLogisticsCount[k] || 0) + 1;
-            dayTotals[k] = (dayTotals[k] || 0) + logPay;
             dayCount[k] = (dayCount[k] || 0) + 1;
             continue;
           }
           let sMins = Number(t.duration) || 0;
           let timeIncome = (sMins / 60) * rate;
+          let basePay = Number(t.basePay) || 0;
           if (calc && typeof calc.calcTrip === 'function') {
             const c = calc.calcTrip(t, opts);
             sMins = Number(c.statMins) || 0;
             timeIncome = Number(c.legal) || 0;
+            basePay = Number(c.basePay) || 0;
           }
           dayStatMins[k] = (dayStatMins[k] || 0) + sMins;
           dayLegal[k] = (dayLegal[k] || 0) + timeIncome;
-          dayTotals[k] = (dayTotals[k] || 0) + timeIncome;
+          dayBasePay[k] = (dayBasePay[k] || 0) + basePay;
           dayCount[k] = (dayCount[k] || 0) + 1;
+        }
+
+        const keys = Object.keys(allDays);
+        for (let i = 0; i < keys.length; i++) {
+          const k = keys[i];
+          const legalPart = Math.max(dayLegal[k] || 0, dayBasePay[k] || 0);
+          dayTotals[k] = legalPart + (dayLogistics[k] || 0);
         }
 
         const now = new Date();
         const todayStr = dateKey(now);
-        const todayLegal = Math.round(dayLegal[todayStr] || 0);
+        const todayLegalRaw = Math.round(dayLegal[todayStr] || 0);
+        const todayBasePay = Math.round(dayBasePay[todayStr] || 0);
+        const todayLegal = Math.max(todayLegalRaw, todayBasePay);
+        const todayUsedBasePay = todayBasePay > todayLegalRaw;
         const todayLogistics = Math.round(dayLogistics[todayStr] || 0);
         const todayLogisticsCount = dayLogisticsCount[todayStr] || 0;
         const todayIncome = Math.round(dayTotals[todayStr] || 0);
@@ -133,6 +147,7 @@
           target,
           todayIncome,
           todayLegal,
+          todayUsedBasePay,
           todayLogistics,
           todayLogisticsCount,
           todayStatMins,
@@ -205,7 +220,10 @@
         </template>
       </div>
       <div v-if="stats.todayLogisticsCount > 0" class="text-[10px] text-ink-600 font-mono">
-        內含：專法時間 NT$ {{ stats.todayLegal }}（{{ stats.todayHours }}h）＋ 優物流／優快送 NT$ {{ stats.todayLogistics }}（{{ stats.todayLogisticsCount }} 單，不計專法工時）
+        內含：{{ stats.todayUsedBasePay ? '專法實領車資' : '專法時間保底' }} NT$ {{ stats.todayLegal }}（{{ stats.todayHours }}h）＋ 優物流／優快送 NT$ {{ stats.todayLogistics }}（{{ stats.todayLogisticsCount }} 單，不計專法工時）
+      </div>
+      <div v-else-if="stats.todayUsedBasePay" class="text-[10px] text-ink-600 font-mono">
+        今日實領車資高於時間保底，已取較高金額計算（整日取高）
       </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
