@@ -57,6 +57,9 @@
         const calc = root.DeliveryCalc;
         const opts = { statutoryMode: statutoryMode.value || 'independent', rate };
         const dayTotals = Object.create(null);
+        const dayLegal = Object.create(null);
+        const dayLogistics = Object.create(null);
+        const dayLogisticsCount = Object.create(null);
         const dayStatMins = Object.create(null);
         const dayCount = Object.create(null);
 
@@ -65,6 +68,14 @@
           const t = list[i];
           const k = parseDayKey(t && t.date);
           if (!k) continue;
+          if (t && t.isLogistics) {
+            const logPay = Number(t.basePay) || 0;
+            dayLogistics[k] = (dayLogistics[k] || 0) + logPay;
+            dayLogisticsCount[k] = (dayLogisticsCount[k] || 0) + 1;
+            dayTotals[k] = (dayTotals[k] || 0) + logPay;
+            dayCount[k] = (dayCount[k] || 0) + 1;
+            continue;
+          }
           let sMins = Number(t.duration) || 0;
           let timeIncome = (sMins / 60) * rate;
           if (calc && typeof calc.calcTrip === 'function') {
@@ -73,12 +84,16 @@
             timeIncome = Number(c.legal) || 0;
           }
           dayStatMins[k] = (dayStatMins[k] || 0) + sMins;
+          dayLegal[k] = (dayLegal[k] || 0) + timeIncome;
           dayTotals[k] = (dayTotals[k] || 0) + timeIncome;
           dayCount[k] = (dayCount[k] || 0) + 1;
         }
 
         const now = new Date();
         const todayStr = dateKey(now);
+        const todayLegal = Math.round(dayLegal[todayStr] || 0);
+        const todayLogistics = Math.round(dayLogistics[todayStr] || 0);
+        const todayLogisticsCount = dayLogisticsCount[todayStr] || 0;
         const todayIncome = Math.round(dayTotals[todayStr] || 0);
         const todayStatMins = Math.round(dayStatMins[todayStr] || 0);
         const todayHours = (todayStatMins / 60).toFixed(2);
@@ -117,6 +132,9 @@
         return {
           target,
           todayIncome,
+          todayLegal,
+          todayLogistics,
+          todayLogisticsCount,
           todayStatMins,
           todayHours,
           todayCount,
@@ -174,16 +192,21 @@
 
   <!-- 金額與預估工時 + 連勝與本週彙總 -->
   <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px]">
-    <div class="text-ink-800 font-medium">
-      <span class="font-mono font-bold text-ink-950">NT$ {{ stats.todayIncome }}</span>
-      <span class="text-ink-500"> / NT$ {{ stats.target }}</span>
-      <span class="ml-1 text-ink-500 font-mono">（{{ stats.todayHours }}h）</span>
-      <template v-if="stats.reached">
-        <span class="ml-1.5 font-bold text-amber-800">🎉 今日已達標，超額 NT$ {{ stats.overflow }}</span>
-      </template>
-      <template v-else>
-        <span class="ml-1.5 text-ink-600">還差 <strong class="font-mono text-ink-900">NT$ {{ stats.remaining }}</strong> · 預估再跑 <strong class="font-mono text-jade-700">{{ stats.estHours }}h</strong></span>
-      </template>
+    <div class="text-ink-800 font-medium space-y-0.5">
+      <div>
+        <span class="font-mono font-bold text-ink-950">NT$ {{ stats.todayIncome }}</span>
+        <span class="text-ink-500"> / NT$ {{ stats.target }}</span>
+        <span class="ml-1 text-ink-500 font-mono">（專法 {{ stats.todayHours }}h）</span>
+        <template v-if="stats.reached">
+          <span class="ml-1.5 font-bold text-amber-800">🎉 今日已達標，超額 NT$ {{ stats.overflow }}</span>
+        </template>
+        <template v-else>
+          <span class="ml-1.5 text-ink-600">還差 <strong class="font-mono text-ink-900">NT$ {{ stats.remaining }}</strong> · 預估再跑 <strong class="font-mono text-jade-700">{{ stats.estHours }}h</strong></span>
+        </template>
+      </div>
+      <div v-if="stats.todayLogisticsCount > 0" class="text-[10px] text-ink-600 font-mono">
+        內含：專法時間 NT$ {{ stats.todayLegal }}（{{ stats.todayHours }}h）＋ 優物流／優快送 NT$ {{ stats.todayLogistics }}（{{ stats.todayLogisticsCount }} 單，不計專法工時）
+      </div>
     </div>
     <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 border border-amber-400/30 font-medium text-[10px] font-mono">
