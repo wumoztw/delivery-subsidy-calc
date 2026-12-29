@@ -1,107 +1,116 @@
 {
-  "updatedAt": "2026-12-28T09:58:53+08:00",
+  "updatedAt": "2026-12-29T12:09:48+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
-      "title": "外送專法上路百日總體檢：Uber Eats 指出成本增加 28%、訂單下滑 11%",
+      "title": "北市文山區發生嚴重車禍，71歲婦人暴衝撞死外送員",
       "summary": [
-        "Uber Eats 數據顯示，專法實施後每趟外送成本顯著增加。",
-        "消費者端相關費用上漲 10%，導致整體訂單需求下滑 11%。",
-        "平台將矛頭指向「疊單計酬」限制，認為市場各方皆付出更高成本。"
+        "台北市文山區一名71歲婦人駕駛轎車失控暴衝，造成一名外送員不幸身亡。",
+        "肇事者聲稱車輛機械故障，但警方初步調查懷疑為誤踩油門所致。",
+        "該事故共波及多輛車輛，引發社會對於高齡駕駛與交通安全的關注。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5Qd0hrUW85bnlfcHFMTFdSTDFvQXE5Q1NPb1U0U3FSalNHMHJ0MEJSMXFsUEtOd3E3YzVJWlkxVy1QcjVIa2dLSzdNcUp2RUwtTjU0WE92eXVOMEJnbWg3aTNSSlN5OFM1dHBHUUxNMFo?oc=5",
+      "tag": "勞權爭議",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "《外送專法》上路百日，Uber Eats 指出營運成本與訂單量受衝擊",
+      "summary": [
+        "Uber Eats 統計顯示，外送專法實施後，每趟外送成本增加 28%。",
+        "消費者端相關費用增加 10%，導致整體訂單需求下滑 11%。",
+        "平台將矛頭指向「疊單計酬」等法規限制，認為市場各方付出了更高成本。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qNTcxUW1ZMXdldS03Rm56elE1TnVlZlZSNGJuQWVNaFliVGlXMkhnWVJKSVRBS1JLNVNWZlNGcFp1ME9zSERFUmtrNWVjLVRUS2c?oc=5",
       "tag": "平台政策",
       "date": "2026-12-03"
     },
     {
-      "title": "foodpanda 搶先響應調薪：12 月 28 日起每單基本報酬調升至 47.1 元",
+      "title": "西班牙外送員發起聖誕罷工，抗議平台勞動條件",
       "summary": [
-        "因應最低工資調漲，foodpanda 宣布調高外送員報酬。",
-        "自 12 月 28 日起，每單基本報酬提升至 47.1 元，保障外送員收入。"
+        "西班牙外送員於聖誕節期間對 Glovo、Uber Eats 及 Just Eat 等平台發起罷工。",
+        "抗議活動旨在爭取更好的勞動條件與薪資保障。",
+        "罷工行動預計將延續至新年期間，對平台營運造成顯著影響。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBWVDNQdXVSVkVIQk11VndTWjM5Q0hfLVNJcXc2Y19pVGo5dlk4ZTVad3FsMzRkTmM3RHNHSWJmeWdYNDlITV9mTGFCdE1QYmhXczVIV3VvRkowWW50Y19N?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-24"
-    },
-    {
-      "title": "學者籲以實證數據檢討「疊單計酬」限制，外送專法影響引發討論",
-      "summary": [
-        "針對外送專法上路百日，學者建議應透過實證數據重新檢視疊單計酬政策。",
-        "南部地區外送員反映訂單量下滑，專法對市場的實際影響仍待評估。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBReWw0M2NSVzZKZVJzbjBMVDc3b09odkZWRDNiRl9mdW1sNVE0di0wbWMtdE5GSkE1S0dVMml2UG5uNXBOM3g5aDRwTG41UU1vSzdCT3h30gFbQVVfeXFMTmNKcF9hN094eWNFelJMUnhIV2FQZW1kcjQzNjNfV1RuTUhLZGo3MkxfUVpWWXV6Wnd1bHVVY2l1YzlJQU9EclRsM2hIdjdHU1hUOTBEMnJ2UzlYbw?oc=5",
-      "tag": "勞權爭議",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZUxFU3U3SEVVdzBmZDhvUURtckV2S0xZQ3A3dWJsZ2NILUlhMmh1aEZKcVpub0ZLTEpXdmV0R0FSR1k3VTFQUkZqdHZ5c3ZxYWZqcGt2SGlrd1A4bVhMSk1OdHo2M1FrcExGempzOElRa0IzRXVDNGhEYjctMU1DX3RtUldDNmlPZThsTlRSVm9laU5jaTNmNWtIVEUzeE1rQllwUGN1UllWb0VWUFg5R0h3VUJoMzZ3RDZiY3JZQWJXdkdQ?oc=5",
+      "tag": "國際動態",
       "date": "2026-12-25"
     },
     {
-      "title": "北海道暴雪中的外送員：冒險騎單車送餐引發網友熱議",
+      "title": "美國法院阻擋紐約市外送員保護法，平台業者獲勝",
       "summary": [
-        "日本北海道遭遇嚴重暴雪，大眾運輸停駛，外送員仍堅持騎單車送餐。",
-        "此舉引發網友驚嘆，紛紛呼籲應給予外送員高額小費以示鼓勵。"
+        "法院裁定暫緩執行紐約市針對外送員的薪資與保護法規。",
+        "此判決被視為 Amazon 與 Uber 等大型平台在法律訴訟上的重大勝利。",
+        "該法案原旨在提升外送員的最低時薪與工作保障。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1rLUVMcHhDelZ6dzc4YWFqRG5WcmN5Z2dnWjlqSHExeGpyc3ZhU3JXLWV3UE4tSlVwaEZ3TU9mV190YUtVMTY3cFhTNzRKVGZrTGJ3?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-27"
-    },
-    {
-      "title": "暖心外送故事：苗栗頭份外送員獲贈蛤蜊湯，感動 7 萬網友",
-      "summary": [
-        "苗栗一名外送員在等待取餐時，收到顧客暖心備註贈送的蛤蜊湯。",
-        "此舉在社群媒體引發廣大迴響，展現外送員與顧客間的溫暖互動。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8wM0FlTXlMbEgxZlgwb3BlXzhYZXdiTmRCMW5jZTR1dUo3Qzl0UW1jZl9UbVltaEhwX3prNG8tY011MmZYR3FLQzM5WFhhdw?oc=5",
-      "tag": "在地化新聞",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "美國法院裁定暫緩紐約市外送員保護法，平台業者獲階段性勝利",
-      "summary": [
-        "紐約市原定實施的外送員保護法規遭法院裁定暫緩執行。",
-        "Amazon、Uber 等平台業者對此表示歡迎，認為該法規執行面有爭議。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVVFIRFpwZk40dWgwU1otcEpTdElzSGYzclhTMnFqbzVpX0pvMHgyQ3dTVS15cUh6MFpvQzhSYXZBaGpycnBEUjlWX09lemhZZkxHSWVRLTd3bERXT2tPMlZiOUxjM05fNFdYdlI4TVNzMU9XZm1JVElaajdyOGF1NE5LRkVBY0hmeF9rUkQ3VWg5LUNCWS1QUzNiZUg?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOVVFIRFpwZk40dWgwU1otcEpTdElzSGYzclhTMnFqbzVpX0pvMHgyQ3dTVS15cUh6MFpvQzhSYXZBaGpycnBEUjlWX09lemhZZkxHSWVRLTd3bERXT2tPMlZiOUxjM05fNFdYdlI4TVNzMU9XZm1JVElaajdyOGF1NE5LRkVBY0hmeF9rUkQ3VWg5LUNCWS1QUzNiZUjSAaIBQVVfeXFMT0NKS1hPTEhxQzhqY25Mb1F1VkNjZFpWaU5GcVU5SzcteGdDOGQwN0xXSUh2dmNDN2pPLWFGa3dsbXpLMkoxUS1hVnYwSUVjbEI4WjlzMXJqQW04Z0g3RUdnc1d5WFJydl9aVFNEY3hoUkxFM3VOQlh1ZXY0cnlHMzhkUjYyX19PbEdUY293RGNyd3p6bm9neWttbGg4WEpfUXlGU0w?oc=5",
       "tag": "國際動態",
       "date": "2026-12-23"
     },
     {
-      "title": "西班牙外送員發起聖誕罷工，抗議平台勞動條件",
+      "title": "DoorDash 宣布將在美國多個城市推動無人機外送服務",
       "summary": [
-        "西班牙外送員於聖誕節期間發起罷工，影響 Glovo、Uber Eats 等平台運作。",
-        "罷工行動預計延續至新年，抗議平台對勞動條件的忽視。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZUxFU3U3SEVVdzBmZDhvUURtckV2S0xZQ3A3dWJsZ2NILUlhMmh1aEZKcVpub0ZLTEpXdmV0R0FSR1k3VTFQUkZqdHZ5c3ZxYWZqcGt2SGlrd1A4bVhMSk1OdHo2M1FrcExGempzOElRa0IzRXVDNGhEYjctMU1DX3RtUldDNmlPZThsTlRSVm9laU5jaTNmNWtIVEUzeE1rQllwUGN1UllWb0VWUFg5R0h3VUJoMzZ3RDZiY3JZQWJXdkdQ?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-25"
-    },
-    {
-      "title": "DoorDash 擴大無人機送餐服務，進軍費城等美國大城市",
-      "summary": [
-        "DoorDash 宣布與 Alphabet 旗下 Wing 合作，擴大無人機送餐測試。",
-        "此舉顯示平台正積極尋求自動化配送解決方案，以降低人力成本。"
+        "DoorDash 計劃擴大科技應用，在費城等主要城市導入無人機配送。",
+        "此舉旨在提升配送效率並降低最後一哩路的運輸成本。",
+        "無人機配送技術的普及，預計將改變未來外送員的工作模式。"
       ],
       "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNa1M3eDBySW1xYXl3LVpBSG5PSUVpeXp4cUMzUkhFeGtxTEpYTmtjRFRWNEEzSXpmWjN6YzNYYUZIcUtlLVNJLV9QSjhxS3ppWDlEcVQ1TVM2RndNcmV2SlZDZ3c3eXFNbEtzRk1UdllIOGtjbU02QmpwcWdUVHE5emdYd0gwaTVvVDl0NUJ6NXJDVHEyc2lteWxrcFJDZUljS1pva2lFRVZFbTIya0NiLVJQcUFGR1pCZkVsSmFwN3BMY2FCWk5NdlJiZVlBZFNEZVRzRGhsTTU3NDhhMkJjcWR3dkhKVUFJZjVJRFJJekd4b2FqR1p1Z3NSMU1ZMUZfR1VGOWJNTU96NXVLQWxTSXhUZ2ZfNGxnN0pPeEFwZzNzenNpRVVyaGhjaGhEUXF1YTNzb01law?oc=5",
       "tag": "國際動態",
       "date": "2026-12-27"
     },
     {
-      "title": "外送平台自動化機器人引發爭議，外送員擔憂接單率受影響",
+      "title": "南部外送員反映：外送專法實施後訂單量下滑",
       "summary": [
-        "隨著送餐機器人數量增加，外送員擔憂工作機會遭壓縮。",
-        "有外送員反映，自動化配送普及後，接單率與收入受到明顯衝擊。"
+        "針對外送專法上路後的影響，南部地區外送員普遍感受到訂單量減少。",
+        "外送員認為法規導致的價格調整，間接影響了消費者的點餐意願。",
+        "對於專法帶來的保障與收入變動，基層外送員看法兩極。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9HM3lXb2lYQ3VjYk9kdDM5aEdiTEt2ZVBROVBWcFpVbndpQjRIMEtJSHpGaExEX1J5YnZSeFhfSXVudXEwYlpXS9IBTEFVX3lxTE1tZldpMWdZNzJxaGEwODl3WXVVMENiRnYxTE1JSVU0ekZZanQ5V3JFNmh0UDl2SVU1WXRYTTlkMFVWMWU4OTktZ2RkX0E?oc=5",
+      "tag": "勞權爭議",
+      "date": "2026-12-12"
+    },
+    {
+      "title": "Uber Eats 與 Olive Garden 簽署獨家外送合作協議",
+      "summary": [
+        "知名連鎖餐廳 Olive Garden 與 Uber Eats 達成獨家外送合作。",
+        "此合作將擴大 Uber Eats 在餐飲外送市場的市佔率。",
+        "對於外送員而言，這意味著特定連鎖品牌的訂單將集中於單一平台。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDY4eHpyTUFZU3ZxYTVGb0ltdkVtcGlFRGdBLVhUb3FxWXhYT0R6S2NpR2ExaGdOT21qSXFvYy1aakpnMkktTUdNWkxIaXdjWUtZZWxWSHNsdi1YdVNMUDFQaHhxdzZwRE9KNVlMcXJzV2pGNUhTN1JiMUpoc05YdGw2MGFuUG9CWW40cnJwTGV6aUhfa09paDM0Nmg5bmZjWU5OcENudHdnZnBoSnc?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "外送平台機器人配送增加，外送員擔憂接單率受影響",
+      "summary": [
+        "隨著配送機器人在街道上普及，部分外送員反映接單率受到擠壓。",
+        "有外送員表示，自動化配送的擴張導致其接單率降至 1% 以下。",
+        "科技進步對傳統人力外送市場的衝擊引發廣泛討論。"
       ],
       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVE1DTm8zVGV2OUdLRDd0WEtWeEJtU3dwLWpNVFl6Y05pc0Jnc0ZtVVFPdm5GbmFrbzE3b2stRDN3Wk5fSV9rS3BhN3R5ZmFpanZmbWxxM2dpMnZKUGN3OGxRcHkxWHg1T0c1MW5LeHpVbE5tSWQ2VDFTSWoxOWpqaWFlemV0MGlaQ1lKZ25QRmFPT0oydWhSWFU0cw?oc=5",
       "tag": "國際動態",
       "date": "2026-12-25"
     },
     {
-      "title": "DoorDash 因稅務糾紛與舊金山市政府對簿公堂",
+      "title": "Uber Eats 訂單小額訂購費過高，消費者抱怨連連",
       "summary": [
-        "DoorDash 正面臨舊金山市政府提出的 3,150 萬美元稅務訴訟。",
-        "此案凸顯平台經濟與地方政府在稅務規範上的持續衝突。"
+        "消費者反映在 Uber Eats 訂購小額餐點時，需支付高額的「小額訂購費」。",
+        "有案例顯示 12 美元的餐點，加上費用後總價翻倍。",
+        "此類收費機制引發消費者對平台定價透明度的質疑。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQT1QtZUd5UGhBQjI2LVJadFJwT2ZtMjlyWDkweVRnMk1LSmNUZlRtMkp3NHRRcHdBNU1vdjNfWTN2cm1hRkFacTFMTll3V3EwN0ZiSHEwR08weDNKUmFGc0tva0doNEdMVUZwS0ZtbkJZMnV4QUxiZ1lkZmRnRmxXR2xhV2Q5QzU4UW41ejRXQVJQeWFHZ3d6Zw?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-28"
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZjR0dTc0Tmg1S0xBR2FXWTZ0b3Zsdk1hVXA4b0pmQUYxMzVnblJkcGFUQ1pBejJESnM3SDgtdUhZNDRDM3d3ZkJibENpNVhwcFR4aGFKbkRpOUZndGtOTHVkbTRXdnRhRzZYYmV2dDJ6bmVJR0phNGdLNHJxaElVdWxaaEhDWm9QSzNPZTJHdG9kallOdElUcF9UajlxQm55a2JucFJPR25fZWRaQWc?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "美國移民執法部門鎖定外送員，引發勞工權益恐慌",
+      "summary": [
+        "美國移民及海關執法局（ICE）近期將目標鎖定在灣區的外送員。",
+        "此舉導致外送員群體對於工作身分與合法權益產生恐慌。",
+        "DoorDash、Uber 等平台面臨如何保障外送員工作權的壓力。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNUEEzSnNPVmk5NHhXa2M2aU5BVlhMZEVlRlM1TDNuVEltb1ZzQ1Z5dk9OY3dhMmRpUUM0Z2Z0LThYN21Ua25ybDVmV1VUbXNvY3NPWXRCVUplMUxyVng5VkFzZDdaRUozaEMyYi1TQmxmX2FsVmJWNG5YaGg5MHg4TG1lOHBudUVUZmRDeFV3?oc=5",
+      "tag": "勞權爭議",
+      "date": "2026-12-24"
     }
   ]
 }
