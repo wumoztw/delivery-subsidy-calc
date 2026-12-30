@@ -92,6 +92,25 @@
 
   <div v-if="completedOrders.length >= 1" class="pt-2 border-t border-ink-200 space-y-2">
     <p class="text-xs font-semibold text-ink-900">已完成 {{ completedOrders.length }} 張訂單{{ completedOrders.length >= 2 ? '，請選擇結算方式：' : '：' }}</p>
+    <div class="space-y-1">
+      <div
+        v-for="order in completedOrders"
+        :key="order.id"
+        class="flex items-center justify-between gap-2 bg-ink-50/80 border border-ink-200 rounded-lg px-2.5 py-1.5 text-[11px] font-mono"
+      >
+        <div class="flex items-center gap-2 min-w-0 truncate">
+          <span class="px-1.5 py-0.5 rounded bg-ink-200 text-ink-800 font-bold">#{{ order.seq }}</span>
+          <span class="text-ink-800">{{ order.startHHMM }}–{{ order.endHHMM }}</span>
+        </div>
+        <button
+          type="button"
+          @click="trackerReopenOrder(order.id)"
+          class="shrink-0 px-2 py-0.5 rounded bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 border border-amber-400/40 font-sans font-semibold text-[10px] transition"
+        >
+          ↩ 復原
+        </button>
+      </div>
+    </div>
     <div v-if="completedOrders.length === 1" class="flex flex-wrap gap-2">
       <button
         @click="settleAsStacked"

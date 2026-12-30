@@ -86,4 +86,21 @@ describe('即時接單／完成打卡器 (LiveTracker)', () => {
     assert.equal(LiveTracker.mapsUrl(start), 'https://www.google.com/maps?q=25.033964,121.564468');
     assert.equal(LiveTracker.mapsUrl(null), '');
   });
+
+  it('reopenOrder：將誤按完成的訂單復原回進行中並保留接單 GPS', () => {
+    const t1 = new Date(2026, 0, 1, 14, 5, 0).getTime();
+    const t2 = new Date(2026, 0, 1, 14, 20, 0).getTime();
+    const geo = { lat: 25.033964, lng: 121.564468, acc: 10 };
+    const o1 = Object.assign(LiveTracker.createOrder(1, t1), { startGeo: geo });
+    const done = LiveTracker.completeOrder([o1], [], o1.id, t2);
+    assert.equal(done.activeOrders.length, 0);
+    assert.equal(done.completedOrders.length, 1);
+
+    const reopened = LiveTracker.reopenOrder(done.activeOrders, done.completedOrders, o1.id);
+    assert.equal(reopened.activeOrders.length, 1);
+    assert.equal(reopened.completedOrders.length, 0);
+    assert.equal(reopened.activeOrders[0].startHHMM, '14:05');
+    assert.deepEqual(reopened.activeOrders[0].startGeo, geo);
+    assert.equal(reopened.activeOrders[0].endHHMM, undefined);
+  });
 });
