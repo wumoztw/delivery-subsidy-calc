@@ -8,7 +8,9 @@
       const ctx = root.Vue.inject('dsc') || {};
       const acceptOrder = ctx.acceptOrder || ctx.trackerAcceptOrder || (() => {});
       const activeOrders = ctx.activeOrders || root.Vue.ref([]);
-      return Object.assign({}, ctx, { acceptOrder, activeOrders });
+      const lastSettledOrders = ctx.lastSettledOrders || root.Vue.ref([]);
+      const undoSettledOrders = ctx.undoSettledOrders || (() => {});
+      return Object.assign({}, ctx, { acceptOrder, activeOrders, lastSettledOrders, undoSettledOrders });
     },
     template: `
 <!-- 彈窗 2：手動新增單筆彈窗 -->
@@ -90,6 +92,14 @@
     <div class="flex gap-2 pt-2 flex-wrap">
       <button @click="addTripFromModal" class="flex-1 py-2.5 rounded-xl bg-jade-700 active:bg-jade-500 hover:bg-jade-500 text-ink-50 font-bold text-xs transition shadow">
         加入訂單清單
+      </button>
+      <button
+        v-if="lastSettledOrders.length > 0"
+        type="button"
+        @click="undoSettledOrders"
+        class="px-3.5 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 font-bold text-xs border border-amber-400/50 transition"
+      >
+        ↩ 復原完成
       </button>
       <button @click="showManualModal = false" class="px-4 py-2.5 rounded-xl bg-ink-200 hover:bg-ink-300 text-ink-800 text-xs border border-ink-300 transition">
         取消
