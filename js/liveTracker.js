@@ -48,6 +48,29 @@
     return activeOrders.filter(function (o) { return o.id !== id; });
   }
 
+  function reopenOrder(activeOrders, completedOrders, id) {
+    const idx = completedOrders.findIndex(function (o) { return o.id === id; });
+    if (idx === -1) {
+      return { activeOrders: activeOrders.slice(), completedOrders: completedOrders.slice() };
+    }
+    const target = completedOrders[idx];
+    const nextCompleted = completedOrders.slice(0, idx).concat(completedOrders.slice(idx + 1));
+    const reopened = {
+      id: target.id,
+      seq: target.seq,
+      startMs: target.startMs,
+      startHHMM: target.startHHMM
+    };
+    if (target.startGeo) reopened.startGeo = target.startGeo;
+    const nextActive = activeOrders.concat([reopened]).sort(function (a, b) {
+      return (a.startMs || 0) - (b.startMs || 0);
+    });
+    return {
+      activeOrders: nextActive,
+      completedOrders: nextCompleted
+    };
+  }
+
   function shouldAutoSettle(activeOrders, completedOrders) {
     return activeOrders.length === 0 && completedOrders.length > 0;
   }
@@ -154,6 +177,7 @@
     createOrder: createOrder,
     completeOrder: completeOrder,
     cancelOrder: cancelOrder,
+    reopenOrder: reopenOrder,
     shouldAutoSettle: shouldAutoSettle,
     haversineKm: haversineKm,
     mapsUrl: mapsUrl,

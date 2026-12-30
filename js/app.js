@@ -251,6 +251,15 @@
           settleCompletedBatch();
         };
 
+        const trackerReopenOrder = (id) => {
+          const LT = window.LiveTracker;
+          if (!LT || typeof LT.reopenOrder !== 'function') return;
+          const res = LT.reopenOrder(activeOrders.value, completedOrders.value, id);
+          activeOrders.value = res.activeOrders;
+          completedOrders.value = res.completedOrders;
+          nowTick.value = Date.now();
+        };
+
         const customPhysicalHours = ref(null);
 
         // 自動同步手動輸入金額
@@ -867,7 +876,7 @@
           activeTab, showSettings, timeOfDay, routeProgress, rate, rateMode, rateScheduleHint, displayRateText, statutoryMode, statutoryModeLabel, trips, visibleTrips, newTrip, storageStatus,
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
-          activeOrders, completedOrders, nowTick, order25mAlert, dismissOrder25mAlert, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder,
+          activeOrders, completedOrders, nowTick, order25mAlert, dismissOrder25mAlert, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder, trackerReopenOrder,
           settleAsStacked, settleAsIndependent,
           customPhysicalHours,
           netTotalIncome, netHourlyRate,
