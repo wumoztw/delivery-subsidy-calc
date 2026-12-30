@@ -152,9 +152,12 @@
           showManualModal.value = true;
         };
 
+        const lastSettledOrders = ref([]);
+
         const settleAsStacked = () => {
           const LT = window.LiveTracker;
           if (!LT || completedOrders.value.length === 0) return;
+          lastSettledOrders.value = completedOrders.value.slice();
           const settlement = LT.buildSettlement(completedOrders.value, window.DeliveryCalc);
           completedOrders.value = [];
           trackerNextSeq.value = 1;
@@ -164,6 +167,7 @@
         const settleAsIndependent = () => {
           const LT = window.LiveTracker;
           if (!LT || completedOrders.value.length === 0) return;
+          lastSettledOrders.value = completedOrders.value.slice();
           const drafts = LT.settleIndividual(completedOrders.value, window.DeliveryCalc);
           completedOrders.value = [];
           trackerNextSeq.value = 1;
@@ -173,13 +177,36 @@
           }
         };
 
+        const undoSettledOrders = () => {
+          const LT = window.LiveTracker;
+          if (!LT || lastSettledOrders.value.length === 0) return;
+          let active = activeOrders.value.slice();
+          let completed = lastSettledOrders.value.slice();
+          lastSettledOrders.value.forEach((o) => {
+            const res = LT.reopenOrder(active, completed, o.id);
+            active = res.activeOrders;
+            completed = res.completedOrders;
+          });
+          activeOrders.value = active;
+          const maxSeq = active.reduce((m, o) => Math.max(m, o.seq || 0), 0);
+          trackerNextSeq.value = Math.max(trackerNextSeq.value, maxSeq + 1);
+          lastSettledOrders.value = [];
+          settlementQueue.value = [];
+          showManualModal.value = false;
+          nowTick.value = Date.now();
+        };
+
         watch(showManualModal, (isOpen, wasOpen) => {
-          if (wasOpen && !isOpen && settlementQueue.value.length > 0) {
-            const nextDraft = settlementQueue.value[0];
-            settlementQueue.value = settlementQueue.value.slice(1);
-            setTimeout(() => {
-              openManualModalWithDraft(nextDraft);
-            }, 50);
+          if (wasOpen && !isOpen) {
+            if (settlementQueue.value.length > 0) {
+              const nextDraft = settlementQueue.value[0];
+              settlementQueue.value = settlementQueue.value.slice(1);
+              setTimeout(() => {
+                openManualModalWithDraft(nextDraft);
+              }, 50);
+            } else {
+              lastSettledOrders.value = [];
+            }
           }
         });
 
@@ -877,6 +904,7 @@
           cycleFilter, cycleFilterLabel, cycleGroups, pastCycleOptions, currentCycleInfo, removeTrip, clearVisibleTrips, tripLegal,
           showPasteModal, showManualModal, pasteText, parsedPasteTrip, pasteFieldStatus,
           activeOrders, completedOrders, nowTick, order25mAlert, dismissOrder25mAlert, trackerAcceptOrder, trackerCompleteOrder, trackerCancelOrder, trackerReopenOrder,
+          lastSettledOrders, undoSettledOrders,
           settleAsStacked, settleAsIndependent,
           customPhysicalHours,
           netTotalIncome, netHourlyRate,
