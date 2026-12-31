@@ -1,108 +1,116 @@
 {
-  "updatedAt": "2026-12-30T10:32:23+08:00",
+  "updatedAt": "2026-12-31T10:20:31+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
-      "title": "《外送專法》上路百日檢討：Uber Eats 指出外送成本增加 28%",
+      "title": "跨年夜外送管制：Uber Eats、foodpanda 台北高雄暫停服務時段公告",
       "summary": [
-        "外送專法實施後，平台指出外送效率下降，每趟外送成本增加 28%。",
-        "消費者端每單相關費用增加 10%，整體訂單需求下滑 11%。",
-        "平台將成本增加矛頭指向「疊單計酬」等法規限制。"
+        "因應跨年活動，台北與高雄部分區域將實施外送暫停管制。",
+        "部分區域最長停送時間達 13 小時，請外送員提前規劃行程。",
+        "建議外送員留意平台推播，避免前往管制區接單。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNSnFobmF4UUxKZTZlb2lvSXlJWkxFU2ZtaEZ0TGZWLVZsNFg5UFVfdGVRYVdWbWQ4Nmp1RUJwLVFBYTNuMkQ2a3lTM1hmanF1VjE4TzZ6azh3OFlkN0ZDVmptSW5xdTFtSVg1dmZCS0NmYmJpSnNzX0N1el9GUmdfLVZya1pwTmxuTGt0SlVFdFE3U3A5c1hsMlhmYWE4QmVpeDhieHV5cDZHeHlSWlZLMEktVzhJRTVVRmE1LThJUGtuaFBfZXV6b1RUcGxNaEptNGcyS1NyQk9OUVRkal9sT2tsTFo3YWtxVnNXY3J2YXBoeV9DeEd4ZUZ6cUppTWc5bEE5Y1g2cw?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-30"
+    },
+    {
+      "title": "外送專法上路 100 天：平台數據顯示訂單需求下滑、成本增加",
+      "summary": [
+        "Uber Eats 指出外送效率受法規影響下降，每趟外送成本增加 28%。",
+        "消費者端相關費用提升 10%，導致整體訂單需求下滑 11%。",
+        "南部地區外送員亦反映訂單量有明顯減少趨勢。"
       ],
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qNTcxUW1ZMXdldS03Rm56elE1TnVlZlZSNGJuQWVNaFliVGlXMkhnWVJKSVRBS1JLNVNWZlNGcFp1ME9zSERFUmtrNWVjLVRUS2c?oc=5",
-      "tag": "平台政策",
+      "tag": "勞權爭議",
       "date": "2026-12-03"
     },
     {
-      "title": "外送員加薪了！Uber Eats 與 foodpanda 調高每單報酬",
+      "title": "foodpanda 收購案破局與市場挑戰：外送產業面臨轉型壓力",
       "summary": [
-        "兩大外送平台宣布調高外送員報酬，每單最高可多領 3 元。",
-        "新制已於 12 月底陸續上路，旨在回應外送員對薪資結構的訴求。"
+        "foodpanda 收購案兩度破局，平台需重新調整營運策略。",
+        "外送成本持續攀升，平台正嘗試開發「有錢也吃不到」的獨家商機。",
+        "市場競爭加劇，外送員需關注平台未來的獎勵機制變動。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMi8gJBVV95cUxQYk5JVzhlSzJldXFlbEFxeTVJWlg1ZDlvN2ptWmNEZm1IYzg0ZjJQanhOZGhVRjFISUZ4UDYxZ0VoYWQxUHF6ZmI3cXZDa2Q1TEFiMDBRMXZoUW9uZFJ5LXJDLVNWMWlCRmZLc1VfeXVwODV1QS15ZmNZdHh4T0FVOEZpanJKVmhEUzdXZFpla0FfMW9rU01vODV6SUszZnBuNjlaWHdYcDg1eWtWTHBRY3l2T3k5ZExrVmlGV2k5V0RBejQzaU9NM3JORjNVMDRSaFMzNV9WeFR3ZU1nTHlndWctb3FmSi03RTk2cEhVelQyZ3VMaFBKWGRQand6U2xGd1J4UVNncVF1LUJtTk5zLVVwNDlqVC1NYmNHcVMzVUxZY0ppVm1WRTF4UFVTZTdOYVYyellnSWdFOTdiMGJVTXRYb1gyY2ZTbHdkSnY3MWwta0JrRnZvb0I0blRqSHJ5RWktMVBxRDUyU2Naa1c5Z2tR?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-24"
-    },
-    {
-      "title": "木柵發生嚴重車禍，外送員遭誤踩油門車輛撞擊身亡",
-      "summary": [
-        "一名 71 歲婦人開車時疑誤踩油門，導致車輛暴衝撞死外送員並波及多車。",
-        "肇事者已遭移送北檢，並以 10 萬元交保候傳。",
-        "此事件引發社會對於高齡駕駛與外送員道路安全的關注。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBsTFdBaHRWZGtOYnRlUzVod245cjBOS0hwcnFBdGh5VFFKTzRZQVQ1RnZweGFoUE5ISnd4cGlyR1Vxbl9mTXNkWHZvdGVOOXctSkphWTJLWQ?oc=5",
-      "tag": "勞權爭議",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNV2xvd0huMzh4eDNaaThrRjZ6U1FTUzFDR1AwWDRqNkZfT252SnVOOE5UazNpdTVWSmo0VERQX2Zfdm0xTDJCTGQxR0NHRTFnelBNMjdaRWlpT3IyYVRHdklPSUxBLXg0UFBBOUZBMUtxaHY4ZnZKQ012am95LXpMWU5kMkJBNFZIY1NtNA?oc=5",
+      "tag": "國際動態",
       "date": "2026-12-29"
     },
     {
-      "title": "外送專法影響南部市場，外送員感受訂單量下滑",
+      "title": "美國法院裁定暫緩紐約外送員保護法，平台業者獲階段性勝利",
       "summary": [
-        "針對外送專法實施，南部外送員普遍反映訂單量有明顯下滑趨勢。",
-        "市場對於法規帶來的成本轉嫁與訂單減少效應感到擔憂。"
+        "法院暫時凍結紐約市的外送員薪資保護法規。",
+        "Amazon 與 Uber 等平台業者主張法規對營運造成過大負擔。",
+        "此案對全球外送員勞動權益保障的法律進程具指標性意義。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9HM3lXb2lYQ3VjYk9kdDM5aEdiTEt2ZVBROVBWcFpVbndpQjRIMEtJSHpGaExEX1J5YnZSeFhfSXVudXEwYlpXS9IBTEFVX3lxTE1tZldpMWdZNzJxaGEwODl3WXVVMENiRnYxTE1JSVU0ekZZanQ5V3JFNmh0UDl2SVU1WXRYTTlkMFVWMWU4OTktZ2RkX0E?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTnFtaHVJcHJsX1RvRllNZm5jcGxJYUdBYTdjU2NDRUltMkxzWWxaV1gyZFVRY25ZYWVreko4d0t5NXEweU1HVXJrMEkxdFN2cUJ4eW1zd09nb0Q2eXB5aTVtdmR1dzRnQXVyM2VUcWN4YUxzWDNGbVF4bFRPTGJLa3UtcUcybmpqbXpmTlM5TVhzWGNMdlBRRG4tbTdSSGNxZUl4aThyQVVVNk5QZVE?oc=5",
       "tag": "勞權爭議",
-      "date": "2026-12-12"
+      "date": "2026-12-24"
     },
     {
-      "title": "西班牙外送員發起聖誕罷工，抗議勞動條件",
+      "title": "無人機外送擴張：DoorDash 與 Wing 合作進軍美國多個城市",
       "summary": [
-        "西班牙外送員於聖誕節期間對 Glovo、Uber Eats 等平台發起罷工。",
-        "抗議活動預計延續至新年，要求改善薪資與勞動權益。"
+        "DoorDash 擴大與 Alphabet 旗下 Wing 的無人機外送合作。",
+        "無人機配送服務預計於 2027 年在費城等大城市正式落地。",
+        "自動化配送技術的普及，可能對未來外送員的接單生態產生長期影響。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZUxFU3U3SEVVdzBmZDhvUURtckV2S0xZQ3A3dWJsZ2NILUlhMmh1aEZKcVpub0ZLTEpXdmV0R0FSR1k3VTFQUkZqdHZ5c3ZxYWZqcGt2SGlrd1A4bVhMSk1OdHo2M1FrcExGempzOElRa0IzRXVDNGhEYjctMU1DX3RtUldDNmlPZThsTlRSVm9laU5jaTNmNWtIVEUzeE1rQllwUGN1UllWb0VWUFg5R0h3VUJoMzZ3RDZiY3JZQWJXdkdQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMitwJBVV95cUxNa1M3eDBySW1xYXl3LVpBSG5PSUVpeXp4cUMzUkhFeGtxTEpYTmtjRFRWNEEzSXpmWjN6YzNYYUZIcUtlLVNJLV9QSjhxS3ppWDlEcVQ1TVM2RndNcmV2SlZDZ3c3eXFNbEtzRk1UdllIOGtjbU02QmpwcWdUVHE5emdYd0gwaTVvVDl0NUJ6NXJDVHEyc2lteWxrcFJDZUljS1pva2lFRVZFbTIya0NiLVJQcUFGR1pCZkVsSmFwN3BMY2FCWk5NdlJiZVlBZFNEZVRzRGhsTTU3NDhhMkJjcWR3dkhKVUFJZjVJRFJJekd4b2FqR1p1Z3NSMU1ZMUZfR1VGOWJNTU96NXVLQWxTSXhUZ2ZfNGxnN0pPeEFwZzNzenNpRVVyaGhjaGhEUXF1YTNzb01law?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-25"
+      "date": "2026-12-27"
     },
     {
-      "title": "美國灣區外送員遭移民執法局（ICE）逮捕",
+      "title": "美國外送員因違規停車引發衝突，遭控肇事逃逸",
       "summary": [
-        "美國灣區多名 Uber、Lyft 及外送平台司機遭 ICE 逮捕。",
-        "此舉引發外送員群體對於身分合法性與工作穩定性的恐慌。"
+        "一名 DoorDash 外送員因違規停在自行車道引發爭執，隨後發生肢體衝突。",
+        "該外送員因涉及肇事逃逸與攻擊行為遭到警方起訴。",
+        "此事件提醒外送員在配送過程中，遵守交通規則與保持冷靜的重要性。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUFlGdUlMQzd0eFJ0NUdERHEzb2kwOXVGcV9XQTBiSlJhb0VwV3I3czh2TzNMQ2lpTHdTM2lUd2lQMU5kd2xSWDFRbjFFYUhEajFuMmJjR2ZUTEJlajhnelM0M2Jyd1otM1R5SVpKcEE5Vm5YYmJpQk05Mmx3WS1KUm9kZEhQbGdhNzhlamhQYTEwR3BtRVV2dHlqQTJYN1FlVzhFU0kzQzhBMWpsZUVUclE2d24?oc=5",
+      "tag": "國際動態",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "美國移民執法單位大規模逮捕外送平台駕駛",
+      "summary": [
+        "美國移民及海關執法局（ICE）在灣區逮捕多名外送平台駕駛。",
+        "此類執法行動對外送員的身份合法性與工作穩定性造成衝擊。",
+        "外送員應留意當地勞動法規與身份查核相關政策。"
       ],
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNdlByNmNTOFBGcWxDaHVyZUdRcmg0eXRGUnhuRFNNN0l1TEtRb3dNejY5TnNnUGpaY3g0TVBiZHVTREdPSVMxOWdqRFg2dExVemtIQm9rNnl4ZDc3dzNsQWh1Rm1tbDdXRkE5X24xYUU3R2haOW92SndlWGM0U280X0F3aWt1TkZ1ZWJ0NVJ3TkdQM0tNTnF6dlBUTXlWaldjUUExdEVR?oc=5",
       "tag": "國際動態",
       "date": "2026-12-30"
     },
     {
-      "title": "無人機外送進軍美國堪薩斯市，外送員擔憂工作權",
+      "title": "外送員竊取包裹事件頻傳，警方呼籲加強防範",
       "summary": [
-        "無人機外送服務即將在堪薩斯市展開，引發當地外送員對未來工作機會的擔憂。",
-        "自動化配送技術的普及，正逐漸改變傳統外送產業的勞動力結構。"
+        "近期發生多起外送員在配送途中竊取住戶包裹的案件。",
+        "警方已介入調查並提醒民眾注意包裹安全。",
+        "此類行為嚴重損害外送員職業形象，平台業者亦面臨監管壓力。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWk9PVjR4MU1NcmF3SlM0UTVRZGpKdnRfc2MteURpc2hkdnJ0aHJpQU9VOEx0dTRwMHd0SXllNmhIT0VlcXZIcjZxM1hWc3UtNE1jZEZDLTRtb3ZDdWhlMG4wVjlUeWxWdGZUd1RIVVhLdmY4TmJScGJrc3pwcWZnQk11bFRNcHJSejdsOWlmOXZZTk1ZTEw2Mm5mVmcteEduNkMzWlRn?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-29"
-    },
-    {
-      "title": "外送員投書：為外送專法算一算帳",
-      "summary": [
-        "外送員透過投書表達對專法實施後的實際收入與工作彈性看法。",
-        "呼籲政府在制定法規時，應更貼近第一線外送員的經濟需求。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBBZGdlbUl2bGU2WGl4dGFraTdrV1Ria2RqY0IzM05kbEpYT04zbXlzNTVibEpuYTlVY2swR29wQS1xUVRwaHZIc1NvRmJBdVA3Uk9UeHF2STdRWnhBM1VTdDVrR0hrUTh3RW5SRFc1amNOWXR4emh5R0ZQenJlek0?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPc1pfN2oyZHYwa3FWWXhnU3ZyZy1IYnJYdGE4WnBkaWFpWGVBX0NqdlJObWg3Y3duX0VMZk0zX2NGLWVIdENUREVDLUllcDlWaXRkSUtGSEhaelZocjlyUU9TNEg2MTE0a1Rhb1hkXzB4RzNjSU9pOWpfVmxuWUdTNWtSdEF3TE5zM3BsT3kxUjhWdW1JeS1ucWRTd2JZckFTT3fSAbcBQVVfeXFMT1RCb3ZwS3VPTWxlWW1iVnVsNHZaeVZPTGdjX2hiQmdzakU2NlJMX20yVUc2Z0prVW1lQWtFcENGeUc3SThsY0o5dk1jV3FkMzZTVUxzc3hWR1IyTC16akh5UjBZUUs4X2hNaHJxZG1XWXpyRmFkSW9NR3ZwT1JVc2FKZV9wbFAxamZoMVMyVkhXSEVuZk9jdGoxYmVPaldkZmUxMGs1ZElFMkhQdjBNVE55MnlMQzVR?oc=5",
       "tag": "勞權爭議",
-      "date": "2026-12-28"
+      "date": "2026-12-31"
     },
     {
-      "title": "上海劃分區域嚴控兼職外送員",
+      "title": "Olive Garden 與 Uber Eats 簽署獨家外送協議",
       "summary": [
-        "上海針對外送平台實施區域劃分，嚴格控管兼職外送員的配送範圍。",
-        "此舉旨在規範配送秩序，但也增加了兼職人員的工作門檻。"
+        "知名連鎖餐廳 Olive Garden 宣布與 Uber Eats 達成獨家外送合作。",
+        "此舉將增加 Uber Eats 平台的訂單量，並改變餐廳外送市場的競爭格局。",
+        "外送員可預期特定連鎖品牌的訂單需求將集中於特定平台。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQWndOT2RGVnRPQUZlbUhfaVJZVGwza01EOVNRNGVzZ0lUeUtGWGluc2Q0c0RhQ3pvWkhqOXNfVmctcndRUThzdzlKSW1TY2gwZVFUN2VHWW5xTzQwNWl2emxPS1g4YVMwVU50b3ZkVHFfVlRhNkhfUmxXcGdBTWdwRUhlOXJyUGxSV1E1TmJMQzNrbFVfd2pSa0NaSUxQQWgzU2hSMlM4NTRoOVJKVmhRYlUycC1fNURYX05UR1ZpMGhJLWxrU0J5YkJQY2k0NE9pTk93RWFtWFZuTnNFZzZPSDFyeDZVVElZS0E4ZFBjY0xZMmtvVHFyMEtEZmFrRm8?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDY4eHpyTUFZU3ZxYTVGb0ltdkVtcGlFRGdBLVhUb3FxWXhYT0R6S2NpR2ExaGdOT21qSXFvYy1aakpnMkktTUdNWkxIaXdjWUtZZWxWSHNsdi1YdVNMUDFQaHhxdzZwRE9KNVlMcXJzV2pGNUhTN1JiMUpoc05YdGw2MGFuUG9CWW40cnJwTGV6aUhfa09paDM0Nmg5bmZjWU5OcENudHdnZnBoSnc?oc=5",
       "tag": "國際動態",
-      "date": "2026-12-29"
+      "date": "2026-12-18"
     },
     {
-      "title": "Uber Eats 自取服務推出滿額 7 折優惠",
+      "title": "外送員遭遇暴力攻擊事件，引發配送安全討論",
       "summary": [
-        "Uber Eats 針對自取訂單推出滿額折扣活動，提供消費者更多元的省錢選擇。",
-        "此策略旨在提升平台在非外送訂單的市場競爭力。"
+        "一名外送員因外送訂單糾紛遭人持刀攻擊，造成嚴重傷害。",
+        "此事件引發社會對於外送員人身安全保障的廣泛關注。",
+        "平台業者被要求加強對外送員的安全防護措施與緊急應變機制。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5NMjFkMVpFQ2M5MDhDMTZraUZFLUF2MG1adXZjalFBcWZxLThCcmp0TGM2WGRfODlDZzRiVFZOTWVSQ0tUTG0yX1VBUVp1YW5PT19XSk44NTVlYWtBQnFBTFJTVXg3RFdxQUJF?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-30"
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOdG1tYU9DRHBSYUppcHZDVmd3U3MwWWFzZ0hRV1ZRd0RNT3YwNEN0NTZuZjVsUHhnSGdnWFlTT0J5YzFCYUtUdlBudV9uWVlJU29xUEo3anFQNkpxaDBMSHVGa2VqN3RtaXBvTkFLdXlTcFdpak5TbzlsWk9wWWlOb2tqZ3FrUGpHSFB1SGdQMnp4QkJaYWdiZF9QRGJBQllqNDhnRnAxOC1UZ2E2Zm1pZm9td1Nwc0o5Rjd1RVRBNWR5U05yM00wNzQ0YnRGNmxLV1hNTVR1WDBUMXd4TUNYcVdB?oc=5",
+      "tag": "勞權爭議",
+      "date": "2026-12-27"
     }
   ]
 }
