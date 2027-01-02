@@ -1,109 +1,106 @@
 {
-  "updatedAt": "2027-01-01T10:32:42+08:00",
+  "updatedAt": "2027-01-02T10:31:08+08:00",
   "source": "gemini-flash-lite",
   "items": [
     {
-      "title": "台灣外送專法上路百日：Uber Eats 指出外送效率下降與成本增加",
+      "title": "Uber 投入 23 億美元擴大外送業務版圖",
       "summary": [
-        "外送專法實施後，每趟外送成本增加 28%。",
-        "消費者端相關費用增加 10%，訂單需求則下滑 11%。",
-        "平台認為疊單計酬模式受法規影響，導致整體營運效率降低。"
+        "Uber 宣布高達 23 億美元的投資計畫，旨在強化其全球食品外送市場的競爭力。",
+        "此舉顯示平台對外送產業未來成長的信心，並可能進一步影響外送員的接單生態與獎勵機制。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1qNTcxUW1ZMXdldS03Rm56elE1TnVlZlZSNGJuQWVNaFliVGlXMkhnWVJKSVRBS1JLNVNWZlNGcFp1ME9zSERFUmtrNWVjLVRUS2c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQdHBZOWdYNUVnVjdNTmJCUVI1MTQzdFRvazNHUXF4XzhBTmZTT0dHRkdiVUt5SEEzaTE5SVlrYWc0bUhzcDNNcnRTbXdtTkJkTjktUTFPUElSdGozS2ZmbWJjQVNoOHZmaHI2NExnMl9kcTVZdmlYbWd0QXBXbkRFdXRmbzRMRzdaLVlaNlRvYXQzenZ3RzVmZWVB?oc=5",
       "tag": "平台政策",
-      "date": "2026-12-03"
+      "date": "2027-01-02"
     },
     {
-      "title": "外送員每單最低報酬今調漲！47.1元新制上路",
+      "title": "紐約法官暫緩外送員薪資保障法案，平台業者獲勝",
       "summary": [
-        "外送員每單最低報酬正式調漲至 47.1 元。",
-        "此項調整為外送產業薪資結構的重要變革，直接影響外送員收入。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOOWh5NklCUDl6OFprc1VJNkZSUDRsUE85WUhLNHJLbWRsb2t2dG1tRFFDUUlETHpYZlJoc1ItZnhVdGVtQ01WaEZpcVhVb0lsYXQyOFB0LTE2QmJxNG1PRmQ3UndCaHNSV042VUlhT1ZfcUN5dTNLQ3JCZzJhYUg0bm5B?oc=5",
-      "tag": "勞權爭議",
-      "date": "2027-01-01"
-    },
-    {
-      "title": "跨年夜外送服務調整：Uber Eats、foodpanda 部分區域暫停服務",
-      "summary": [
-        "因應跨年活動交通管制，台北與高雄部分區域暫停外送服務。",
-        "部分區域停送時間最長達 13 小時，提醒外送員留意平台公告。",
-        "建議外送員提前規劃跨年夜接單路線以避開管制區。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxQZXc3VUNhMFJOQzFvTXdTVkQ1TVlJMlFNMHVwVGV3VjZ0bjNiMFBBbjlOWlhSSUoxXzlYYW4zRlMyeTdPTWl4Vkl6NEROa20xU0N0VVM0eUgtbklaZkxzcEpybjFvVFZlVV9hX1dtQjdDSmx4MVNTaUVVZkRfYVJMTHlpX0tuRVNOalpYT2RCQ3h6ZXZxeDZVTk5BMHRjaXFWbW9mUHBaUVQyY09Ra0FBMGFmSEp0Wl9zQkZ4cC1qckdmNjVUY0ZSQU5kWkdaX1FIUUwyNjQ2YnpwZ3hzbDBlTG1fVGlKdndlRTNxa0hldnJ4c0pKQ2FGLUpKZjBmaWI0ZDVQcWFBTUpfSmFRWlp4Rm51QjB1cGtaaTB6bmgtYWZ3Wkp5X1d4LTktcEF4LTVRcU84UnhWUWFQRTdQT2loT1V4Z0xDazM1Uy13VnZfZTR3ZGY1elNHMzFWalF0NjY5WFlQZ1RNMU9NdXpURTJHQzJQT19EbTU0WlNIQ1k1WQ?oc=5",
-      "tag": "平台政策",
-      "date": "2026-12-30"
-    },
-    {
-      "title": "中國外送平台優化演算法：停止計算紅綠燈等待時間",
-      "summary": [
-        "中國外送平台針對外送員壓力進行調整，不再將紅綠燈等待時間納入配送時限計算。",
-        "此舉旨在減輕外送員趕單壓力，提升道路交通安全。",
-        "國際間對於外送員勞動條件與演算法透明度的關注持續升溫。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1vRFdDalhNblFFd0dyT2pWRnM5My1RY0xidXlYRlhkRWZWU2g2OHIwSlZFMzltUkdiZXpCZjFfVThZUklRQWZTRk45UWJCeG94b1RUeklrSQ?oc=5",
-      "tag": "國際動態",
-      "date": "2026-12-31"
-    },
-    {
-      "title": "南部外送員反映：外送專法實施後訂單量下滑",
-      "summary": [
-        "南部外送員普遍感受訂單量減少，認為專法影響已顯現。",
-        "市場對於專法帶來的成本轉嫁與訂單需求變動持續進行調整。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9HM3lXb2lYQ3VjYk9kdDM5aEdiTEt2ZVBROVBWcFpVbndpQjRIMEtJSHpGaExEX1J5YnZSeFhfSXVudXEwYlpXS9IBTEFVX3lxTE1tZldpMWdZNzJxaGEwODl3WXVVMENiRnYxTE1JSVU0ekZZanQ5V3JFNmh0UDl2SVU1WXRYTTlkMFVWMWU4OTktZ2RkX0E?oc=5",
-      "tag": "勞權爭議",
-      "date": "2026-12-12"
-    },
-    {
-      "title": "美國法院封鎖紐約市外送員保護法案",
-      "summary": [
-        "法院裁定暫緩執行紐約市針對外送員的保護法案，此舉被視為 Uber 等平台的法律勝利。",
-        "該法案原旨在提升外送員薪資與勞動保障，目前面臨法律挑戰。"
+        "法院裁定暫緩執行紐約市針對外送員的薪資保障法規，此判決被視為 Amazon 與 Uber 等平台的法律勝利。",
+        "此案凸顯了外送平台與地方政府在勞工權益保障上的持續角力，對全球外送員薪資結構具指標意義。"
       ],
       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTnFtaHVJcHJsX1RvRllNZm5jcGxJYUdBYTdjU2NDRUltMkxzWWxaV1gyZFVRY25ZYWVreko4d0t5NXEweU1HVXJrMEkxdFN2cUJ4eW1zd09nb0Q2eXB5aTVtdmR1dzRnQXVyM2VUcWN4YUxzWDNGbVF4bFRPTGJLa3UtcUcybmpqbXpmTlM5TVhzWGNMdlBRRG4tbTdSSGNxZUl4aThyQVVVNk5QZVE?oc=5",
-      "tag": "國際動態",
+      "tag": "勞權爭議",
       "date": "2026-12-24"
     },
     {
-      "title": "Delivery Hero 觀察：外送產業轉向日常購物需求",
+      "title": "中國外送平台推行「紅燈延長時間」機制，保障外送員安全",
       "summary": [
-        "全球外送巨頭 Delivery Hero 指出，消費者行為正從單純餐飲外送轉向日常雜貨購物。",
-        "外送平台正積極擴展非餐飲類別，以應對市場需求變化。"
+        "針對外送員因趕時間而闖紅燈的風險，中國外送平台開始實施紅燈停等時間補償機制。",
+        "此政策旨在減輕外送員的配送壓力，減少因趕單造成的交通事故，值得台灣平台參考。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNFNhMUowNGROejlYc1pBTHVYWXRSQllyX3JWWHdkMnljaWxCdDV6dmtUdzNxRzMwM0UyWF93NExlOEVEMEU4bHZvTkNDZkZ1c0lKazdJTEJ4NnFVNEktc2hDUTFlUkhWemd3cWNINXlwVm9iclFBZXRCbDRNM0dOcV9KeVpIMW8xTzJ4d1N2bHNFNVlhRV9tc3BLT0pyR1RIbXhKSQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNeHBJV1RQVklhOGhjZ2RTUHllWWhJTXNfUS0wMlExMkxWQTBFaFdPNGtUbVhnYUVZRGM4SVNtNTRMYUZ1WVd1ajUzaG5nd3ozUTdVQ2JiSThUQU9VdmhLTmVGVnRXTU9vSkxCUFZfZEZ2dkE2OWItLVc1RjZpMGZRVUVRS3B0TDkxQ0d5MjEzc29ScXFOVU43VllHSTdiWGJlTFkweWJxNA?oc=5",
       "tag": "國際動態",
       "date": "2026-12-31"
     },
     {
-      "title": "澳洲監管機構調查：Uber Eats 外送員無照駕駛問題",
+      "title": "無人機外送即將進駐堪薩斯市，引發外送員就業擔憂",
       "summary": [
-        "澳洲監管委員會發現，有外送員在未持有合法駕照的情況下使用機車進行配送，且未被平台即時停權。",
-        "此事件引發對平台審核機制與外送員安全管理的嚴格檢視。"
-      ],
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPb2FJNXJfVUU1YjdLWjVXR3c3d1YyZnVQdGRUVVhOeUhmelY4OFZJa0wtRWJ3U0ZFeWZHZ2lXX0lhYnRGc2JIQWphWEN2MXRiT0NuWFJ6cjY4REs3VnhsczctQks1WFJqQ0RxV244bHdKSVdhdkRLVzA5dDRaSjJ0X3NCMEZxdkNqV28zVmk2M2hmWjg?oc=5",
-      "tag": "國際動態",
-      "date": "2027-01-01"
-    },
-    {
-      "title": "美國無人機外送服務擴展引發就業擔憂",
-      "summary": [
-        "堪薩斯城即將引入無人機外送服務，引發當地外送員對於未來工作機會的擔憂。",
-        "自動化配送技術的普及，正對傳統外送員的勞動市場造成潛在衝擊。"
+        "無人機配送技術進入實測階段，當地外送員擔憂未來工作機會將被自動化取代。",
+        "此趨勢顯示外送產業正朝向自動化轉型，外送員需關注未來勞動市場的結構性變化。"
       ],
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPWk9PVjR4MU1NcmF3SlM0UTVRZGpKdnRfc2MteURpc2hkdnJ0aHJpQU9VOEx0dTRwMHd0SXllNmhIT0VlcXZIcjZxM1hWc3UtNE1jZEZDLTRtb3ZDdWhlMG4wVjlUeWxWdGZUd1RIVVhLdmY4TmJScGJrc3pwcWZnQk11bFRNcHJSejdsOWlmOXZZTk1ZTEw2Mm5mVmcteEduNkMzWlRn?oc=5",
       "tag": "國際動態",
       "date": "2026-12-29"
     },
     {
-      "title": "外送員跨年夜糾紛：因等待過久與店家發生衝突遭判刑",
+      "title": "Olive Garden 與 Uber 簽署獨家外送合作協議",
       "summary": [
-        "外送員因跨年夜訂單等待時間過長，與店家發生衝突並損毀餐點，遭法院判處拘役 30 天。",
-        "提醒外送員在尖峰時段應保持理性，避免因情緒失控導致法律糾紛。"
+        "知名連鎖餐廳 Olive Garden 宣布與 Uber 達成獨家外送合作，將改變其配送服務模式。",
+        "大型連鎖店的獨家策略可能影響外送員的接單來源與平台間的市場份額分配。"
       ],
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBUTVdkUzVub0VsNi1fQkNKd21WZjROVWNUWnFzdVpjT3ZmR3BwWkFCVGE3am9iZXhhdDNTV1Y0RmNDbGF1d0NJUVRiUUk4cFRGcFE?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObDY4eHpyTUFZU3ZxYTVGb0ltdkVtcGlFRGdBLVhUb3FxWXhYT0R6S2NpR2ExaGdOT21qSXFvYy1aakpnMkktTUdNWkxIaXdjWUtZZWxWSHNsdi1YdVNMUDFQaHhxdzZwRE9KNVlMcXJzV2pGNUhTN1JiMUpoc05YdGw2MGFuUG9CWW40cnJwTGV6aUhfa09paDM0Nmg5bmZjWU5OcENudHdnZnBoSnc?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-18"
+    },
+    {
+      "title": "外送員因停車糾紛攻擊騎士，面臨法律訴訟",
+      "summary": [
+        "一名外送員因違規停車遭騎士抗議，隨後發生肢體衝突並遭到起訴。",
+        "此案例提醒外送員在配送過程中需注意交通法規與情緒管理，避免因一時衝動影響職涯。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQd1NFTTZPM2NFaG1Ed3ZQcTF4YXpQUEt5OVd5ZmxCekktc21ZcjZBTDhPaFRZM3RGSjBvdG1BcjExNnFoQkVINmJtVlNVTDVoYWkwbVNwTDNFRW1qZHhOay1VSVVFQ1FnQUUyWkxNWVNzRkNtb1JfSFFfdnRUVXR4ZTJpaXV3b2wwRlNrdmtIN1hfUdIBlwFBVV95cUxNcWFFNlFHczVMaDRySXUyakx5bi04QklTenQ5YXVGT3NPZC1QVm1tWjVHNkZDQndMRWdWU0Rpbk9oU0Rhd3ZyWkM5TzNYdVlJcUJUbzlERXZaNnV6NE1TUGpPU3UtQU1JMmlLdDFKYlEwRy1SeXhvMlRWY3FzV1hYOHdIVTFBbm11TUJKb0cyWHlubFFId29j?oc=5",
       "tag": "勞權爭議",
       "date": "2026-12-31"
+    },
+    {
+      "title": "外送員遭搶劫事件頻傳，安全保障議題再受關注",
+      "summary": [
+        "外送員在執行現金支付訂單時遭搶劫，凸顯外送員在配送過程中的人身安全風險。",
+        "此類事件促使平台重新檢視現金支付政策與外送員的安全防護措施。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVUd4eUhLY09NT1ZZY00wb1h6RWVqLVBEQi1kVWtyb2ZnekNibW1DOFNkeXgxdHZoTzhTam5UdE9lNk9XdHRkaElaOTJwczBvVlcxS0JmRlpfeHBheWJfTVppS0lpd1Z1ZFRZNGFQYk90UzRlUGU4cWF1VHlwUWZ4TDd6Vk13dmVEeDAzN0hHX09Gdkp2Vkw4b1ZZOUlRWkYxck5VUVBOMEdETFFycm5OMkRB?oc=5",
+      "tag": "勞權爭議",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "Uber 司機涉嫌盜取乘客 2.6 萬美元，平台安全機制受質疑",
+      "summary": [
+        "一名 Uber 司機被控盜取乘客鉅額款項，引發大眾對平台司機審核與安全機制的疑慮。",
+        "對於同時經營外送與載客的平台，如何確保服務人員的誠信與安全性是長期挑戰。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBtUDN2dEJXY0NlQ1BDV1JwTjFPUXZmUENUOWwyLVl0bkx4SndkT1RKSERfMWVEVnJNbFhVM1NKSWlpWUVFUFc2TmlBWU1wTmNYdTVnNDdab1FPZ1FpTzVfaERR0gFnQVVfeXFMT25vNHVmRi1RU0gwVXItX3I5bFV2ejRQX1c5LTN4SXRMRVFmVS03a2hpZjRjQmYzS0JvR0ozeU5oMEVnaGs5ZU9aZmdzTEhyTFVNcXNhcWQ1YUJVNXgwNXVGQ0NuQ2ppNA?oc=5",
+      "tag": "平台政策",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "外送員的日常：深入外送 App 演算法下的勞動實況",
+      "summary": [
+        "深度報導揭露外送員在演算法驅動下的工作壓力，以及如何應對平台系統的即時監控。",
+        "報導呈現了外送員在追求效率與勞動保障之間的掙扎，反映了零工經濟的真實面貌。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTjdRX1NTWTJTMDJVWTBOQW9ubGJhbzVBZ003NG9BdE1UV0lmdnVUMzIyRmFJRHplS1N0LS14ZFR0TUZudVlKQ2pheXRCWEs3WTVGMU9yTnN5TzQ3dWwtdGRrZkMxaXpUdE00Nk1uNDNZQml5NGw0OEFTODd0VG1IRlBPS011RXZmalloQWJSaUdJMndOUFRHMA?oc=5",
+      "tag": "勞權爭議",
+      "date": "2026-12-14"
+    },
+    {
+      "title": "Uber Eats 顧客因未收到餐點遭平台封鎖，引發爭議",
+      "summary": [
+        "顧客因未收到餐點向平台反映，反遭平台封鎖帳號，引發對平台客服處理機制的不滿。",
+        "此類糾紛常波及外送員，若平台處理不當，可能導致外送員與顧客間的誤解與衝突。"
+      ],
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9CZTA2VWdXNkY4Q1BRZFAzbHBUQld4bFdINDJlSExNUUFQRDh2Yk9xTmRrSmFSZ2NSb3FNNzNWY25OWXlpdnlLdDYxSXpJeDhkRHU2UGtxRWxYYXdNMkp1RWVsb3Jxd01hMEw0WmNQYm5ubXk1NzVKQXh4dC0?oc=5",
+      "tag": "平台政策",
+      "date": "2027-01-02"
     }
   ]
 }
